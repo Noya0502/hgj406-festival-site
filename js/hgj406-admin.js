@@ -224,43 +224,48 @@
     chartDonut.resize();
   }
 
-  /** 雷达图：四季节日分布 */
-  function renderSeason(rows, total) {
-    const el = document.getElementById('hgj406Chart3');
-    if (!window.echarts || !el) return;
-    if (!chartSeason) chartSeason = echarts.init(el);
+  /** 3D 环塔：中心数字 + 环绕节日标签（可点击跳转前台详情） */
+  const STAGE_FESTIVALS = [
+    { id: 1, name: '春节' }, { id: 2, name: '元宵' }, { id: 3, name: '清明' }, { id: 4, name: '端午' },
+    { id: 5, name: '七夕' }, { id: 6, name: '中秋' }, { id: 7, name: '重阳' }, { id: 8, name: '冬至' }
+  ];
 
-    const maxV = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([3]));
-    chartSeason.setOption({
-      tooltip: { trigger: 'item' },
-      graphic: [
-        { type: 'text', left: 'center', top: '44%', style: { text: String(total), fill: '#7fe0ff', fontSize: 34, fontFamily: 'Songti SC, SimSun, serif', textAlign: 'center' } },
-        { type: 'text', left: 'center', top: '57%', style: { text: '四时节日', fill: '#7fa6c9', fontSize: 13, textAlign: 'center' } }
-      ],
-      radar: {
-        center: ['50%', '50%'],
-        radius: '68%',
-        indicator: rows.map(function (r) {
-          return { name: SEASON_NAMES[r.season] || r.label || r.season, max: maxV + 1 };
-        }),
-        axisName: { color: '#9dbcd8', fontSize: 13 },
-        splitLine: { lineStyle: { color: 'rgba(90,170,255,.22)' } },
-        splitArea: { areaStyle: { color: ['rgba(30,90,150,.10)', 'rgba(30,90,150,.03)'] } },
-        axisLine: { lineStyle: { color: 'rgba(90,170,255,.25)' } }
-      },
-      series: [{
-        type: 'radar',
-        symbolSize: 7,
-        data: [{
-          value: rows.map(function (r) { return r.count; }),
-          name: '节日数量',
-          areaStyle: { color: 'rgba(79,209,255,.30)' },
-          lineStyle: { color: '#4fd1ff', width: 2 },
-          itemStyle: { color: '#a8ecff' }
-        }]
-      }]
+  function renderStage(total) {
+    const totalEl = document.getElementById('stageTotal');
+    const labelBox = document.getElementById('stageLabels');
+    if (!totalEl || !labelBox) return;
+    totalEl.textContent = total;
+
+    labelBox.innerHTML = STAGE_FESTIVALS.map(function (f, i) {
+      const angle = (Math.PI * 2 * i) / STAGE_FESTIVALS.length - Math.PI / 2;
+      const x = 50 + Math.cos(angle) * 39;
+      const y = 50 + Math.sin(angle) * 31;
+      return '<button type="button" class="hgj406_stage__label" data-id="' + f.id + '" ' +
+        'style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%">' + f.name + '</button>';
+    }).join('');
+  }
+
+  /** 3D 场景随鼠标倾斜 + 标签点击跳转 */
+  function bindStage() {
+    const stage = document.getElementById('dashStage');
+    const scene = document.getElementById('stageScene');
+    if (!stage || !scene) return;
+
+    stage.addEventListener('mousemove', function (e) {
+      const r = stage.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      scene.style.transform = 'rotateX(' + (58 - dy * 16).toFixed(1) + 'deg) rotateZ(' + (-16 + dx * 22).toFixed(1) + 'deg)';
     });
-    chartSeason.resize();
+    stage.addEventListener('mouseleave', function () {
+      scene.style.transform = '';
+    });
+
+    stage.addEventListener('click', function (e) {
+      const btn = e.target.closest('.hgj406_stage__label');
+      if (!btn) return;
+      window.open('detail.html?id=' + btn.dataset.id, '_blank');
+    });
   }
 
   async function loadStats() {
@@ -270,7 +275,7 @@
 
     renderKpi(statCache);
     renderDonut(statCache.byGroup || [], statCache.festivalTotal);
-    renderSeason(statCache.bySeason || [], statCache.festivalTotal);
+    renderStage(statCache.festivalTotal);
     renderTrend(statCache.last14 || [], trendRange);
     renderRecent(statCache.recent || []);
   }
@@ -283,7 +288,9 @@
       return '<tr data-name="' + esc(r.name) + '">' +
         '<td>' + esc(r.name) + '</td>' +
         '<td>' + esc(r.group) + '</td>' +
+        '<td>' + esc(r.lunar || '—') + '</td>' +
         '<td>' + esc(r.createdAt) + '</td>' +
+        '<td>' + esc(r.views) + '</td>' +
       '</tr>';
     }).join('');
   }
@@ -548,7 +555,6 @@
   window.addEventListener('resize', function () {
     if (chartDonut) chartDonut.resize();
     if (chartTrend) chartTrend.resize();
-    if (chartSeason) chartSeason.resize();
   });
 
   // 时间范围切换（7 天 / 14 天）
@@ -577,6 +583,7 @@
   }
 
   startClock();
+  bindStage();
 
   // 校验 token 有效性，顺带显示当前用户
   (async function init() {

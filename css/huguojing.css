@@ -1831,8 +1831,9 @@ body.hgj406_admin-body { background: var(--paper); }
 }
 
 /* 图表 */
-#hgj406Chart { width: 100%; height: 340px; background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(36, 31, 28, .06); }
-#hgj406Chart2 { width: 100%; height: 320px; margin-top: 20px; background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(36, 31, 28, .06); }
+#hgj406Chart,
+#hgj406Chart2,
+#hgj406Chart3 { width: 100%; height: 100%; background: transparent; }
 
 @media (max-width: 980px) {
   .hgj406_admin { grid-template-columns: 1fr; }
@@ -2059,4 +2060,164 @@ body.hgj406_admin-body { background: var(--paper); }
 @media (max-width: 1200px) {
   .hgj406_dash__grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 280px); height: auto; }
   .hgj406_pane--c { grid-column: 1 / span 2; grid-row: 3; }
+}
+
+/* ============================================================
+   第八部分：大屏布局重排与 3D 环塔
+   ============================================================ */
+
+.hgj406_dash__grid {
+  grid-template-columns: 1fr 1.45fr 1.05fr;
+  grid-template-rows: 88px minmax(0, 1fr) 166px;
+  grid-template-areas:
+    "kpi kpi kpi"
+    "a   c   b"
+    "e   e   e";
+  height: 700px;
+}
+.hgj406_pane--a { grid-area: a; }
+.hgj406_pane--b { grid-area: b; }
+.hgj406_pane--c { grid-area: c; }
+.hgj406_pane--e { grid-area: e; }
+.hgj406_pane--d { display: none; }
+
+/* KPI 横条 */
+.hgj406_kpi--strip {
+  grid-area: kpi;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  height: 100%;
+}
+.hgj406_kpi--strip .hgj406_kpi__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 6px 10px;
+  align-content: center;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(22, 66, 112, .62), rgba(10, 28, 50, .42));
+  border: 1px solid rgba(80, 170, 255, .22);
+  position: relative;
+  overflow: hidden;
+}
+.hgj406_kpi--strip .hgj406_kpi__item::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: -28px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 209, 255, .22), transparent 70%);
+}
+.hgj406_kpi--strip .hgj406_kpi__name { font-size: .76rem; color: #8fb3d1; letter-spacing: 1px; }
+.hgj406_kpi--strip .hgj406_kpi__val {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 1.72rem;
+  text-align: right;
+}
+.hgj406_kpi--strip .hgj406_kpi__bar { grid-column: 1; height: 4px; }
+
+/* 3D 环塔 */
+.hgj406_stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  perspective: 900px;
+  overflow: hidden;
+}
+.hgj406_stage__scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-16deg);
+  transition: transform .25s ease-out;
+}
+.hgj406_ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--w);
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--w) / -2);
+  border-radius: 50%;
+  border: 1px solid rgba(79, 209, 255, .38);
+  box-shadow: 0 0 26px rgba(79, 209, 255, .22), inset 0 0 46px rgba(79, 209, 255, .14);
+  animation: hgj406_ringSpin var(--d) linear infinite;
+}
+.hgj406_ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(120, 230, 255, 0) 0 64%, rgba(120, 230, 255, .6) 80%, rgba(120, 230, 255, 0) 97%);
+  -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%);
+          mask: radial-gradient(closest-side, transparent 93%, #000 94%);
+}
+.hgj406_ring--1 { --w: 78%; --d: 18s; }
+.hgj406_ring--2 { --w: 55%; --d: 12s; animation-direction: reverse; }
+.hgj406_ring--3 { --w: 32%; --d: 8s; }
+@keyframes hgj406_ringSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hgj406_stage__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.hgj406_stage__core b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  color: #9ceaff;
+  text-shadow: 0 0 22px rgba(79, 209, 255, .85);
+}
+.hgj406_stage__core span { font-size: .74rem; letter-spacing: 3px; color: #7fa6c9; }
+
+.hgj406_stage__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px 11px;
+  font-size: .74rem;
+  letter-spacing: 1px;
+  color: #bfe6ff;
+  white-space: nowrap;
+  background: rgba(14, 46, 80, .78);
+  border: 1px solid rgba(79, 209, 255, .38);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .28s ease;
+  box-shadow: 0 0 12px rgba(79, 209, 255, .18);
+}
+.hgj406_stage__label:hover {
+  color: #fff;
+  background: rgba(32, 118, 190, .92);
+  border-color: #9ceaff;
+  box-shadow: 0 0 20px rgba(79, 209, 255, .85);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 大屏表格适配整行 */
+.hgj406_pane--e .hgj406_dash__table { margin-top: 2px; }
+.hgj406_pane--e .hgj406_dash__table td { padding: 6px 8px; }
+
+@media (max-width: 1200px) {
+  .hgj406_dash__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 300px 300px 260px 220px;
+    grid-template-areas: "kpi" "a" "c" "b" "e";
+    height: auto;
+  }
+  .hgj406_kpi--strip { grid-template-columns: 1fr 1fr; }
 }

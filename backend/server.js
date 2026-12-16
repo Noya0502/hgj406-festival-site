@@ -294,12 +294,13 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
 
   // 最近新增的 6 条节日
   const recent = db.prepare(
-    'SELECT hgj406_id, hgj406_name, hgj406_group, hgj406_created_at, hgj406_views ' +
+    'SELECT hgj406_id, hgj406_name, hgj406_group, hgj406_lunar, hgj406_created_at, hgj406_views ' +
     'FROM hgj406_festival ORDER BY hgj406_id DESC LIMIT 6'
   ).all().map((r) => ({
     id: r.hgj406_id,
     name: r.hgj406_name,
     group: groupLabel[r.hgj406_group] || r.hgj406_group,
+    lunar: r.hgj406_lunar || '—',
     createdAt: (r.hgj406_created_at || '').slice(0, 10),
     views: r.hgj406_views
   }));

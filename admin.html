@@ -64,19 +64,27 @@
         </div>
         <div class="hgj406_dash__grid">
 
+          <ul class="hgj406_kpi hgj406_kpi--strip" id="dashKpi"></ul>
+
           <div class="hgj406_pane hgj406_pane--a">
             <div class="hgj406_pane__title">节日类别占比</div>
             <div id="hgj406Chart" class="hgj406_dash__chart"></div>
           </div>
 
-          <div class="hgj406_pane hgj406_pane--d">
-            <div class="hgj406_pane__title">站点数据</div>
-            <ul class="hgj406_kpi" id="dashKpi"></ul>
-          </div>
-
           <div class="hgj406_pane hgj406_pane--c">
-            <div class="hgj406_pane__title">四季节日分布</div>
-            <div id="hgj406Chart3" class="hgj406_dash__chart"></div>
+            <div class="hgj406_pane__title">四时节日 · 3D 环塔</div>
+            <div class="hgj406_stage" id="dashStage">
+              <div class="hgj406_stage__scene" id="stageScene">
+                <div class="hgj406_ring hgj406_ring--1"></div>
+                <div class="hgj406_ring hgj406_ring--2"></div>
+                <div class="hgj406_ring hgj406_ring--3"></div>
+              </div>
+              <div class="hgj406_stage__core">
+                <b id="stageTotal">0</b>
+                <span>节日总数</span>
+              </div>
+              <div class="hgj406_stage__labels" id="stageLabels"></div>
+            </div>
           </div>
 
           <div class="hgj406_pane hgj406_pane--b">
@@ -93,7 +101,7 @@
           <div class="hgj406_pane hgj406_pane--e">
             <div class="hgj406_pane__title">最近新增节日</div>
             <table class="hgj406_dash__table">
-              <thead><tr><th>节日</th><th>类别</th><th>日期</th></tr></thead>
+              <thead><tr><th>节日</th><th>类别</th><th>农历</th><th>创建日期</th><th>浏览</th></tr></thead>
               <tbody id="dashRecent"></tbody>
             </table>
           </div>
