@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>探索 · 中国传统节日主题网站</title>
+<!--
+  ============================================================
+  探索页
+  版式模仿对象：故宫博物院「探索」页 https://www.dpm.org.cn/Explore.html
+  模仿点：通栏大图 → 章节式内容块（建筑→藏品→藏书→宫廷→文保→文化专题）
+          的版式结构，内容替换为中国传统节日。
+  截图存证请见课程报告「页面相似度」一节。
+  作者：胡国静  学号：24003140406
+  ============================================================
+-->
+<link rel="stylesheet" href="css/huguojing.css" />
+</head>
+<body>
+
+<!-- ============ 吸顶导航 ============ -->
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link hgj406_is-active">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ 面包屑 ============ -->
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a>
+    <span class="hgj406_sep">»</span>
+    <a href="explore.html">探索</a>
+  </div>
+</div>
+
+<!-- ============ 首屏：深红面板 + 屋檐照片 ============ -->
+<div class="hgj406_explore1" id="explore1">
+  <div class="hgj406_wrap">
+    <div class="hgj406_s-title"><span>探索中国传统节日的历史与文化</span></div>
+
+    <div class="hgj406_box">
+      <!-- 屋檐照片：绝对定位到右下角，由 .hgj406_box 的 overflow:hidden 裁切 -->
+      <div class="hgj406_pic">
+        <img src="images/roof.png" alt="紫禁城屋脊琉璃瓦与脊兽特写" width="940" height="549" />
+      </div>
+
+      <!-- 圆形印章 -->
+      <div class="hgj406_icon">
+        <div class="hgj406_seal">
+          <span class="hgj406_big">时节</span>
+          <span class="hgj406_sub">SHI JIE</span>
+        </div>
+      </div>
+
+      <!-- 文字区 -->
+      <div class="hgj406_text">
+        <div class="hgj406_s-title"><span>独一无二的岁时节令</span></div>
+        <div class="hgj406_desc">
+          中国传统节日依附于农历与二十四节气，形成一整套时间秩序。岁首元日祭祖祈福，上元张灯结彩，清明踏青扫墓，
+          端午悬艾竞渡，七夕乞巧，中秋赏月团圆，重阳登高敬老，冬至祭天贺冬——每一个节日都对应着天时、农事与人情的三重约定。
+        </div>
+        <div class="hgj406_list">
+          <a href="detail.html?id=chunjie"><span>春节</span></a>
+          <a href="detail.html?id=yuanxiao"><span>元宵</span></a>
+          <a href="detail.html?id=qingming"><span>清明</span></a>
+          <a href="detail.html?id=duanwu"><span>端午</span></a>
+          <a href="detail.html?id=qixi"><span>七夕</span></a>
+          <a href="detail.html?id=zhongqiu"><span>中秋</span></a>
+          <a href="detail.html?id=chongyang"><span>重阳</span></a>
+          <a href="detail.html?id=dongzhi"><span>冬至</span></a>
+          <a class="hgj406_more" href="list.html"><span>更多节日</span></a>
+        </div>
+        <a class="hgj406_map" href="list.html">
+          <span class="hgj406_map-icon">历</span>
+          <span>日历</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 二、岁时习俗 ============ -->
+<section class="hgj406_sec hgj406_sec--alt">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__head">
+      <div class="hgj406_sec__eyebrow">CUSTOMS</div>
+      <h2 class="hgj406_sec__title">数以百计的岁时习俗</h2>
+    </div>
+    <p class="hgj406_sec__lead">
+      贴春联、守岁、拜年、扫尘、祭灶、放爆竹、舞龙舞狮、踩高跷、猜灯谜、包粽子、赛龙舟、乞巧穿针、赏月拜月、登高插茱萸……
+      这些代代相传的仪式，把抽象的“过节”变成了看得见、做得到的日常动作。
+    </p>
+    <div class="hgj406_stat-row">
+      <span class="hgj406_label">已收录习俗</span>
+      <span class="hgj406_num">1,024</span>
+      <a class="hgj406_text-link hgj406_link" href="search.html">进入习俗检索</a>
+    </div>
+    <div class="hgj406_obj-grid">
+      <article class="hgj406_obj">
+        <div class="hgj406_obj__img" style="background:linear-gradient(135deg,#b3301f,#7d1f16)">
+          <span class="hgj406_obj__glyph">福</span>
+        </div>
+        <div class="hgj406_obj__body">
+          <h3>倒贴福字</h3>
+          <span class="hgj406_era">明清</span>
+          <p>除夕将“福”字倒贴于门，取“福到”谐音。宫中也行此俗，唯交泰殿等处仍正贴，以示庄重。</p>
+        </div>
+      </article>
+      <article class="hgj406_obj">
+        <div class="hgj406_obj__img" style="background:linear-gradient(135deg,#b8935a,#8a6636)">
+          <span class="hgj406_obj__glyph">灯</span>
+        </div>
+        <div class="hgj406_obj__body">
+          <h3>上元张灯</h3>
+          <span class="hgj406_era">唐宋</span>
+          <p>正月十五前后张灯三日，街市如昼。灯谜悬于灯下，猜中者得彩，是文人雅俗共赏的节令游戏。</p>
+        </div>
+      </article>
+      <article class="hgj406_obj">
+        <div class="hgj406_obj__img" style="background:linear-gradient(135deg,#6a7b5a,#3f4a35)">
+          <span class="hgj406_obj__glyph">艾</span>
+        </div>
+        <div class="hgj406_obj__body">
+          <h3>悬艾插蒲</h3>
+          <span class="hgj406_era">汉魏</span>
+          <p>端午以艾草、菖蒲悬于门首，佩香囊、饮雄黄，皆取驱疫避邪之意，是古人对仲夏时疫的应对。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三、节令食俗 ============ -->
+<section class="hgj406_sec">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__head">
+      <div class="hgj406_sec__eyebrow">FOOD</div>
+      <h2 class="hgj406_sec__title">流传有绪的节令食俗</h2>
+    </div>
+    <p class="hgj406_sec__lead">
+      节日之味，藏在时令食材里。北方的饺子与腊八蒜，江南的青团与重阳糕，岭南的盆菜与煎堆，闽台的润饼与红龟粿——
+      同一轮明月之下，各地用各自的味道完成同一场团圆。
+    </p>
+    <div class="hgj406_chips">
+      <a class="hgj406_chip" href="#">饺子</a>
+      <a class="hgj406_chip" href="#">年糕</a>
+      <a class="hgj406_chip" href="#">汤圆</a>
+      <a class="hgj406_chip" href="#">青团</a>
+      <a class="hgj406_chip" href="#">粽子</a>
+      <a class="hgj406_chip" href="#">巧果</a>
+      <a class="hgj406_chip" href="#">月饼</a>
+      <a class="hgj406_chip" href="#">重阳糕</a>
+      <a class="hgj406_chip" href="#">腊八粥</a>
+      <a class="hgj406_chip" href="#">屠苏酒</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四、节日里的人情 ============ -->
+<section class="hgj406_sec hgj406_sec--alt">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__head">
+      <div class="hgj406_sec__eyebrow">PEOPLE</div>
+      <h2 class="hgj406_sec__title">节日里的人情</h2>
+    </div>
+    <p class="hgj406_sec__lead">
+      节日之所以能穿越千年，靠的不是历法，而是人。祭祖时的追远，守岁时的相守，拜年时的往来，重阳时的敬老——
+      节日把散落的人重新聚拢到一张桌、一盏灯、一句问候之下。
+    </p>
+    <div class="hgj406_entries">
+      <a class="hgj406_entry" href="list.html">
+        <span class="hgj406_entry__icon">节</span>
+        <strong>节令</strong>
+        <span>时令与节气</span>
+      </a>
+      <a class="hgj406_entry" href="list.html">
+        <span class="hgj406_entry__icon">俗</span>
+        <strong>习俗</strong>
+        <span>仪式与禁忌</span>
+      </a>
+      <a class="hgj406_entry" href="list.html">
+        <span class="hgj406_entry__icon">食</span>
+        <strong>食俗</strong>
+        <span>节令与味道</span>
+      </a>
+      <a class="hgj406_entry" href="list.html">
+        <span class="hgj406_entry__icon">诗</span>
+        <strong>诗词</strong>
+        <span>吟咏与典故</span>
+      </a>
+      <a class="hgj406_entry" href="list.html">
+        <span class="hgj406_entry__icon">器</span>
+        <strong>器物</strong>
+        <span>节庆用器</span>
+      </a>
+    </div>
+    <p style="margin-top:22px"><a class="hgj406_text-link" href="list.html">更多节日内容 →</a></p>
+  </div>
+</section>
+
+<!-- ============ 五、非遗里的节日 ============ -->
+<section class="hgj406_sec">
+  <div class="hgj406_wrap">
+    <div class="hgj406_split">
+      <div class="hgj406_split__art"><span>非</span></div>
+      <div>
+        <div class="hgj406_sec__head">
+          <div class="hgj406_sec__eyebrow">HERITAGE</div>
+          <h2 class="hgj406_sec__title">非遗里的节日</h2>
+        </div>
+        <p class="hgj406_sec__lead">
+          春节、清明、端午、七夕、中秋、重阳等已列入国家级非物质文化遗产代表性项目名录。年画、剪纸、灯彩、龙舟制造、
+          香囊制作等技艺，依附节日而存续；节日也因这些技艺而有了可以触摸的形状。
+        </p>
+        <p style="margin-top:24px"><a class="hgj406_text-link" href="about.html">了解我们的整理方法 →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六、文化专题 ============ -->
+<section class="hgj406_sec hgj406_sec--alt">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__head">
+      <div class="hgj406_sec__eyebrow">TOPICS</div>
+      <h2 class="hgj406_sec__title">文化专题</h2>
+    </div>
+    <div class="hgj406_topics">
+      <a class="hgj406_topic" href="list.html" style="background:linear-gradient(150deg,#9e2b23,#5e1712)">
+        <span class="hgj406_topic__glyph">器</span>
+        <strong>器物</strong>
+        <em>节庆用器</em>
+      </a>
+      <a class="hgj406_topic" href="list.html" style="background:linear-gradient(150deg,#8a6636,#4d3619)">
+        <span class="hgj406_topic__glyph">书</span>
+        <strong>书画</strong>
+        <em>岁朝图与月令</em>
+      </a>
+      <a class="hgj406_topic" href="list.html" style="background:linear-gradient(150deg,#6a7b5a,#333d29)">
+        <span class="hgj406_topic__glyph">风</span>
+        <strong>风俗</strong>
+        <em>地方节俗</em>
+      </a>
+      <a class="hgj406_topic" href="list.html" style="background:linear-gradient(150deg,#7b5a7a,#3d2b3c)">
+        <span class="hgj406_topic__glyph">人</span>
+        <strong>人物</strong>
+        <em>节日与名人</em>
+      </a>
+      <a class="hgj406_topic" href="list.html" style="background:linear-gradient(150deg,#3f5b6b,#1d2c36)">
+        <span class="hgj406_topic__glyph">展</span>
+        <strong>展览</strong>
+        <em>岁时主题展</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script>
+/* 吸顶导航加阴影 */
+(function () {
+  var hgj406_nav = document.getElementById('nav');
+  function hgj406_update() { hgj406_nav.classList.toggle('hgj406_scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', hgj406_update, { passive: true });
+  hgj406_update();
+})();
+
+/* 首屏入场动画：进入视口后给 .hgj406_explore1 加 .hgj406_showd
+   —— 屋檐照片从右下角滑入，印章延迟 1 秒放大浮现 */
+(function () {
+  var hgj406_box = document.getElementById('explore1');
+  if (!hgj406_box) return;
+  if (!('IntersectionObserver' in window)) { hgj406_box.classList.add('hgj406_showd'); return; }
+  var hgj406_io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        hgj406_box.classList.add('hgj406_showd');
+        hgj406_io.disconnect();
+      }
+    });
+  }, { threshold: 0.25 });
+  hgj406_io.observe(hgj406_box);
+})();
+</script>
+
+<script src="js/hgj406-common.js"></script>
+</body>
+</html>
