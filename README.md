@@ -31,6 +31,7 @@
 - **小游戏页**：九宫格年画拼图，步数与计时统计
 - **列表 / 详情 / 搜索**：数据来自接口，详情页通过 URL 传参按 id 加载
 - **登录 / 注册 / 个人中心**：表单校验、登录态保持、收藏管理
+- **问答页**：接大模型的节日问答，未配置密钥时自动降级为站内知识库回答
 - **后台管理**：3 个实体的增删改查、搜索、分页与仪表盘
 
 ---
@@ -55,8 +56,9 @@
 | 运行环境 | Node.js + Express |
 | 数据库 | SQLite（单文件，免安装） |
 | 鉴权 | 登录返回 token，后台接口校验，未登录返回 401 |
-| 密码 | 使用 bcrypt 加密存储 |
+| 密码 | 使用 scrypt 加盐哈希存储（`salt:hash`） |
 | 接口风格 | 接近 RESTful，统一响应 `{ code, msg, data }` |
+| 扩展能力 | 节日问答接口对接 OpenAI 兼容大模型，密钥只存后端 `backend/.env` |
 
 ### 2.3 数据与页面结构
 
@@ -93,6 +95,7 @@ project/
 ├── profile.html              个人中心
 ├── search.html               搜索结果页
 ├── about.html                关于页
+├── ai.html                   节日问答页（大模型 / 本地知识库双模式）
 ├── agents.md                 开发规则（命名/目录/风格）
 ├── README.md                 本文件
 ├── hgj406_prompt.md          提示词记录（追加写入）
@@ -160,6 +163,18 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 > 接口根路径为 `http://localhost:3000/api/hgj406`，统一响应 `{ code, msg, data }`。
 > 若只启动静态服务器而未启动后端，列表页与详情页会自动回退读取 `data/hgj406-festivals.json`，保证演示不中断。
 
+### 4.3 节日问答的大模型配置（可选）
+
+问答页默认使用站内知识库回答；要启用大模型，先复制 `backend/.env.example` 为 `backend/.env`，填入 OpenAI 兼容接口的密钥：
+
+```ini
+HGJ406_LLM_BASE=https://api.deepseek.com/v1
+HGJ406_LLM_KEY=你的密钥
+HGJ406_LLM_MODEL=deepseek-chat
+```
+
+改完重启 `node server.js`，问答接口即切换为 `mode: "llm"`；上游超时（20 秒）或报错时自动降级为本地知识库，不影响页面使用。`.env` 已加入 `.gitignore`，不会进入版本库。
+
 ---
 
 ## 五、接口一览（规划）
@@ -176,6 +191,8 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 后台修改 | PUT | `/api/hgj406/admin/festivals/:id` |
 | 后台删除 | DELETE | `/api/hgj406/admin/festivals/:id` |
 | 统计概览 | GET | `/api/hgj406/admin/stat/overview` |
+| 问答能力状态 | GET | `/api/hgj406/ai/status` |
+| 节日智能问答 | POST | `/api/hgj406/ai/ask` |
 
 统一响应格式：
 
@@ -218,6 +235,7 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 12 | JS | 筛选与排序 | `search.html` 工具栏 | 关键词 + 类别 + 季节三重过滤，按相关度 / 名称 / 四季排序，并统计耗时 | 点击类别或季节胶囊按钮、切换排序下拉框，前端重新计算并渲染 |
 | 13 | JS | 关键词高亮 | `search.html` 结果卡 | 把命中的字词在标题与简介里标黄，并在命中典故或诗词时给出「典故 · 篇名」提示 | 搜索命中后随结果渲染一并生成，无需额外操作 |
 | 14 | JS | 横向长廊 | 首页「四时佳节」`#hgj406Rail` | 8 张节日卡单行横排，整条长廊向右匀速流动、首尾无缝衔接 | 页面加载后 `requestAnimationFrame` 每帧推进 0.6px；鼠标移入暂停；按住可拖动；点两侧按钮按一张卡宽度翻看 |
+| 15 | JS | 大模型问答 | `ai.html` / [js/hgj406-ai.js](js/hgj406-ai.js) | 提问后由后端检索站内节日资料并请求大模型作答，答案带节日引用胶囊与来源标签；未配置密钥时自动降级为站内知识库 | 点击「发送」或在输入框按 Enter；右侧 6 个示例问题一点即问；加载中三点呼吸动画 |
 
 ### 7.2 三处以上动画（覆盖 transition / animation / canvas）
 
@@ -231,6 +249,7 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 6 | 视差 | 首页 10 层山景 `--scrollPos` | 页面滚动 | 由 `requestAnimationFrame` 写入 CSS 变量，随滚动实时位移，无过渡延迟 |
 | 7 | animation | 列表页四时佳节 3D 轮盘 `hgj406_wheelspin` | 页面加载后常驻旋转；鼠标移入舞台暂停 | 26s `linear` `infinite`，8 张实拍按 45° 均布于半径 340px 的圆筒，`perspective:1200px`，`rotateX(-16deg)` 俯角，配 `-webkit-box-reflect` 镜面倒影 |
 | 8 | rAF 位移 | 首页四时佳节横向长廊 | 页面加载后常驻；悬停暂停；拖动跟手 | 每帧 0.6px 推进（约 36px/s），用 `transform: translate3d` 位移，超过半条长廊宽度即无缝回卷，无固定时长、无跳帧 |
+| 9 | animation | 问答页等待提示 `hgj406_dotBlink` | 提交问题后、答案返回前 | 三个圆点依次明暗，1.2s `ease-in-out` `infinite`，答案到达后随气泡淡入替换 |
 
 > 首页视差风景为课程要求的高保真复刻部分（对应 Alistair Shepherd 原作），保持原实现不改动。
 
