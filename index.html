@@ -106,15 +106,78 @@
 
 </div>
 
-<!-- ============ 四时佳节 ============ -->
-<section id="camps">
-  <div class="hgj406_section-head">
-    <div class="hgj406_eyebrow">Four Seasons</div>
-    <h2>四时佳节</h2>
-    <p>从岁首到岁暮，八个主要传统节日串起中国人的一年。</p>
-  </div>
-  <div class="hgj406_camp-grid">
-    <div class="hgj406_camp-card">
+<!-- ============ 内容区：canvas 粒子背景 + 轮播 + 选项卡 + 数字 + 知识 ============ -->
+<div class="hgj406_home">
+  <canvas class="hgj406_home__particles" id="hgj406Particles" aria-hidden="true"></canvas>
+
+  <!-- ---------- 节日精选 · 轮播图 ---------- -->
+  <section class="hgj406_showcase" id="showcase">
+    <div class="hgj406_section-head">
+      <div class="hgj406_eyebrow">Highlights</div>
+      <h2>节日精选</h2>
+      <p>团圆、追远、祈福、相守——四条线索读懂中国人的一年。</p>
+    </div>
+    <div class="hgj406_carousel" id="hgj406Carousel">
+      <div class="hgj406_carousel__viewport">
+        <article class="hgj406_slide hgj406_is-active">
+          <img src="images/fest-cny.jpg" alt="春节红灯笼与年味">
+          <div class="hgj406_slide__text">
+            <span class="hgj406_slide__era">农历正月初一 · 春</span>
+            <h3>春节 · 一元复始</h3>
+            <p>贴春联、守岁、拜年，把一年的盼头都写进门楣。</p>
+            <a class="hgj406_slide__link" href="detail.html?id=1">查看节日详情 →</a>
+          </div>
+        </article>
+        <article class="hgj406_slide">
+          <img src="images/fest-duanwu.jpg" alt="端午龙舟竞渡">
+          <div class="hgj406_slide__text">
+            <span class="hgj406_slide__era">农历五月初五 · 夏</span>
+            <h3>端午 · 龙舟竞渡</h3>
+            <p>悬艾插蒲、佩香囊、赛龙舟，一江鼓声里驱疫纳吉。</p>
+            <a class="hgj406_slide__link" href="detail.html?id=4">查看节日详情 →</a>
+          </div>
+        </article>
+        <article class="hgj406_slide">
+          <img src="images/fest-zhongqiu.jpg" alt="中秋灯笼与月色">
+          <div class="hgj406_slide__text">
+            <span class="hgj406_slide__era">农历八月十五 · 秋</span>
+            <h3>中秋 · 月圆人圆</h3>
+            <p>食月饼、赏桂花、燃灯猜谜，抬头即是一轮团圆。</p>
+            <a class="hgj406_slide__link" href="detail.html?id=6">查看节日详情 →</a>
+          </div>
+        </article>
+        <article class="hgj406_slide">
+          <img src="images/fest-chuxi.jpg" alt="除夕年夜饭">
+          <div class="hgj406_slide__text">
+            <span class="hgj406_slide__era">农历腊月最后一日 · 冬</span>
+            <h3>除夕 · 守岁围炉</h3>
+            <p>一桌年夜饭、一副新桃符，旧岁至此而除。</p>
+            <a class="hgj406_slide__link" href="detail.html?id=9">查看节日详情 →</a>
+          </div>
+        </article>
+      </div>
+      <button type="button" class="hgj406_carousel__arrow hgj406_carousel__arrow--prev" data-dir="-1" aria-label="上一张">‹</button>
+      <button type="button" class="hgj406_carousel__arrow hgj406_carousel__arrow--next" data-dir="1" aria-label="下一张">›</button>
+      <div class="hgj406_carousel__dots" id="hgj406Dots"></div>
+    </div>
+  </section>
+
+  <!-- ---------- 四时佳节 · 选项卡筛选 ---------- -->
+  <section class="hgj406_seasons" id="camps">
+    <div class="hgj406_section-head">
+      <div class="hgj406_eyebrow">Four Seasons</div>
+      <h2>四时佳节</h2>
+      <p>从岁首到岁暮，八个主要传统节日串起中国人的一年。</p>
+    </div>
+    <div class="hgj406_tabs" id="hgj406Tabs" role="tablist" aria-label="按季节筛选节日">
+      <button type="button" class="hgj406_tab hgj406_is-active" data-season="all" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="hgj406_tab" data-season="spring" role="tab" aria-selected="false">春</button>
+      <button type="button" class="hgj406_tab" data-season="summer" role="tab" aria-selected="false">夏</button>
+      <button type="button" class="hgj406_tab" data-season="autumn" role="tab" aria-selected="false">秋</button>
+      <button type="button" class="hgj406_tab" data-season="winter" role="tab" aria-selected="false">冬</button>
+    </div>
+  <div class="hgj406_camp-grid" id="hgj406CampGrid">
+    <a class="hgj406_camp-card" href="detail.html?id=3" data-season="spring">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">清明</span>
         <img src="images/fest-qingming.jpg" alt="清明节踏青" loading="lazy">
@@ -124,8 +187,8 @@
         <div class="hgj406_meta"><span>📅 公历四月五日前后</span><span>春</span></div>
         <p class="hgj406_desc">扫墓祭祖与踏青郊游并行，慎终追远，亦不负春光。</p>
       </div>
-    </div>
-    <div class="hgj406_camp-card">
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=4" data-season="summer">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">端午</span>
         <img src="images/fest-duanwu.jpg" alt="端午龙舟竞渡" loading="lazy">
@@ -135,8 +198,8 @@
         <div class="hgj406_meta"><span>📅 农历五月初五</span><span>夏</span></div>
         <p class="hgj406_desc">悬艾插蒲、佩香囊、赛龙舟，纪念屈原亦驱疫避邪。</p>
       </div>
-    </div>
-    <div class="hgj406_camp-card">
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=6" data-season="autumn">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">中秋</span>
         <img src="images/fest-zhongqiu.jpg" alt="中秋灯笼" loading="lazy">
@@ -146,8 +209,8 @@
         <div class="hgj406_meta"><span>📅 农历八月十五</span><span>秋</span></div>
         <p class="hgj406_desc">月圆人圆，食月饼、赏桂花、燃灯猜谜，阖家团圆。</p>
       </div>
-    </div>
-    <div class="hgj406_camp-card">
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=7" data-season="autumn">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">重阳</span>
         <img src="images/fest-chongyang.jpg" alt="重阳登高" loading="lazy">
@@ -157,8 +220,8 @@
         <div class="hgj406_meta"><span>📅 农历九月初九</span><span>秋</span></div>
         <p class="hgj406_desc">插茱萸、饮菊酒、登高远眺，取步步高升之意。</p>
       </div>
-    </div>
-    <div class="hgj406_camp-card">
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=1" data-season="spring">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">春节</span>
         <img src="images/fest-cny.jpg" alt="春节红灯笼" loading="lazy">
@@ -168,8 +231,8 @@
         <div class="hgj406_meta"><span>📅 农历正月初一</span><span>春</span></div>
         <p class="hgj406_desc">贴春联、守岁、拜年、放爆竹，一年中最隆重的节日。</p>
       </div>
-    </div>
-    <div class="hgj406_camp-card">
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=5" data-season="summer">
       <div class="hgj406_camp-img">
         <span class="hgj406_camp-tag">七夕</span>
         <img src="images/fest-qixi.jpg" alt="七夕乞巧图" loading="lazy">
@@ -179,12 +242,44 @@
         <div class="hgj406_meta"><span>📅 农历七月初七</span><span>夏</span></div>
         <p class="hgj406_desc">穿针乞巧、拜织女、观星，中国最浪漫的传统节日。</p>
       </div>
-    </div>
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=10" data-season="winter">
+      <div class="hgj406_camp-img">
+        <span class="hgj406_camp-tag">腊八</span>
+        <img src="images/fest-laba.jpg" alt="腊八粥食" loading="lazy">
+      </div>
+      <div class="hgj406_camp-body">
+        <h3>腊八熬粥</h3>
+        <div class="hgj406_meta"><span>农历十二月初八</span><span>冬</span></div>
+        <p class="hgj406_desc">五谷杂粮一锅慢煨，年味从这碗腊八粥开始。</p>
+      </div>
+    </a>
+    <a class="hgj406_camp-card" href="detail.html?id=9" data-season="winter">
+      <div class="hgj406_camp-img">
+        <span class="hgj406_camp-tag">除夕</span>
+        <img src="images/fest-chuxi.jpg" alt="除夕年夜饭" loading="lazy">
+      </div>
+      <div class="hgj406_camp-body">
+        <h3>除夕守岁</h3>
+        <div class="hgj406_meta"><span>农历腊月最后一日</span><span>冬</span></div>
+        <p class="hgj406_desc">围炉守岁、辞旧迎新，一桌年夜饭等一句团圆。</p>
+      </div>
+    </a>
   </div>
 </section>
 
+  <!-- ---------- 岁时数字 · 滚动计数 ---------- -->
+  <section class="hgj406_numbers" id="numbers">
+    <div class="hgj406_numbers__grid">
+      <div class="hgj406_numbers__item"><b data-count="17">0</b><span>收录节日</span></div>
+      <div class="hgj406_numbers__item"><b data-count="8">0</b><span>核心传统节日</span></div>
+      <div class="hgj406_numbers__item"><b data-count="4">0</b><span>四时节序</span></div>
+      <div class="hgj406_numbers__item"><b data-count="24">0</b><span>二十四节气</span></div>
+    </div>
+  </section>
+
 <!-- ============ 岁时知识 ============ -->
-<section id="guides">
+<section class="hgj406_knowledge" id="guides">
   <div class="hgj406_section-head">
     <div class="hgj406_eyebrow">Knowledge</div>
     <h2>岁时知识</h2>
@@ -221,6 +316,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <!-- ============ 主题切换 ============ -->
 <div class="hgj406_theme-picker" role="group" aria-label="切换配色">
@@ -304,6 +400,7 @@
 })();
 </script>
 
+<script src="js/hgj406-index.js"></script>
 <script src="js/hgj406-common.js"></script>
 </body>
 </html>

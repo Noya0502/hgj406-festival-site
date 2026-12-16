@@ -2482,3 +2482,253 @@ body.hgj406_admin-body { background: var(--paper); }
   .hgj406_admin__panel.hgj406_is-on[data-panel="overview"] { flex: none; }
   .hgj406_pane { min-height: 240px; }
 }
+
+/* ============================================================
+   第十四部分：首页内容区（粒子背景 / 轮播图 / 选项卡 / 数字 / 知识）
+   ============================================================ */
+
+/* 内容区容器：粒子画布垫底，各板块浮在其上 */
+.hgj406_home {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff8f0 0%, #fdf2e4 38%, #fff6ec 70%, #fff8f0 100%);
+}
+.hgj406_home__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.hgj406_home > section { position: relative; z-index: 1; }
+
+/* 板块标题补一枚小印章式短线 */
+.hgj406_section-head h2 { position: relative; }
+.hgj406_section-head h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ---------- 轮播图 ---------- */
+.hgj406_carousel { position: relative; max-width: 1180px; margin: 0 auto; }
+.hgj406_carousel__viewport {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #2a231d;
+  box-shadow: 0 24px 60px rgba(58, 32, 20, .18);
+}
+.hgj406_slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .9s ease, transform 1.2s cubic-bezier(.22, .61, .36, 1);
+  pointer-events: none;
+}
+.hgj406_slide.hgj406_is-active { opacity: 1; transform: scale(1); pointer-events: auto; }
+.hgj406_slide img { width: 100%; height: 100%; object-fit: cover; }
+.hgj406_slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20, 11, 8, .94) 0%, rgba(20, 11, 8, .74) 38%, rgba(20, 11, 8, .18) 68%, rgba(20, 11, 8, .05) 100%),
+    linear-gradient(0deg, rgba(20, 11, 8, .55) 0%, rgba(20, 11, 8, 0) 42%);
+}
+.hgj406_slide__text {
+  position: absolute;
+  left: 6%;
+  bottom: 14%;
+  z-index: 2;
+  max-width: 540px;
+  color: #fff8f0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+.hgj406_slide__era {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 216, 168, .55);
+  border-radius: 999px;
+  font-size: .76rem;
+  letter-spacing: 2px;
+  color: #ffd8a8;
+}
+.hgj406_slide__text h3 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.hgj406_slide__text p { margin: 12px 0 18px; font-size: .95rem; color: rgba(255, 248, 240, .82); }
+.hgj406_slide__link {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .88rem;
+  letter-spacing: 2px;
+  transition: background .3s ease, transform .3s ease;
+}
+.hgj406_slide__link:hover { background: var(--accent-dark); transform: translateX(4px); }
+
+.hgj406_carousel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: rgba(28, 16, 12, .34);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+.hgj406_carousel__arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+.hgj406_carousel__arrow--prev { left: 18px; }
+.hgj406_carousel__arrow--next { right: 18px; }
+
+.hgj406_carousel__dots {
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hgj406_carousel__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+  transition: width .35s ease, background .35s ease;
+}
+.hgj406_carousel__dot:hover { background: rgba(255, 255, 255, .8); }
+.hgj406_carousel__dot.hgj406_is-active {
+  width: 26px;
+  background: var(--accent);
+  animation: hgj406_dotBreath 1.8s ease-in-out infinite;
+}
+@keyframes hgj406_dotBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 93, 58, .45); }
+  50%      { box-shadow: 0 0 0 7px rgba(232, 93, 58, 0); }
+}
+
+/* ---------- 选项卡 ---------- */
+.hgj406_tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: -18px 0 36px;
+}
+.hgj406_tab {
+  padding: 8px 24px;
+  border: 1px solid rgba(45, 42, 38, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  color: #6b5f52;
+  font-family: inherit;
+  font-size: .92rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all .28s ease;
+}
+.hgj406_tab:hover { border-color: var(--accent); color: var(--accent); }
+.hgj406_tab.hgj406_is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(232, 93, 58, .28);
+}
+
+/* 卡片改为链接 + 筛选显隐 + 浮入动画 */
+.hgj406_camp-card { display: block; color: inherit; }
+.hgj406_camp-card.hgj406_is-off { display: none; }
+.hgj406_camp-card.hgj406_pop { animation: hgj406_pop .5s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes hgj406_pop {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 首页 8 个节日排成两行四列，避免末行只剩两张卡留白 */
+.hgj406_seasons .hgj406_camp-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.hgj406_seasons .hgj406_camp-img { height: 168px; }
+.hgj406_seasons .hgj406_camp-body { padding: 16px 16px 18px; }
+.hgj406_seasons .hgj406_camp-body h3 { font-size: 1.02rem; }
+
+/* ---------- 岁时数字 ---------- */
+.hgj406_numbers { padding: 0 5%; }
+.hgj406_numbers__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(45, 42, 38, .12);
+  box-shadow: 0 18px 44px rgba(58, 32, 20, .14);
+}
+.hgj406_numbers__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 12px;
+  background: #2a231d;
+  color: #c4b8a8;
+}
+.hgj406_numbers__item b {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffcf9b;
+  letter-spacing: 2px;
+}
+.hgj406_numbers__item span { font-size: .82rem; letter-spacing: 2px; }
+
+/* ---------- 岁时知识：hover 出现箭头 ---------- */
+.hgj406_knowledge .hgj406_guide-item::after {
+  content: "→";
+  margin-left: auto;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.hgj406_knowledge .hgj406_guide-item:hover::after { opacity: 1; transform: none; }
+
+@media (max-width: 1080px) {
+  .hgj406_seasons .hgj406_camp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .hgj406_carousel__viewport { aspect-ratio: 4 / 3; }
+  .hgj406_slide__text { left: 7%; right: 7%; bottom: 18%; }
+  .hgj406_numbers__grid { grid-template-columns: 1fr 1fr; }
+  .hgj406_tabs { flex-wrap: wrap; margin-bottom: 26px; }
+}
