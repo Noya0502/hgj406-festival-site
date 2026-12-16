@@ -235,9 +235,9 @@
   const picsEl = document.getElementById('pics');
   if (picsEl) {
     picsEl.addEventListener('click', function (e) {
-      const btn = e.target.closest('.hgj406_pic');
+      const btn = e.target.closest('.hgj406_pick');
       if (!btn) return;
-      picsEl.querySelectorAll('.hgj406_pic').forEach(function (b) {
+      picsEl.querySelectorAll('.hgj406_pick').forEach(function (b) {
         b.classList.toggle('hgj406_is-active', b === btn);
       });
       currentArt = btn.dataset.img === 'art' ? artUrl : btn.dataset.img;

@@ -600,3 +600,30 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
   - 六张游戏卡片 hover 时透出对应节日实拍；
   - 玩法文案由「九块年画」改为「拼块」，与新图案选择保持一致。
 - 验证（无头 Chrome 1440×1200）：`/api/hgj406/festivals/8` 返回 hero=images/fest-dongzhi.jpg；拼图切到「冬至」后拼块与预览层背景均为该图，控制台无报错；探索页 slug 残留 0 处。
+
+---
+
+## 2026-12-16 23:05 | DeepSeek-V4.1-Flash
+
+```
+不对啊，这怎么露出来了，我的意思是这种大字图换成真实下载的图，不是把我屋檐换了
+```
+
+**问题定位与修复**
+
+- 屋檐异常：上一轮新增的拼图图案按钮类名 `.hgj406_pic` 与探索页屋檐照片容器 `.hgj406_pic` 同名，按钮的白底、内边距、描边被套到屋檐容器上，才出现红面板右侧的浅色块。已把按钮类名改为 `.hgj406_pick` / `.hgj406_picks`（`game.html`、`huguojing.css`、`js/hgj406-game.js` 三处同步），屋檐恢复原样。
+- 另修正 `.hgj406_list a` 的 `background-size: cover` 误伤竖纹底：改为只在 `:hover` 时铺图。
+
+**大字占位换成实拍照片（9 张，探索页）**
+
+| 位置 | 原占位 | 配图 |
+|---|---|---|
+| 藏品卡 1 | 大字「福」 | `images/explore-fu.jpg` 门上倒贴福字 |
+| 藏品卡 2 | 大字「灯」 | `images/explore-deng.jpg` 元宵街市灯彩 |
+| 藏品卡 3 | 大字「艾」 | `images/explore-ai.jpg` 端午悬艾与香囊 |
+| 非遗大图 | 大字「非」 | `images/explore-heritage.jpg` 木版年画印制 |
+| 专题 1–5 | 大字 器/书/风/人/展 | `explore-qi.jpg` 节庆器物、`explore-shu.jpg` 书案笔墨、`explore-feng.jpg` 舞龙、`explore-ren.jpg` 京剧妆造、`explore-zhan.jpg` 展厅 |
+
+- 图片统一压缩到 900px 宽、JPEG 质量 86（62–168KB）。
+- 版式：藏品图 hover 轻微放大并加半透明图注；专题卡改为照片 + 底部深色渐变蒙层，文字转白；非遗大图加左下角图注。
+- 验证（无头 Chrome 1440×2600）：`.hgj406_box` 内已无多余背景块（LAYERS 为空），9 张图全部加载（brokenImgs=0），拼图换图仍正常，控制台无报错。

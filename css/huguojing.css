@@ -3514,13 +3514,16 @@ body.hgj406_page--cal .hgj406_cal__today {
    第二十部分：补齐图片（探索页节日实拍 / 小游戏配图）
    ============================================================ */
 
-/* 探索页：八个节日入口 hover 时浮现实拍照片 */
+/* 探索页：八个节日入口 hover 时浮现实拍照片（仅 hover 时铺图，避免影响竖纹底） */
 .hgj406_list a {
-  background-size: cover;
-  background-position: center;
   transition: color .28s ease, background-image .28s ease, transform .28s ease;
 }
-.hgj406_list a:hover { transform: translateY(-2px); }
+.hgj406_list a:hover {
+  transform: translateY(-2px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 .hgj406_list a:nth-child(1):hover {
   background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-cny.jpg");
 }
@@ -3556,8 +3559,8 @@ body.hgj406_page--cal .hgj406_cal__today {
 }
 
 /* 拼图图案选择 */
-.hgj406_pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.hgj406_pic {
+.hgj406_picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.hgj406_pick {
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -3569,8 +3572,8 @@ body.hgj406_page--cal .hgj406_cal__today {
   cursor: pointer;
   transition: all .28s ease;
 }
-.hgj406_pic:hover { border-color: var(--gold); color: var(--wall-red); }
-.hgj406_pic.hgj406_is-active {
+.hgj406_pick:hover { border-color: var(--gold); color: var(--wall-red); }
+.hgj406_pick.hgj406_is-active {
   background: var(--gold);
   border-color: var(--gold);
   color: #fff;
@@ -3599,4 +3602,60 @@ body.hgj406_page--cal .hgj406_cal__today {
 }
 .hgj406_games > *:nth-child(6):hover {
   background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-qixi.jpg");
+}
+
+/* 探索页：把原先的大字占位块换成实拍照片 */
+.hgj406_obj__img--photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+}
+.hgj406_obj:hover .hgj406_obj__img--photo { transform: scale(1.05); }
+.hgj406_obj__cap {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 2px 10px;
+  border-radius: 2px;
+  background: rgba(20, 12, 10, .52);
+  color: #f7f1e6;
+  font-size: .72rem;
+  letter-spacing: 2px;
+  backdrop-filter: blur(4px);
+}
+
+.hgj406_topic--photo {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0 18px 16px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: left;
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.hgj406_topic--photo strong { color: #fff; font-size: 1.05rem; letter-spacing: 2px; }
+.hgj406_topic--photo em { color: rgba(247, 241, 230, .78); font-size: .8rem; font-style: normal; }
+.hgj406_topic--photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(40, 20, 10, .28);
+}
+
+.hgj406_split__art--photo {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.hgj406_split__art .hgj406_split__cap {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  color: #f7f1e6;
+  font-size: .78rem;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
 }
