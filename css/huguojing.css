@@ -3280,3 +3280,83 @@ body.hgj406_page--cal .hgj406_foot__logo { color: #221c3a; }
 body.hgj406_page--cal .hgj406_foot__links a { color: #4a3f8a; }
 body.hgj406_page--cal .hgj406_foot__links a:hover { color: #cf4a33; }
 body.hgj406_page--cal .hgj406_foot__copy { color: #7a7396; }
+
+/* ============================================================
+   第十八部分：液态玻璃材质（参考开源 liquid-glass 的折射方案）
+   backdrop-filter 引用 SVG feDisplacementMap 滤镜，让背景产生
+   真实的位移与模糊；再叠双向高光与内阴影，做出玻璃厚度感
+   ============================================================ */
+
+.hgj406_lg-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* 主玻璃面：导航、月历面板、信息卡、清单、页脚 */
+body.hgj406_page--cal .hgj406_nav,
+body.hgj406_page--cal .hgj406_cal__panel,
+body.hgj406_page--cal .hgj406_cal__info,
+body.hgj406_page--cal .hgj406_cal__month,
+body.hgj406_page--cal .hgj406_foot {
+  /* 不支持 SVG 滤镜时退回普通毛玻璃 */
+  backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: url(#hgj406LiquidGlass) blur(3px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: url(#hgj406LiquidGlass) blur(3px) saturate(190%);
+  background-image:
+    radial-gradient(120% 82% at 12% -12%, rgba(255, 255, 255, .66), rgba(255, 255, 255, 0) 56%),
+    radial-gradient(100% 76% at 92% 112%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(158deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .05) 62%, rgba(190, 200, 255, .16));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .98),
+    inset 0 -14px 26px rgba(120, 110, 190, .13),
+    inset 0 0 0 1px rgba(255, 255, 255, .4),
+    0 26px 60px rgba(90, 80, 160, .18);
+}
+
+/* 玻璃边缘：顶部一道亮线，底部一道折射暗线 */
+body.hgj406_page--cal .hgj406_nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 30%, rgba(255, 255, 255, .95) 70%, rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* 月历格：悬停时也参与折射，像一块小玻璃 */
+body.hgj406_page--cal .hgj406_cal__cell:hover {
+  backdrop-filter: url(#hgj406LiquidGlass) blur(2px) saturate(180%);
+  -webkit-backdrop-filter: url(#hgj406LiquidGlass) blur(2px) saturate(180%);
+  background-image:
+    radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, .72), rgba(255, 255, 255, .12) 70%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .95),
+    inset 0 -8px 16px rgba(120, 110, 190, .14),
+    0 10px 22px rgba(90, 80, 160, .14);
+}
+
+/* 选中滑块：更强折射 + 高光，像厚度明显的玻璃块 */
+.hgj406_cal__slider {
+  backdrop-filter: url(#hgj406LiquidGlassStrong) blur(2px) saturate(200%);
+  -webkit-backdrop-filter: url(#hgj406LiquidGlassStrong) blur(2px) saturate(200%);
+  background-image:
+    radial-gradient(130% 96% at 18% -8%, rgba(255, 255, 255, .96), rgba(255, 255, 255, .26) 58%),
+    linear-gradient(150deg, rgba(255, 255, 255, .58), rgba(196, 204, 255, .34));
+  box-shadow:
+    0 16px 32px rgba(110, 90, 200, .3),
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -10px 20px rgba(140, 130, 235, .2),
+    inset 0 0 0 1px rgba(255, 255, 255, .55);
+}
+
+/* 操作按钮与「今天」也做成小玻璃块 */
+body.hgj406_page--cal .hgj406_cal__btn,
+body.hgj406_page--cal .hgj406_cal__today {
+  backdrop-filter: url(#hgj406LiquidGlass) blur(2px) saturate(190%);
+  -webkit-backdrop-filter: url(#hgj406LiquidGlass) blur(2px) saturate(190%);
+  background-image: radial-gradient(120% 120% at 22% 0%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .3));
+}
+
+/* 动效偏好为「减少」时关掉背景流动 */
+@media (prefers-reduced-motion: reduce) {
+  body.hgj406_page--cal::after { animation: none; }
+}

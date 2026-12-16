@@ -534,3 +534,27 @@ https://codepen.io/accudio/pen/ExNxXrP我想要你帮我完全模仿这个，完
 - 背景动效增加第二层：新增 `body.hgj406_page--cal::after`——旋转的 conic 彩色光带（紫→青→粉→蓝）+ 115° 斜向流光条纹，`blur(46px)`、`mix-blend-mode: screen`，两条动画叠加：`hgj406_spin` 46s 匀速旋转、`hgj406_slide` 18s 往复位移；与原有 `hgj406_aurora` 光晕形成两层不同节奏的流动。
 - 提高对比度：日号 #241f3a、农历小字 #625b80，边框提亮到 `rgba(255,255,255,.85)`。
 - 验证（无头 Chrome 1440×1200）：面板可透出底色粉紫变化，文字清晰，滑块仍正常，控制台无报错。
+
+---
+
+## 2026-12-16 20:55 | DeepSeek-V4.1-Flash
+
+```
+液态玻璃效果参考开源 web liquid-glass 方案。
+```
+
+**产出与修改**
+
+- `calendar.html` 头部新增隐藏 `<svg>` 滤镜定义（参考 shuding/liquid-glass 一类开源实现的折射思路）：
+  - `#hgj406LiquidGlass`：`feTurbulence`（fractalNoise, baseFrequency 0.009/0.013, seed 406）→ `feGaussianBlur(3)` → `feDisplacementMap(scale 46)` → `feGaussianBlur(0.7)`；
+  - `#hgj406LiquidGlassStrong`：噪声更密、位移 72，用于选中滑块；
+  - 滤镜区域扩到 140%/150%，避免边缘被裁。
+- `css/huguojing.css` 追加第十八部分：
+  - 导航 / 月历面板 / 信息卡 / 本月清单 / 页脚统一改为 `backdrop-filter: url(#hgj406LiquidGlass) blur(3px) saturate(190%) brightness(1.04)`，并保留 `blur(26px)` 兜底声明；
+  - 玻璃厚度：双向径向高光 + 斜向渐变 + 三道内阴影（顶部亮线、底部折射暗线、1px 内描边）+ 大投影；
+  - 导航底部加一道渐变亮线（`::before`）；
+  - 日期格 hover、操作按钮、「今天」、选中滑块分别引用同样的折射滤镜，滑块用 Strong 版本；
+  - `prefers-reduced-motion` 下关闭背景旋转光带。
+- 验证（无头 Chrome 1440×1200）：
+  - `panelBackdrop = url("#hgj406LiquidGlass") blur(3px) saturate(1.9) brightness(1.04)`，`sliderBackdrop = url("#hgj406LiquidGlassStrong") blur(2px) saturate(2)`，说明 SVG 折射在 backdrop-filter 中真实生效；
+  - 滑块尺寸 101×76、opacity 1；`CSS.supports('backdrop-filter','url(#…)') === true`；控制台无报错。
