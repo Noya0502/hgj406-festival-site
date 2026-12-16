@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--
   ============================================================
   姓名：胡国静 | 学号：24003140406 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
@@ -67,12 +67,12 @@
         <strong>年画拼图</strong>
         <p>九宫格滑动拼图，取意“藏宝拼拼乐”。把打散的年画还原如初。</p>
       </a>
-      <div class="hgj406_game-card hgj406_game-card--soon">
-        <span class="hgj406_game-card__tag">敬请期待</span>
+      <a class="hgj406_game-card" href="#quiz">
+        <span class="hgj406_game-card__tag">可玩</span>
         <span class="hgj406_game-card__glyph">谜</span>
         <strong>灯谜猜猜乐</strong>
-        <p>上元灯下悬谜，猜中者得彩。题库整理中。</p>
-      </div>
+        <p>十道岁时知识题，答完逐题给出解析与得分。</p>
+      </a>
       <div class="hgj406_game-card hgj406_game-card--soon">
         <span class="hgj406_game-card__tag">敬请期待</span>
         <span class="hgj406_game-card__glyph">九</span>
@@ -120,12 +120,18 @@
         <h3>玩法说明</h3>
         <ul class="hgj406_rules">
           <li>点击与空位上下左右相邻的方块，方块会滑入空位。</li>
-          <li>把 9 块年画按原来的位置还原，即为通关。</li>
+          <li>也可用键盘 ↑ ↓ ← → 移动空位旁的方块。</li>
+          <li>把全部年画按原来的位置还原，即为通关。</li>
           <li>按住「查看原图」可对照完整画面。</li>
         </ul>
+        <div class="hgj406_levels" id="levels" role="group" aria-label="选择难度">
+          <button type="button" class="hgj406_level hgj406_is-active" data-size="3">3 × 3</button>
+          <button type="button" class="hgj406_level" data-size="4">4 × 4</button>
+        </div>
         <div class="hgj406_stats">
           <div><span>步数</span><strong id="moves">0</strong></div>
           <div><span>用时</span><strong id="time">00:00</strong></div>
+          <div><span>最佳</span><strong id="best">--</strong></div>
         </div>
         <div class="hgj406_panel__actions">
           <button type="button" class="hgj406_btn hgj406_btn--solid" id="shuffle">打乱重来</button>
@@ -137,12 +143,40 @@
   </div>
 </section>
 
+<!-- ============ 节日知识挑战 ============ -->
+<section class="hgj406_sec" id="quiz">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__head">
+      <div class="hgj406_sec__eyebrow">QUIZ</div>
+      <h2 class="hgj406_sec__title">节日知识挑战</h2>
+      <p class="hgj406_sec__lead">十道题，考考你对岁时节令的了解。答完会给出每题的解析。</p>
+    </div>
+
+    <div class="hgj406_quiz" id="quizBox">
+      <div class="hgj406_quiz__head">
+        <span class="hgj406_quiz__step" id="quizStep">第 1 / 10 题</span>
+        <span class="hgj406_quiz__score" id="quizScore">0 分</span>
+      </div>
+      <div class="hgj406_quiz__track"><i id="quizTrack" style="width:10%"></i></div>
+      <h3 class="hgj406_quiz__q" id="quizQ">题目加载中…</h3>
+      <div class="hgj406_quiz__opts" id="quizOpts"></div>
+      <p class="hgj406_quiz__tip" id="quizTip"></p>
+      <div class="hgj406_quiz__end" id="quizEnd">
+        <b id="quizEndScore">0 分</b>
+        <span id="quizEndText">共 10 题</span>
+        <button type="button" class="hgj406_btn hgj406_btn--solid" id="quizAgain">再答一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 页脚 ============ -->
 <footer class="hgj406_foot">
   <div class="hgj406_foot__logo">中国传统节日主题网站</div>
   <div class="hgj406_foot__links">
     <a href="index.html">首页</a>
     <a href="explore.html">探索</a>
+    <a href="calendar.html">日历</a>
     <a href="game.html">小游戏</a>
     <a href="list.html">节日一览</a>
     <a href="search.html">检索</a>
@@ -195,146 +229,10 @@ var hgj406_ART = [
 ].join('');
 var hgj406_ART_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(hgj406_ART);
 
-/* ============================================================
-   2. 拼图逻辑（3×3 滑动拼图）
-   hgj406_state 记录每个格位上的拼块编号，8 表示空位
-   ============================================================ */
-var hgj406_boardEl = document.getElementById('board');
-var hgj406_previewEl = document.getElementById('preview');
-var hgj406_movesEl = document.getElementById('moves');
-var hgj406_timeEl = document.getElementById('time');
-var hgj406_resultEl = document.getElementById('result');
-
-var hgj406_state = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-var hgj406_moves = 0;
-var hgj406_seconds = 0;
-var hgj406_timerId = null;
-var hgj406_started = false;
-var hgj406_solved = false;
-
-/* 把整张图作为背景铺在棋盘预览层 */
-hgj406_previewEl.style.backgroundImage = 'url("' + hgj406_ART_URL + '")';
-
-/* 取拼块的背景定位：3×3 时用 0% / 50% / 100% */
-function hgj406_bgPos(piece) {
-  var hgj406_col = piece % 3;
-  var hgj406_row = Math.floor(piece / 3);
-  return (hgj406_col * 50) + '% ' + (hgj406_row * 50) + '%';
-}
-
-/* 渲染棋盘 */
-function hgj406_render() {
-  hgj406_boardEl.innerHTML = '';
-  hgj406_state.forEach(function (piece, pos) {
-    var hgj406_tile = document.createElement('button');
-    hgj406_tile.type = 'button';
-    hgj406_tile.className = 'hgj406_tile' + (piece === 8 ? ' hgj406_tile--blank' : '');
-    hgj406_tile.dataset.pos = pos;
-    if (piece !== 8) {
-      hgj406_tile.style.backgroundImage = 'url("' + hgj406_ART_URL + '")';
-      hgj406_tile.style.backgroundPosition = hgj406_bgPos(piece);
-      hgj406_tile.setAttribute('aria-label', '拼块 ' + (piece + 1));
-    } else {
-      hgj406_tile.setAttribute('aria-label', '空位');
-    }
-    hgj406_tile.addEventListener('click', function () { hgj406_onTileClick(pos); });
-    hgj406_boardEl.appendChild(hgj406_tile);
-  });
-}
-
-/* 点击拼块 */
-function hgj406_onTileClick(pos) {
-  if (hgj406_solved) return;
-  var hgj406_blank = hgj406_state.indexOf(8);
-  var hgj406_sameRow = Math.floor(pos / 3) === Math.floor(hgj406_blank / 3);
-  var hgj406_sameCol = pos % 3 === hgj406_blank % 3;
-  var hgj406_adjacent = (hgj406_sameRow && Math.abs(pos - hgj406_blank) === 1) || (hgj406_sameCol && Math.abs(pos - hgj406_blank) === 3);
-  if (!hgj406_adjacent) return;
-
-  /* 交换 */
-  hgj406_state[hgj406_blank] = hgj406_state[pos];
-  hgj406_state[pos] = 8;
-  hgj406_moves++;
-  hgj406_movesEl.textContent = hgj406_moves;
-
-  if (!hgj406_started) { hgj406_started = true; hgj406_startTimer(); }
-  hgj406_render();
-  hgj406_checkWin();
-}
-
-/* 计时 */
-function hgj406_startTimer() {
-  hgj406_timerId = setInterval(function () {
-    hgj406_seconds++;
-    var hgj406_m = String(Math.floor(hgj406_seconds / 60)).padStart(2, '0');
-    var hgj406_s = String(hgj406_seconds % 60).padStart(2, '0');
-    hgj406_timeEl.textContent = hgj406_m + ':' + hgj406_s;
-  }, 1000);
-}
-
-function hgj406_stopTimer() {
-  if (hgj406_timerId) { clearInterval(hgj406_timerId); hgj406_timerId = null; }
-}
-
-/* 判断是否通关 */
-function hgj406_checkWin() {
-  var hgj406_win = hgj406_state.every(function (piece, hgj406_i) { return piece === hgj406_i; });
-  if (hgj406_win) {
-    hgj406_solved = true;
-    hgj406_stopTimer();
-    hgj406_resultEl.classList.add('hgj406_is-on');
-    hgj406_resultEl.textContent = '恭喜通关！共 ' + hgj406_moves + ' 步，用时 ' + hgj406_timeEl.textContent + '。';
-  }
-}
-
-/* 打乱：从通关状态随机走合法步，保证一定可解 */
-function hgj406_shuffle() {
-  hgj406_stopTimer();
-  hgj406_solved = false;
-  hgj406_started = false;
-  hgj406_moves = 0;
-  hgj406_seconds = 0;
-  hgj406_movesEl.textContent = '0';
-  hgj406_timeEl.textContent = '00:00';
-  hgj406_resultEl.classList.remove('hgj406_is-on');
-  hgj406_resultEl.textContent = '';
-
-  hgj406_state = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-  for (var hgj406_i = 0; hgj406_i < 260; hgj406_i++) {
-    var hgj406_blank = hgj406_state.indexOf(8);
-    var hgj406_cand = [];
-    if (hgj406_blank % 3 > 0) hgj406_cand.push(hgj406_blank - 1);
-    if (hgj406_blank % 3 < 2) hgj406_cand.push(hgj406_blank + 1);
-    if (hgj406_blank > 2) hgj406_cand.push(hgj406_blank - 3);
-    if (hgj406_blank < 6) hgj406_cand.push(hgj406_blank + 3);
-    var hgj406_pick = hgj406_cand[Math.floor(Math.random() * hgj406_cand.length)];
-    hgj406_state[hgj406_blank] = hgj406_state[hgj406_pick];
-    hgj406_state[hgj406_pick] = 8;
-  }
-  hgj406_render();
-}
-
-/* 查看原图：按住显示 */
-var hgj406_peekBtn = document.getElementById('peek');
-function hgj406_showPreview() { hgj406_previewEl.classList.add('hgj406_is-on'); }
-function hgj406_hidePreview() { hgj406_previewEl.classList.remove('hgj406_is-on'); }
-hgj406_peekBtn.addEventListener('mousedown', hgj406_showPreview);
-hgj406_peekBtn.addEventListener('mouseup', hgj406_hidePreview);
-hgj406_peekBtn.addEventListener('mouseleave', hgj406_hidePreview);
-hgj406_peekBtn.addEventListener('touchstart', hgj406_showPreview, { passive: true });
-hgj406_peekBtn.addEventListener('touchend', hgj406_hidePreview);
-hgj406_peekBtn.addEventListener('click', function () {
-  /* 点按设备上做一次短暂闪烁 */
-  hgj406_showPreview();
-  setTimeout(hgj406_hidePreview, 1200);
-});
-
-document.getElementById('shuffle').addEventListener('click', hgj406_shuffle);
-
-/* 初始状态：直接打乱 */
-hgj406_shuffle();
 </script>
+<script src="js/hgj406-game.js"></script>
 
 <script src="js/hgj406-common.js"></script>
+
 </body>
 </html>

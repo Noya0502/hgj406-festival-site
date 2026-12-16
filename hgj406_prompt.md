@@ -558,3 +558,23 @@ https://codepen.io/accudio/pen/ExNxXrP我想要你帮我完全模仿这个，完
 - 验证（无头 Chrome 1440×1200）：
   - `panelBackdrop = url("#hgj406LiquidGlass") blur(3px) saturate(1.9) brightness(1.04)`，`sliderBackdrop = url("#hgj406LiquidGlassStrong") blur(2px) saturate(2)`，说明 SVG 折射在 backdrop-filter 中真实生效；
   - 滑块尺寸 101×76、opacity 1；`CSS.supports('backdrop-filter','url(#…)') === true`；控制台无报错。
+
+---
+
+## 2026-12-16 21:30 | DeepSeek-V4.1-Flash
+
+```
+现在完善小游戏那一块
+```
+
+**产出与修改**
+
+- 拼图升级为双难度：新增 3×3 / 4×4 难度胶囊，棋盘用 CSS 变量 `--n` 驱动 `grid-template` 与 `background-size`，切难度自动重排。
+- 新增成绩系统：步数 / 用时 / 最佳三项并排；最佳成绩按难度存 `localStorage.hgj406_puzzle_best_v1`，通关时比较步数（同步数比用时）并提示「新纪录」；通关结果条改版，带「再来一局」按钮。
+- 新增键盘操作：↑ ↓ ← → 把空位旁的方块推入空位。
+- 打乱后 1.6 秒短暂显示原图，帮玩家记忆画面；「查看原图」按住与点按逻辑保留。
+- 新增第二个可玩游戏「节日知识挑战」（原「敬请期待」的灯谜卡改为可玩并锚点跳转）：10 道单选题，逐题判定、正确项高亮、错误项标红、给出解析，进度条推进，最后结算分数与评语，可「再答一次」。
+- 工程整理：把原先写在 `game.html` 里的拼图逻辑抽到 `js/hgj406-game.js`（年画 SVG 仍留在页面内联脚本，供两个脚本共用 `window.hgj406_ART_URL`），符合「各页面脚本独立成文件」的约定。
+- `css/huguojing.css` 追加第十九部分：棋盘动态列数、难度胶囊、结果条改版、答题卡（进度条、选项网格、对错配色、解析、结算区）。
+- `README.md` 第七章补入第 8、9 条 JS 效果（拼图难度与最佳纪录、知识问答）。
+- 验证（无头 Chrome 1440×1200）：默认 9 块 3 列，切 4×4 后 16 块 4 列；键盘方向键使步数 0→1；答题第 1 题选对得 10 分并显示解析，1.3 秒后进入第 2 题、进度 20%；控制台无报错。

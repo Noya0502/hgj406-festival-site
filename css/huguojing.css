@@ -3360,3 +3360,152 @@ body.hgj406_page--cal .hgj406_cal__today {
 @media (prefers-reduced-motion: reduce) {
   body.hgj406_page--cal::after { animation: none; }
 }
+
+/* ============================================================
+   第十九部分：小游戏完善（难度切换 / 最佳纪录 / 知识挑战）
+   ============================================================ */
+
+/* 拼图棋盘支持 3×3 与 4×4 动态列数 */
+.hgj406_board {
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  grid-template-rows: repeat(var(--n, 3), 1fr);
+}
+.hgj406_tile {
+  background-size: calc(var(--n, 3) * 100%) calc(var(--n, 3) * 100%);
+}
+
+/* 难度切换胶囊 */
+.hgj406_levels { display: flex; gap: 10px; margin: 0 0 16px; }
+.hgj406_level {
+  padding: 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: .86rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all .28s ease;
+}
+.hgj406_level:hover { border-color: var(--wall-red); color: var(--wall-red); }
+.hgj406_level.hgj406_is-active {
+  background: var(--wall-red);
+  border-color: var(--wall-red);
+  color: var(--paper);
+  box-shadow: 0 8px 20px rgba(158, 43, 35, .24);
+}
+
+/* 三项统计并排 */
+.hgj406_stats { gap: 22px; }
+.hgj406_stats div { min-width: 74px; }
+
+/* 通关结果条：文字 + 再来一局 */
+.hgj406_result.hgj406_is-on {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.hgj406_result b { font-size: 1rem; letter-spacing: 2px; color: var(--wall-red); }
+.hgj406_result span { font-size: .86rem; color: var(--ink-2); }
+.hgj406_result .hgj406_btn { margin-top: 6px; }
+
+/* ---------- 节日知识挑战 ---------- */
+.hgj406_quiz {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 32px 26px;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  box-shadow: 0 16px 40px rgba(90, 50, 30, .1);
+}
+.hgj406_quiz__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: .86rem;
+  letter-spacing: 2px;
+  color: var(--ink-2);
+}
+.hgj406_quiz__score { font-size: 1.05rem; font-weight: 700; color: var(--wall-red); }
+.hgj406_quiz__track {
+  height: 4px;
+  margin: 12px 0 22px;
+  border-radius: 3px;
+  background: rgba(158, 43, 35, .12);
+  overflow: hidden;
+}
+.hgj406_quiz__track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d76a4e, var(--wall-red));
+  transition: width .45s cubic-bezier(.22, .61, .36, 1);
+}
+.hgj406_quiz__q {
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+.hgj406_quiz__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hgj406_quiz__opt {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .78);
+  font-family: inherit;
+  font-size: .92rem;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .28s ease;
+}
+.hgj406_quiz__opt:hover:not(:disabled) {
+  border-color: var(--wall-red);
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(90, 50, 30, .1);
+}
+.hgj406_quiz__opt:disabled { cursor: default; }
+.hgj406_quiz__opt.hgj406_is-right {
+  border-color: #2f7d4f;
+  background: rgba(47, 125, 79, .1);
+  color: #1f5c39;
+}
+.hgj406_quiz__opt.hgj406_is-wrong {
+  border-color: var(--wall-red);
+  background: rgba(179, 48, 31, .1);
+  color: #8f2c1c;
+}
+.hgj406_quiz__tip {
+  min-height: 22px;
+  margin-top: 16px;
+  font-size: .86rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.hgj406_quiz__tip.hgj406_is-on { opacity: 1; }
+.hgj406_quiz__tip.hgj406_is-right { color: #1f5c39; }
+.hgj406_quiz__tip.hgj406_is-wrong { color: #8f2c1c; }
+.hgj406_quiz__end {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+.hgj406_quiz__end.hgj406_is-on { display: flex; }
+.hgj406_quiz__end b { font-size: 2rem; color: var(--wall-red); letter-spacing: 2px; }
+.hgj406_quiz__end span { font-size: .88rem; color: var(--ink-2); }
+.hgj406_quiz__end .hgj406_btn { margin-top: 10px; }
+
+@media (max-width: 720px) {
+  .hgj406_quiz__opts { grid-template-columns: 1fr; }
+}
