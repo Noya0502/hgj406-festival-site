@@ -139,100 +139,214 @@
     }
   }
 
-  /* ---------------- 概览 ---------------- */
-  let chart = null;
-  let chart2 = null;
+  /* ---------------- 概览：数据大屏 ---------------- */
+  let chartDonut = null;
+  let chartTrend = null;
+  let chartSeason = null;
+  let statCache = null;
+  let trendRange = 7;
+
+  const DASH_COLORS = ['#4fd1ff', '#ffd166', '#ff7a90'];
+  const SEASON_NAMES = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+
+  /** 顶部时间：日期 + 实时时钟 */
+  function startClock() {
+    const dateEl = document.getElementById('dashDate');
+    const clockEl = document.getElementById('dashClock');
+    if (!dateEl || !clockEl) return;
+    function p(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      const now = new Date();
+      dateEl.textContent = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate());
+      clockEl.textContent = p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds());
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /** KPI 列表：数值 + 进度条动画 */
+  function renderKpi(d) {
+    const box = document.getElementById('dashKpi');
+    if (!box) return;
+    const items = [
+      { name: '节日总数', value: d.festivalTotal },
+      { name: '分类总数', value: d.categoryTotal },
+      { name: '注册用户', value: d.userTotal },
+      { name: '累计浏览', value: d.views }
+    ];
+    const max = Math.max.apply(null, items.map(function (i) { return i.value; })) || 1;
+
+    box.innerHTML = items.map(function (i) {
+      return '<li class="hgj406_kpi__item">' +
+        '<span class="hgj406_kpi__name">' + i.name + '</span>' +
+        '<span class="hgj406_kpi__bar"><i data-w="' + Math.round(i.value / max * 100) + '"></i></span>' +
+        '<b class="hgj406_kpi__val">' + i.value + '</b>' +
+      '</li>';
+    }).join('');
+
+    requestAnimationFrame(function () {
+      box.querySelectorAll('.hgj406_kpi__bar i').forEach(function (el) {
+        el.style.width = el.dataset.w + '%';
+      });
+    });
+  }
+
+  /** 环形图：节日类别占比 */
+  function renderDonut(rows, total) {
+    const el = document.getElementById('hgj406Chart');
+    if (!window.echarts || !el) return;
+    if (!chartDonut) chartDonut = echarts.init(el);
+
+    chartDonut.setOption({
+      color: DASH_COLORS,
+      tooltip: { trigger: 'item', formatter: '{b}：{c} 个（{d}%）' },
+      legend: {
+        bottom: 2,
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { color: '#9dbcd8', fontSize: 11 }
+      },
+      graphic: [
+        { type: 'text', left: 'center', top: '37%', style: { text: String(total), fill: '#7fe0ff', fontSize: 30, fontFamily: 'Songti SC, SimSun, serif', textAlign: 'center' } },
+        { type: 'text', left: 'center', top: '50%', style: { text: '节日总数', fill: '#7fa6c9', fontSize: 12, textAlign: 'center' } }
+      ],
+      series: [{
+        type: 'pie',
+        radius: ['52%', '72%'],
+        center: ['50%', '44%'],
+        itemStyle: { borderColor: '#0a1526', borderWidth: 3 },
+        label: { show: false },
+        labelLine: { show: false },
+        emphasis: { scaleSize: 8, itemStyle: { shadowBlur: 18, shadowColor: 'rgba(79,209,255,.65)' } },
+        data: rows.map(function (r) { return { name: r.label, value: r.count }; })
+      }]
+    });
+    chartDonut.resize();
+  }
+
+  /** 雷达图：四季节日分布 */
+  function renderSeason(rows, total) {
+    const el = document.getElementById('hgj406Chart3');
+    if (!window.echarts || !el) return;
+    if (!chartSeason) chartSeason = echarts.init(el);
+
+    const maxV = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([3]));
+    chartSeason.setOption({
+      tooltip: { trigger: 'item' },
+      graphic: [
+        { type: 'text', left: 'center', top: '44%', style: { text: String(total), fill: '#7fe0ff', fontSize: 34, fontFamily: 'Songti SC, SimSun, serif', textAlign: 'center' } },
+        { type: 'text', left: 'center', top: '57%', style: { text: '四时节日', fill: '#7fa6c9', fontSize: 13, textAlign: 'center' } }
+      ],
+      radar: {
+        center: ['50%', '50%'],
+        radius: '68%',
+        indicator: rows.map(function (r) {
+          return { name: SEASON_NAMES[r.season] || r.label || r.season, max: maxV + 1 };
+        }),
+        axisName: { color: '#9dbcd8', fontSize: 13 },
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.22)' } },
+        splitArea: { areaStyle: { color: ['rgba(30,90,150,.10)', 'rgba(30,90,150,.03)'] } },
+        axisLine: { lineStyle: { color: 'rgba(90,170,255,.25)' } }
+      },
+      series: [{
+        type: 'radar',
+        symbolSize: 7,
+        data: [{
+          value: rows.map(function (r) { return r.count; }),
+          name: '节日数量',
+          areaStyle: { color: 'rgba(79,209,255,.30)' },
+          lineStyle: { color: '#4fd1ff', width: 2 },
+          itemStyle: { color: '#a8ecff' }
+        }]
+      }]
+    });
+    chartSeason.resize();
+  }
 
   async function loadStats() {
     const json = await api('/admin/stat/overview');
     if (!json || json.code !== 0) return;
-    const d = json.data;
+    statCache = json.data;
 
-    document.getElementById('statFestival').textContent = d.festivalTotal;
-    document.getElementById('statCategory').textContent = d.categoryTotal;
-    document.getElementById('statUser').textContent = d.userTotal;
-    document.getElementById('statViews').textContent = d.views;
-
-    const names = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
-    const el = document.getElementById('hgj406Chart');
-    if (!window.echarts || !el) return;
-    if (!chart) chart = echarts.init(el);
-
-    chart.setOption({
-      title: { text: '各季节节日数量', left: 20, top: 12, textStyle: { fontSize: 14, fontWeight: 600, color: '#3b342e' } },
-      tooltip: { trigger: 'axis' },
-      grid: { left: 50, right: 30, top: 66, bottom: 40 },
-      xAxis: {
-        type: 'category',
-        data: d.bySeason.map(function (x) { return names[x.season] || x.label || x.season; }),
-        axisLine: { lineStyle: { color: '#cfc5b6' } },
-        axisLabel: { color: '#6b5e52' }
-      },
-      yAxis: {
-        type: 'value',
-        minInterval: 1,
-        splitLine: { lineStyle: { color: '#f0ebe2' } },
-        axisLabel: { color: '#6b5e52' }
-      },
-      series: [{
-        type: 'bar',
-        barWidth: 46,
-        data: d.bySeason.map(function (x) { return x.count; }),
-        itemStyle: { color: '#9e2b23', borderRadius: [6, 6, 0, 0] },
-        label: { show: true, position: 'top', color: '#9e2b23' }
-      }]
-    });
-    chart.resize();
-    renderLast7(d.last7 || []);
+    renderKpi(statCache);
+    renderDonut(statCache.byGroup || [], statCache.festivalTotal);
+    renderSeason(statCache.bySeason || [], statCache.festivalTotal);
+    renderTrend(statCache.last14 || [], trendRange);
+    renderRecent(statCache.recent || []);
   }
 
-  /** 第二个图表：近 7 天新增（节日期 + 用户数） */
-  function renderLast7(rows) {
+  /** 最近新增节日表格 */
+  function renderRecent(rows) {
+    const box = document.getElementById('dashRecent');
+    if (!box) return;
+    box.innerHTML = rows.map(function (r) {
+      return '<tr data-name="' + esc(r.name) + '">' +
+        '<td>' + esc(r.name) + '</td>' +
+        '<td>' + esc(r.group) + '</td>' +
+        '<td>' + esc(r.createdAt) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  /** 折线图：新增趋势（可切 7 / 14 天） */
+  function renderTrend(rows, range) {
     const el = document.getElementById('hgj406Chart2');
     if (!window.echarts || !el) return;
-    if (!chart2) chart2 = echarts.init(el);
+    if (!chartTrend) chartTrend = echarts.init(el);
 
-    chart2.setOption({
-      title: { text: '近 7 天新增', left: 20, top: 12, textStyle: { fontSize: 14, fontWeight: 600, color: '#3b342e' } },
+    const data = rows.slice(-range);
+
+    chartTrend.setOption({
       tooltip: { trigger: 'axis' },
-      legend: { right: 24, top: 14, textStyle: { color: '#6b5e52', fontSize: 12 } },
-      grid: { left: 50, right: 30, top: 66, bottom: 40 },
+      legend: {
+        right: 4,
+        top: 0,
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { color: '#9dbcd8', fontSize: 11 }
+      },
+      grid: { left: 34, right: 12, top: 32, bottom: 22 },
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: rows.map(function (x) { return x.date; }),
-        axisLine: { lineStyle: { color: '#cfc5b6' } },
-        axisLabel: { color: '#6b5e52' }
+        data: data.map(function (x) { return x.date; }),
+        axisLine: { lineStyle: { color: 'rgba(90,170,255,.3)' } },
+        axisLabel: { color: '#7fa6c9', fontSize: 10 }
       },
       yAxis: {
         type: 'value',
         minInterval: 1,
-        splitLine: { lineStyle: { color: '#f0ebe2' } },
-        axisLabel: { color: '#6b5e52' }
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.12)' } },
+        axisLabel: { color: '#7fa6c9', fontSize: 10 }
       },
       series: [
         {
           name: '新增节日',
           type: 'line',
           smooth: true,
-          symbolSize: 7,
-          data: rows.map(function (x) { return x.festivals; }),
-          lineStyle: { color: '#9e2b23', width: 2 },
-          itemStyle: { color: '#9e2b23' },
-          areaStyle: { color: 'rgba(158,43,35,.12)' }
+          symbolSize: 6,
+          data: data.map(function (x) { return x.festivals; }),
+          lineStyle: { color: '#4fd1ff', width: 2 },
+          itemStyle: { color: '#4fd1ff' },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(79,209,255,.45)' },
+              { offset: 1, color: 'rgba(79,209,255,0)' }
+            ])
+          }
         },
         {
           name: '新增用户',
           type: 'line',
           smooth: true,
-          symbolSize: 7,
-          data: rows.map(function (x) { return x.users; }),
-          lineStyle: { color: '#d4af37', width: 2 },
-          itemStyle: { color: '#d4af37' }
+          symbolSize: 6,
+          data: data.map(function (x) { return x.users; }),
+          lineStyle: { color: '#ffd166', width: 2 },
+          itemStyle: { color: '#ffd166' }
         }
       ]
     });
-    chart2.resize();
+    chartTrend.resize();
   }
 
   /* ---------------- 列表 ---------------- */
@@ -432,9 +546,37 @@
   });
 
   window.addEventListener('resize', function () {
-    if (chart) chart.resize();
-    if (chart2) chart2.resize();
+    if (chartDonut) chartDonut.resize();
+    if (chartTrend) chartTrend.resize();
+    if (chartSeason) chartSeason.resize();
   });
+
+  // 时间范围切换（7 天 / 14 天）
+  document.querySelectorAll('.hgj406_seg__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.hgj406_seg__btn').forEach(function (b) {
+        b.classList.remove('hgj406_is-on');
+      });
+      btn.classList.add('hgj406_is-on');
+      trendRange = Number(btn.dataset.range) || 7;
+      if (statCache) renderTrend(statCache.last14 || [], trendRange);
+    });
+  });
+
+  // 最近新增表格：点击行跳转到节日管理并按名称搜索
+  const recentBox = document.getElementById('dashRecent');
+  if (recentBox) {
+    recentBox.addEventListener('click', function (e) {
+      const tr = e.target.closest('tr[data-name]');
+      if (!tr) return;
+      switchPanel('festivals');
+      document.getElementById('festKw').value = tr.dataset.name;
+      state.festivals.page = 1;
+      loadList('festivals');
+    });
+  }
+
+  startClock();
 
   // 校验 token 有效性，顺带显示当前用户
   (async function init() {

@@ -55,16 +55,51 @@
       </div>
     </div>
 
-    <!-- 概览 -->
+    <!-- 概览：深色数据大屏 -->
     <section class="hgj406_admin__panel hgj406_is-on" data-panel="overview">
-      <div class="hgj406_admin-stats">
-        <div class="hgj406_admin-stat"><b id="statFestival">0</b><em>节日总数</em></div>
-        <div class="hgj406_admin-stat"><b id="statCategory">0</b><em>分类总数</em></div>
-        <div class="hgj406_admin-stat"><b id="statUser">0</b><em>注册用户</em></div>
-        <div class="hgj406_admin-stat"><b id="statViews">0</b><em>详情浏览量</em></div>
+      <div class="hgj406_dash">
+        <div class="hgj406_dash__head">
+          <div class="hgj406_dash__title">中国传统节日 · 数据可视化总览</div>
+          <div class="hgj406_dash__clock"><span id="dashDate"></span> <b id="dashClock">--:--:--</b></div>
+        </div>
+        <div class="hgj406_dash__grid">
+
+          <div class="hgj406_pane hgj406_pane--a">
+            <div class="hgj406_pane__title">节日类别占比</div>
+            <div id="hgj406Chart" class="hgj406_dash__chart"></div>
+          </div>
+
+          <div class="hgj406_pane hgj406_pane--d">
+            <div class="hgj406_pane__title">站点数据</div>
+            <ul class="hgj406_kpi" id="dashKpi"></ul>
+          </div>
+
+          <div class="hgj406_pane hgj406_pane--c">
+            <div class="hgj406_pane__title">四季节日分布</div>
+            <div id="hgj406Chart3" class="hgj406_dash__chart"></div>
+          </div>
+
+          <div class="hgj406_pane hgj406_pane--b">
+            <div class="hgj406_pane__title">
+              新增趋势
+              <span class="hgj406_seg">
+                <button type="button" class="hgj406_seg__btn hgj406_is-on" data-range="7">7 天</button>
+                <button type="button" class="hgj406_seg__btn" data-range="14">14 天</button>
+              </span>
+            </div>
+            <div id="hgj406Chart2" class="hgj406_dash__chart"></div>
+          </div>
+
+          <div class="hgj406_pane hgj406_pane--e">
+            <div class="hgj406_pane__title">最近新增节日</div>
+            <table class="hgj406_dash__table">
+              <thead><tr><th>节日</th><th>类别</th><th>日期</th></tr></thead>
+              <tbody id="dashRecent"></tbody>
+            </table>
+          </div>
+
+        </div>
       </div>
-      <div id="hgj406Chart"></div>
-      <div id="hgj406Chart2"></div>
     </section>
 
     <!-- 节日管理 -->

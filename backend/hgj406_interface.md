@@ -366,18 +366,23 @@ Authorization: Bearer <token>
       { "season": "spring", "label": "春", "count": 2 },
       { "season": "summer", "label": "夏", "count": 3 }
     ],
-    "last7": [
-      { "date": "12-10", "festivals": 0, "users": 0 },
-      { "date": "12-11", "festivals": 0, "users": 0 },
-      { "date": "12-12", "festivals": 0, "users": 0 },
-      { "date": "12-13", "festivals": 0, "users": 0 },
-      { "date": "12-14", "festivals": 0, "users": 0 },
-      { "date": "12-15", "festivals": 0, "users": 0 },
-      { "date": "12-16", "festivals": 8, "users": 1 }
+    "byGroup": [
+      { "group": "core", "label": "核心传统", "count": 8 },
+      { "group": "other", "label": "其他传统", "count": 4 },
+      { "group": "minority", "label": "少数民族", "count": 5 }
+    ],
+    "last14": [
+      { "date": "12-03", "festivals": 0, "users": 0 },
+      { "date": "12-16", "festivals": 17, "users": 1 }
+    ],
+    "recent": [
+      { "id": 17, "name": "三月三", "group": "少数民族", "createdAt": "2026-12-16", "views": 0 }
     ]
   }
 }
 ```
+
+> `last14` 固定返回 14 天数据，前端按 7 / 14 天切换截取；`recent` 返回最近 6 条节日。
 
 **新增分类示例**：
 

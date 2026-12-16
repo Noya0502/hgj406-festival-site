@@ -254,9 +254,9 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
     'FROM hgj406_festival GROUP BY hgj406_season ORDER BY hgj406_season'
   ).all();
 
-  // 近 7 天新增（按创建日期分组）
+  // 近 14 天新增（按创建日期分组，前端可切 7 / 14 天）
   const days = [];
-  for (let i = 6; i >= 0; i--) {
+  for (let i = 13; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
     const y = d.getFullYear();
@@ -275,10 +275,33 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
   festRows.forEach((r) => { festMap[r.d] = r.n; });
   userRows.forEach((r) => { userMap[r.d] = r.n; });
 
-  const last7 = days.map((d) => ({
+  const last14 = days.map((d) => ({
     date: d.slice(5),
     festivals: festMap[d] || 0,
     users: userMap[d] || 0
+  }));
+
+  // 按类别统计
+  const groupRows = db.prepare(
+    'SELECT hgj406_group AS g, COUNT(*) AS n FROM hgj406_festival GROUP BY hgj406_group'
+  ).all();
+  const groupLabel = { core: '核心传统', other: '其他传统', minority: '少数民族' };
+  const byGroup = groupRows.map((r) => ({
+    group: r.g,
+    label: groupLabel[r.g] || r.g,
+    count: r.n
+  }));
+
+  // 最近新增的 6 条节日
+  const recent = db.prepare(
+    'SELECT hgj406_id, hgj406_name, hgj406_group, hgj406_created_at, hgj406_views ' +
+    'FROM hgj406_festival ORDER BY hgj406_id DESC LIMIT 6'
+  ).all().map((r) => ({
+    id: r.hgj406_id,
+    name: r.hgj406_name,
+    group: groupLabel[r.hgj406_group] || r.hgj406_group,
+    createdAt: (r.hgj406_created_at || '').slice(0, 10),
+    views: r.hgj406_views
   }));
 
   hgj406_ok(res, {
@@ -287,7 +310,9 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
     categoryTotal: categoryTotal,
     views: views,
     bySeason: bySeason,
-    last7: last7
+    byGroup: byGroup,
+    last14: last14,
+    recent: recent
   });
 });
 
