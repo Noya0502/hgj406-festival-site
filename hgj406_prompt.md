@@ -627,3 +627,23 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 - 图片统一压缩到 900px 宽、JPEG 质量 86（62–168KB）。
 - 版式：藏品图 hover 轻微放大并加半透明图注；专题卡改为照片 + 底部深色渐变蒙层，文字转白；非遗大图加左下角图注。
 - 验证（无头 Chrome 1440×2600）：`.hgj406_box` 内已无多余背景块（LAYERS 为空），9 张图全部加载（brokenImgs=0），拼图换图仍正常，控制台无报错。
+
+---
+
+## 2026-12-16 23:40 | DeepSeek-V4.1-Flash
+
+```
+好的，把"节日里的人情"那 5 个图标也换成照片
+```
+
+**产出与修改**
+
+- 新增 5 张圆形图标用图（`images/entry-*.jpg`，统一裁成 640×640、JPEG 质量 86）：
+  - `entry-jieling.jpg` 油菜花田与远山晨雾（节令）
+  - `entry-xisu.jpg` 木门春联、门神与福字（习俗）
+  - `entry-shisu.jpg` 饺子、月饼、粽子、汤圆四样节令食物俯拍（食俗）
+  - `entry-shici.jpg` 宣纸诗句、毛笔、墨面与梅影（诗词）
+  - `entry-qi.jpg` 红宫灯、漆捧盒、月饼木模与铜香炉（器物）
+- `explore.html`：五个入口的 `<span class="hgj406_entry__icon">节</span>` 换成 `hgj406_entry__icon--photo` + 行内 `background-image`，并补 `role="img"` 与 `aria-label`。
+- `css/huguojing.css` 追加对应样式：图标由 52px 大字圆环改为 78px 圆形照片，鎏金描边、投影，hover 时放大 1.07、倾斜 -2°、描边转宫墙红，过渡 `cubic-bezier(.22,.61,.36,1) .42s`。
+- 验证（无头 Chrome 1440×2600）：五张图全部加载，卡片排版未错位，控制台无报错。
