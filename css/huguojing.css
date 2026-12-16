@@ -4288,3 +4288,86 @@ body.hgj406_page--cal .hgj406_cal__today {
 @media (prefers-reduced-motion: reduce) {
   .hgj406_wheel { animation: none; }
 }
+
+/* 首页四时佳节：横向滚动长廊（可自动流动、悬停暂停、拖动与按钮翻看） */
+.hgj406_seasons .hgj406_rail {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 4px;
+}
+/* 两侧渐隐：用覆盖层而非 mask，避免把翻页按钮一起虚化 */
+.hgj406_seasons .hgj406_rail::before,
+.hgj406_seasons .hgj406_rail::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  z-index: 2;
+  pointer-events: none;
+}
+.hgj406_seasons .hgj406_rail::before {
+  left: 0;
+  background: linear-gradient(90deg, #f8f4ea 6%, rgba(248, 244, 234, 0) 100%);
+}
+.hgj406_seasons .hgj406_rail::after {
+  right: 0;
+  background: linear-gradient(270deg, #f8f4ea 6%, rgba(248, 244, 234, 0) 100%);
+}
+.hgj406_seasons .hgj406_camp-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0 4px;
+  will-change: transform;
+  cursor: grab;
+}
+.hgj406_seasons .hgj406_rail.hgj406_is-dragging .hgj406_camp-grid { cursor: grabbing; }
+.hgj406_seasons .hgj406_camp-grid > .hgj406_camp-card {
+  flex: 0 0 288px;
+  width: 288px;
+}
+.hgj406_seasons .hgj406_is-dragging .hgj406_camp-card { pointer-events: none; }
+/* 卡片不足一屏：居中显示并隐藏翻页按钮 */
+.hgj406_seasons .hgj406_rail.hgj406_is-static .hgj406_camp-grid { margin: 0 auto; }
+.hgj406_seasons .hgj406_rail.hgj406_is-static ~ .hgj406_rail__ctrl .hgj406_rail__nav,
+.hgj406_seasons .hgj406_rail.hgj406_is-static ~ .hgj406_rail__ctrl .hgj406_rail__hint { display: none; }
+
+.hgj406_rail__ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+.hgj406_rail__nav {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(184, 147, 90, .45);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, .92);
+  color: var(--wall-red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(60, 30, 20, .16);
+  transition: background .28s ease, color .28s ease, transform .28s ease, box-shadow .28s ease;
+}
+.hgj406_rail__nav:hover {
+  background: var(--wall-red);
+  color: var(--paper);
+  transform: scale(1.06);
+  box-shadow: 0 10px 24px rgba(158, 43, 35, .28);
+}
+.hgj406_rail__hint {
+  text-align: center;
+  font-size: .78rem;
+  letter-spacing: 2px;
+  color: #a2978a;
+}

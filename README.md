@@ -217,6 +217,7 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 11 | JS | 最近搜索 | `search.html` `#recentBox` | 记住最近 6 次检索词，可一键复用或清空 | 每次搜索写入 `localStorage.hgj406_recent_kw`，加载页面时读取渲染 |
 | 12 | JS | 筛选与排序 | `search.html` 工具栏 | 关键词 + 类别 + 季节三重过滤，按相关度 / 名称 / 四季排序，并统计耗时 | 点击类别或季节胶囊按钮、切换排序下拉框，前端重新计算并渲染 |
 | 13 | JS | 关键词高亮 | `search.html` 结果卡 | 把命中的字词在标题与简介里标黄，并在命中典故或诗词时给出「典故 · 篇名」提示 | 搜索命中后随结果渲染一并生成，无需额外操作 |
+| 14 | JS | 横向长廊 | 首页「四时佳节」`#hgj406Rail` | 8 张节日卡单行横排，整条长廊向右匀速流动、首尾无缝衔接 | 页面加载后 `requestAnimationFrame` 每帧推进 0.6px；鼠标移入暂停；按住可拖动；点两侧按钮按一张卡宽度翻看 |
 
 ### 7.2 三处以上动画（覆盖 transition / animation / canvas）
 
@@ -229,6 +230,7 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 5 | transition | 轮播切图 | 自动或手动切换时 | 透明度 0.9s `ease` + 缩放 1.2s `cubic-bezier(.22,.61,.36,1)` |
 | 6 | 视差 | 首页 10 层山景 `--scrollPos` | 页面滚动 | 由 `requestAnimationFrame` 写入 CSS 变量，随滚动实时位移，无过渡延迟 |
 | 7 | animation | 列表页四时佳节 3D 轮盘 `hgj406_wheelspin` | 页面加载后常驻旋转；鼠标移入舞台暂停 | 26s `linear` `infinite`，8 张实拍按 45° 均布于半径 340px 的圆筒，`perspective:1200px`，`rotateX(-16deg)` 俯角，配 `-webkit-box-reflect` 镜面倒影 |
+| 8 | rAF 位移 | 首页四时佳节横向长廊 | 页面加载后常驻；悬停暂停；拖动跟手 | 每帧 0.6px 推进（约 36px/s），用 `transform: translate3d` 位移，超过半条长廊宽度即无缝回卷，无固定时长、无跳帧 |
 
 > 首页视差风景为课程要求的高保真复刻部分（对应 Alistair Shepherd 原作），保持原实现不改动。
 

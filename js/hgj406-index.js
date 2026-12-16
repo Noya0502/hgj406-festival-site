@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ============================================================
  * 姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
  * ============================================================
@@ -204,7 +204,132 @@
           order++;
         }
       });
+
+      // 筛选后重新计算横向长廊的克隆与循环宽度
+      if (window.hgj406_railSync) window.hgj406_railSync();
     });
+  }
+
+  /* ============================================================
+     3.1 横向长廊：卡片无限向右流动，悬停暂停，可拖动与按钮翻看
+     ============================================================ */
+  function hgj406_initRail() {
+    const rail = document.getElementById('hgj406Rail');
+    const track = document.getElementById('hgj406CampGrid');
+    const prevBtn = document.getElementById('hgj406RailPrev');
+    const nextBtn = document.getElementById('hgj406RailNext');
+    if (!rail || !track) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let offset = 0;
+    let loopWidth = 0;
+    let step = 0;
+    let paused = false;
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let moved = 0;
+
+    /** 复制一份卡片接在末尾，形成首尾相接的无缝循环；筛选后重建 */
+    function hgj406_railSync() {
+      track.querySelectorAll('[data-clone]').forEach(function (n) { n.remove(); });
+
+      const originals = Array.prototype.slice.call(track.querySelectorAll('.hgj406_camp-card:not([data-clone])'));
+      const visible = originals.filter(function (c) { return !c.classList.contains('hgj406_is-off'); });
+      if (!visible.length) { loopWidth = 0; return; }
+
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 22;
+      // 用 offsetWidth 取未受缩放动画影响的真实宽度
+      step = (visible[0].offsetWidth || 288) + gap;
+      const contentWidth = step * visible.length;
+      const fit = contentWidth <= rail.clientWidth + 4;
+
+      // 卡片不足一屏时保持静止：不复制、不流动、不显示翻页按钮
+      rail.classList.toggle('hgj406_is-static', fit);
+      if (!fit) {
+        visible.forEach(function (card) {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('data-clone', '1');
+          clone.setAttribute('aria-hidden', 'true');
+          clone.setAttribute('tabindex', '-1');
+          track.appendChild(clone);
+        });
+        loopWidth = contentWidth;
+      } else {
+        loopWidth = 0;
+      }
+
+      offset = 0;
+      track.style.transform = 'translate3d(0,0,0)';
+    }
+    window.hgj406_railSync = hgj406_railSync;
+
+    /** 每帧推进：位移做缓动，超过一个轮回宽度就无缝回到起点 */
+    function frame() {
+      if (!dragging) {
+        if (!paused && !reduce && loopWidth > rail.clientWidth * 1.02) offset += 0.6;
+        if (loopWidth) {
+          if (offset >= loopWidth) offset -= loopWidth;
+          if (offset < 0) offset += loopWidth;
+        }
+        track.style.transform = 'translate3d(' + (-offset).toFixed(1) + 'px,0,0)';
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    rail.addEventListener('mouseenter', function () { paused = true; });
+    rail.addEventListener('mouseleave', function () { paused = false; });
+    rail.addEventListener('focusin', function () { paused = true; });
+    rail.addEventListener('focusout', function () { paused = false; });
+
+    /** 指针拖动：跟手拖动长廊，松手继续流动 */
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.hgj406_rail__nav')) return;
+      dragging = true;
+      moved = 0;
+      dragStartX = e.clientX;
+      dragStartOffset = offset;
+      rail.classList.add('hgj406_is-dragging');
+    });
+    rail.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX;
+      moved = Math.abs(dx);
+      offset = dragStartOffset - dx;
+      if (loopWidth) {
+        if (offset >= loopWidth) offset -= loopWidth;
+        if (offset < 0) offset += loopWidth;
+      }
+      track.style.transform = 'translate3d(' + (-offset).toFixed(1) + 'px,0,0)';
+    });
+    function endDrag() {
+      dragging = false;
+      rail.classList.remove('hgj406_is-dragging');
+    }
+    rail.addEventListener('pointerup', endDrag);
+    rail.addEventListener('pointercancel', endDrag);
+    rail.addEventListener('pointerleave', function () { if (dragging) endDrag(); });
+    // 拖动结束后若位移较大则不触发链接跳转
+    track.addEventListener('click', function (e) {
+      if (moved > 8) { e.preventDefault(); moved = 0; }
+    });
+
+    /** 两侧按钮：按一张卡的宽度翻看 */
+    function nudge(dir) {
+      if (!step || rail.classList.contains('hgj406_is-static')) return;
+      offset += dir * step;
+      if (loopWidth) {
+        if (offset >= loopWidth) offset -= loopWidth;
+        if (offset < 0) offset += loopWidth;
+      }
+      track.style.transform = 'translate3d(' + (-offset).toFixed(1) + 'px,0,0)';
+    }
+    if (prevBtn) prevBtn.addEventListener('click', function () { nudge(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { nudge(1); });
+
+    window.addEventListener('resize', hgj406_railSync);
+    hgj406_railSync();
+    window.requestAnimationFrame(frame);
   }
 
   /* ============================================================
@@ -271,6 +396,7 @@
     hgj406_initParticles();
     hgj406_initCarousel();
     hgj406_initTabs();
+    hgj406_initRail();
     hgj406_initCounters();
   }
 
