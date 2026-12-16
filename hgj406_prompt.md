@@ -889,3 +889,21 @@ C:\Users\HuGuo\hu406_project 在这个项目文件里面有关于GitHub的配置
 - `detail.html?id=6` 标题为中秋、7 段正文 + 诗词区块正常；
 - `ai.html` 徽标降级为「未连接到后端服务」；`search.html` 输入「中秋」联想出「农历八月十五 · 秋」；
 - CSS / JS / 字体 / 视频资源全部 200，无 404。
+
+---
+
+## 2026-12-17 | DeepSeek-V4.1-Flash
+
+```
+管理员端呢
+```
+
+**产出与修改**
+
+- 核查后台页在静态托管下的表现：`admin.html` 原先要等 1MB 的 `echarts.min.js` 下载完才执行登录拦截，线上首屏会长时间停在「数据概览 · 加载中」。
+- 新增 `js/hgj406-guard.js`：只做 token 判断，无 token 立即 `location.replace('login.html')`，并在 `admin.html` 中放在 echarts 之前加载。
+- 实测：线上打开 `/admin.html` 由「8 秒仍在加载」变为 0.8 秒内跳转 `login.html`；本地带 token 时后台照常渲染，无 token 仍被拦截。
+
+**说明**
+
+- 后台为路径 A 真实后端（Express + SQLite），GitHub Pages 只托管静态文件，因此线上后台只能验证「未登录拦截」，完整增删改查与仪表盘需本地 `node server.js` 演示。
