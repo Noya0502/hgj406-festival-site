@@ -193,33 +193,52 @@
   }
 
   /** 环形图：节日类别占比 */
+  /** 环形图：节日类别占比（左环 + 右占比条，横向铺满面板） */
   function renderDonut(rows, total) {
     const el = document.getElementById('hgj406Chart');
+    const legendBox = document.getElementById('dashLegend');
     if (!window.echarts || !el) return;
     if (!chartDonut) chartDonut = echarts.init(el);
+
+    const sum = rows.reduce(function (s, r) { return s + (r.count || 0); }, 0) || 1;
+
+    // 右侧占比图例：色点 + 名称 + 数量 + 百分比 + 进度条
+    if (legendBox) {
+      legendBox.innerHTML = rows.map(function (r, i) {
+        const n = r.count || 0;
+        const pct = Math.round(n / sum * 100);
+        const color = DASH_COLORS[i % DASH_COLORS.length];
+        return '<li class="hgj406_donut__item">' +
+          '<span class="hgj406_donut__row">' +
+            '<i class="hgj406_donut__dot" style="background:' + color + ';box-shadow:0 0 10px ' + color + '"></i>' +
+            '<span class="hgj406_donut__name">' + esc(r.label) + '</span>' +
+            '<b class="hgj406_donut__val">' + n + '</b>' +
+            '<span class="hgj406_donut__pct">' + pct + '%</span>' +
+          '</span>' +
+          '<span class="hgj406_donut__track"><em style="width:' + pct + '%;background:' + color + '"></em></span>' +
+        '</li>';
+      }).join('');
+    }
 
     chartDonut.setOption({
       color: DASH_COLORS,
       tooltip: { trigger: 'item', formatter: '{b}：{c} 个（{d}%）' },
-      legend: {
-        bottom: 2,
-        itemWidth: 10,
-        itemHeight: 10,
-        textStyle: { color: '#9dbcd8', fontSize: 11 }
-      },
+      animationDuration: 1100,
+      animationEasing: 'cubicOut',
+      animationDelay: function (idx) { return idx * 90; },
       graphic: [
-        { type: 'text', left: 'center', top: '37%', style: { text: String(total), fill: '#7fe0ff', fontSize: 30, fontFamily: 'Songti SC, SimSun, serif', textAlign: 'center' } },
-        { type: 'text', left: 'center', top: '50%', style: { text: '节日总数', fill: '#7fa6c9', fontSize: 12, textAlign: 'center' } }
+        { type: 'text', left: 'center', top: '39%', style: { text: String(total), fill: '#7fe0ff', fontSize: 30, fontFamily: 'Songti SC, SimSun, serif', textAlign: 'center' } },
+        { type: 'text', left: 'center', top: '56%', style: { text: '节日总数', fill: '#7fa6c9', fontSize: 11, textAlign: 'center' } }
       ],
       series: [{
         type: 'pie',
-        radius: ['54%', '76%'],
-        center: ['50%', '44%'],
+        radius: ['58%', '94%'],
+        center: ['50%', '50%'],
         padAngle: 2,
-        itemStyle: { borderRadius: 10, borderWidth: 0, shadowBlur: 18, shadowColor: 'rgba(79,209,255,.28)' },
+        itemStyle: { borderRadius: 10, borderWidth: 0, shadowBlur: 20, shadowColor: 'rgba(79,209,255,.3)' },
         label: { show: false },
         labelLine: { show: false },
-        emphasis: { scaleSize: 8, itemStyle: { shadowBlur: 26, shadowColor: 'rgba(79,209,255,.8)' } },
+        emphasis: { scaleSize: 10, itemStyle: { shadowBlur: 30, shadowColor: 'rgba(79,209,255,.85)' } },
         data: rows.map(function (r) { return { name: r.label, value: r.count }; })
       }]
     });
@@ -270,7 +289,7 @@
     });
   }
 
-  /** 柱状图：四季节日数量 */
+  /** 柱状图：四季节日数量（带背景柱轨，逐根错峰生长，铺满面板） */
   function renderSeasonBar(rows) {
     const el = document.getElementById('hgj406Chart4');
     if (!window.echarts || !el) return;
@@ -278,32 +297,39 @@
 
     chartSeasonBar.setOption({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      grid: { left: 30, right: 12, top: 26, bottom: 24 },
+      animationDuration: 1100,
+      animationEasing: 'elasticOut',
+      animationDelay: function (idx) { return idx * 130; },
+      grid: { left: 26, right: 14, top: 24, bottom: 18 },
       xAxis: {
         type: 'category',
         data: rows.map(function (r) { return SEASON_NAMES[r.season] || r.season; }),
         axisLine: { lineStyle: { color: 'rgba(90,170,255,.3)' } },
-        axisLabel: { color: '#9dbcd8', fontSize: 11 },
+        axisLabel: { color: '#9dbcd8', fontSize: 12 },
         axisTick: { show: false }
       },
       yAxis: {
         type: 'value',
         minInterval: 1,
-        splitLine: { lineStyle: { color: 'rgba(90,170,255,.12)' } },
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.1)' } },
         axisLabel: { color: '#7fa6c9', fontSize: 10 }
       },
       series: [{
         type: 'bar',
-        barWidth: 22,
+        barWidth: '46%',
+        showBackground: true,
+        backgroundStyle: { color: 'rgba(64,140,220,.1)', borderRadius: [8, 8, 0, 0] },
         data: rows.map(function (r) { return r.count; }),
         itemStyle: {
-          borderRadius: [6, 6, 0, 0],
+          borderRadius: [8, 8, 0, 0],
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#7fe0ff' },
-            { offset: 1, color: 'rgba(31,127,214,.35)' }
+            { offset: 0, color: '#b3f3ff' },
+            { offset: .45, color: '#4fd1ff' },
+            { offset: 1, color: 'rgba(31,127,214,.28)' }
           ])
         },
-        label: { show: true, position: 'top', color: '#9ceaff', fontSize: 11 }
+        label: { show: true, position: 'top', color: '#cdefff', fontSize: 13 },
+        emphasis: { itemStyle: { shadowBlur: 20, shadowColor: 'rgba(79,209,255,.8)' } }
       }]
     });
     chartSeasonBar.resize();
@@ -318,11 +344,14 @@
     const data = rows.slice().reverse();
     chartRank.setOption({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      grid: { left: 56, right: 24, top: 10, bottom: 10 },
+      animationDuration: 1000,
+      animationEasing: 'cubicOut',
+      animationDelay: function (idx) { return idx * 90; },
+      grid: { left: 54, right: 28, top: 8, bottom: 8 },
       xAxis: {
         type: 'value',
         minInterval: 1,
-        splitLine: { lineStyle: { color: 'rgba(90,170,255,.12)' } },
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.1)' } },
         axisLabel: { color: '#7fa6c9', fontSize: 10 }
       },
       yAxis: {
@@ -330,23 +359,55 @@
         data: data.map(function (r) { return r.name; }),
         axisLine: { show: false },
         axisTick: { show: false },
-        axisLabel: { color: '#9dbcd8', fontSize: 11 }
+        axisLabel: { color: '#9dbcd8', fontSize: 12 }
       },
       series: [{
         type: 'bar',
-        barWidth: 13,
+        barWidth: 18,
+        showBackground: true,
+        backgroundStyle: { color: 'rgba(64,140,220,.1)', borderRadius: [7, 7, 7, 7] },
         data: data.map(function (r) { return r.views; }),
         itemStyle: {
-          borderRadius: [0, 7, 7, 0],
+          borderRadius: [7, 7, 7, 7],
           color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-            { offset: 0, color: 'rgba(255,209,102,.35)' },
-            { offset: 1, color: '#ffd166' }
+            { offset: 0, color: 'rgba(255,209,102,.3)' },
+            { offset: .5, color: '#ffd166' },
+            { offset: 1, color: '#fff0b8' }
           ])
         },
-        label: { show: true, position: 'right', color: '#ffd166', fontSize: 11 }
+        label: { show: true, position: 'right', color: '#ffe4a3', fontSize: 12 },
+        emphasis: { itemStyle: { shadowBlur: 18, shadowColor: 'rgba(255,209,102,.85)' } }
       }]
     });
     chartRank.resize();
+  }
+
+  /**
+   * 监听图表容器尺寸变化并同步 ECharts 画布
+   * 面板由 flex/grid 撑开，初始化时可能还没定尺寸，这里保证图表始终铺满
+   */
+  function bindChartResize() {
+    const targets = [
+      { id: 'hgj406Chart', get: function () { return chartDonut; } },
+      { id: 'hgj406Chart2', get: function () { return chartTrend; } },
+      { id: 'hgj406Chart4', get: function () { return chartSeasonBar; } },
+      { id: 'hgj406Chart5', get: function () { return chartRank; } }
+    ];
+    targets.forEach(function (t) {
+      const box = document.getElementById(t.id);
+      if (!box || !window.ResizeObserver) return;
+      new ResizeObserver(function () {
+        const chart = t.get();
+        if (chart) chart.resize();
+      }).observe(box);
+    });
+  }
+
+  /** 布局稳定后统一重算一次尺寸 */
+  function resizeCharts() {
+    [chartDonut, chartTrend, chartSeasonBar, chartRank].forEach(function (c) {
+      if (c) c.resize();
+    });
   }
 
   async function loadStats() {
@@ -361,6 +422,10 @@
     renderRecent(statCache.recent || []);
     renderSeasonBar(statCache.bySeason || []);
     renderRank(statCache.topFestivals || []);
+
+    // 元素渲染完成后再对齐一次画布尺寸，避免图表比面板小一圈
+    requestAnimationFrame(resizeCharts);
+    setTimeout(resizeCharts, 120);
   }
 
   /** 最近新增节日表格 */
@@ -388,6 +453,8 @@
 
     chartTrend.setOption({
       tooltip: { trigger: 'axis' },
+      animationDuration: 1200,
+      animationEasing: 'cubicOut',
       legend: {
         right: 4,
         top: 0,
@@ -669,6 +736,7 @@
 
   startClock();
   bindStage();
+  bindChartResize();
 
   // 校验 token 有效性，顺带显示当前用户
   (async function init() {

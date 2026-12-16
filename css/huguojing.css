@@ -2354,3 +2354,131 @@ body.hgj406_admin-body { background: var(--paper); }
 .hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table { font-size: .74rem; }
 .hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table th { padding: 2px 8px; }
 .hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table td { padding: 3px 8px; }
+
+/* ============================================================
+   第十二部分：大屏流动背景与内容铺满
+   ============================================================ */
+
+/* 背景缓慢流动 */
+.hgj406_dash { position: relative; overflow: hidden; }
+.hgj406_dash::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(38% 42% at 22% 28%, rgba(46, 140, 220, .30), transparent 62%),
+    radial-gradient(34% 38% at 78% 68%, rgba(24, 96, 168, .28), transparent 64%),
+    radial-gradient(28% 34% at 60% 12%, rgba(90, 210, 255, .16), transparent 66%);
+  animation: hgj406_flow 26s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes hgj406_flow {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50%  { transform: translate3d(2%, 3%, 0) scale(1.08); }
+  100% { transform: translate3d(4%, -3%, 0) scale(1.04); }
+}
+.hgj406_dash > * { position: relative; z-index: 1; }
+
+/* 面板呼吸感 */
+.hgj406_pane {
+  transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.hgj406_pane:hover {
+  border-color: rgba(120, 210, 255, .55);
+  box-shadow: 0 0 26px rgba(64, 176, 255, .18), inset 0 0 26px rgba(64, 176, 255, .07);
+}
+
+/* 图表铺满面板：去掉多余留白 */
+.hgj406_pane { padding: 10px 12px 6px; }
+.hgj406_pane__title { margin-bottom: 2px; }
+.hgj406_dash__chart { height: 100%; }
+
+/* 表格行高压缩，六行完整显示 */
+.hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table { font-size: .72rem; line-height: 1.2; }
+.hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table th { padding: 1px 6px; }
+.hgj406_admin__panel[data-panel="overview"] .hgj406_dash__table td { padding: 2px 6px; }
+
+/* KPI 数值呼吸 */
+.hgj406_kpi--strip .hgj406_kpi__val { animation: hgj406_breathe 3.6s ease-in-out infinite; }
+@keyframes hgj406_breathe {
+  0%, 100% { text-shadow: 0 0 12px rgba(64, 190, 255, .45); }
+  50%      { text-shadow: 0 0 22px rgba(120, 225, 255, .95); }
+}
+
+/* ============================================================
+   第十三部分：图表铺满面板（环形 / 柱状 / 表格不留白）
+   ============================================================ */
+
+/* 标题区压缩，高度全部让给图表 */
+.hgj406_pane__title { font-size: .8rem; margin-bottom: 2px; }
+.hgj406_dash__chart { overflow: hidden; }
+
+/* 环形图：左侧圆环 + 右侧占比条，横向铺满 */
+.hgj406_donut {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.hgj406_donut #hgj406Chart { flex: 1 1 58%; min-width: 0; height: 100%; }
+.hgj406_donut__legend {
+  flex: 1 1 42%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 8px;
+  padding-right: 2px;
+}
+.hgj406_donut__item { display: flex; flex-direction: column; gap: 4px; }
+.hgj406_donut__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .76rem;
+  color: #a9cbe8;
+}
+.hgj406_donut__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.hgj406_donut__name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hgj406_donut__val { font-size: .95rem; color: #7fe0ff; }
+.hgj406_donut__pct { min-width: 32px; text-align: right; font-size: .72rem; color: #7fa6c9; }
+.hgj406_donut__track {
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(64, 140, 220, .16);
+  overflow: hidden;
+}
+.hgj406_donut__track em {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transform-origin: left center;
+  animation: hgj406_growX .9s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes hgj406_growX {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* 最近新增：表格纵向撑满，六行均匀铺开 */
+.hgj406_pane--e .hgj406_dash__table { height: calc(100% - 22px); font-size: .76rem; }
+.hgj406_pane--e .hgj406_dash__table td { vertical-align: middle; }
+
+/* 3D 环塔：环线更亮，转动更顺 */
+.hgj406_ring { border-color: rgba(79, 209, 255, .5); }
+.hgj406_ring::before {
+  background: conic-gradient(from 0deg, rgba(120, 230, 255, 0) 0 58%, rgba(140, 235, 255, .85) 82%, rgba(120, 230, 255, 0) 98%);
+}
+
+/* 窄屏（<980px）允许整页滚动，避免概览被裁切 */
+@media (max-width: 980px) {
+  .hgj406_admin { height: auto; overflow: visible; }
+  .hgj406_admin__main:has(.hgj406_admin__panel.hgj406_is-on[data-panel="overview"]) {
+    height: auto;
+    overflow: visible;
+  }
+  .hgj406_admin__panel.hgj406_is-on[data-panel="overview"] { flex: none; }
+  .hgj406_pane { min-height: 240px; }
+}

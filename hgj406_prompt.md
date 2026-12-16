@@ -404,3 +404,22 @@ https://codepen.io/accudio/pen/ExNxXrP我想要你帮我完全模仿这个，完
 - 修复：删除多余 `}`（前后花括号数复检 491/491 平衡）；面板 `padding: 0`；断点由 1200px 下调至 980px。
 - 概览页改为完全满屏：主区背景 `#070f1b`，大屏去掉圆角、边框与阴影，标题栏并入深色区域。
 - 验证：面板与主区 padding 均为 0；`dash` 与 `main` 的 left/right/bottom 差值均为 0；canvas 共 4 个；列表页、小游戏页样式未被破坏，控制台无报错。
+
+---
+
+## 2026-12-16 17:20 | DeepSeek-V4.1-Flash
+
+```
+我的意思是把这个铺满，不是加入背景啊，然后交互和背景要有自然的流动效果，看起来不僵硬，尤其是圆环图和柱状图
+```
+
+**产出与修改**
+
+- 定位图表"填不满"的根因：面板由 flex/grid 撑开，ECharts 初始化时容器尚未定尺寸，`resize()` 只调用一次，画布永远停在小尺寸；改为 `bindChartResize()` 用 `ResizeObserver` 监听 4 个图表容器，并在数据渲染后 `requestAnimationFrame` + `setTimeout(120)` 各补一次对齐。
+- 环形图改为"左环 + 右占比条"横向铺满：`radius: ['58%','94%']`、`center: ['50%','50%']`，右侧新增 HTML 图例 `#dashLegend`（色点 + 名称 + 数量 + 百分比 + 渐变进度条，纵向均分整列高度），去掉 ECharts 自带图例占位。
+- 柱状图：`showBackground` 背景柱轨、三档渐变、圆角 `[8,8,0,0]`、`barWidth: 46%`、数值标签加大，`animationEasing: 'elasticOut'` + `animationDelay` 逐根错峰生长。
+- 条形排行：背景柱轨 + 金色渐变 + 右端数值，逐条错峰动画。
+- 最近新增表格 `height: calc(100% - 22px)` 纵向撑满，六行均匀铺开，不再底部留白。
+- 背景流动：`.hgj406_dash::before` 三层 radial-gradient 极光 + `@keyframes hgj406_flow`（26s 往复漂移缩放），面板 hover 蓝色辉光过渡，KPI 数值呼吸。
+- 窄屏（<980px）概览允许整页滚动，避免被 `overflow:hidden` 裁切。
+- 验证（无头 Chrome，1920×1080）：dash 1694×1029、grid 1662×953；六个面板均 423px 高；环形图容器 247×379 并排 179 宽图例；柱状/条形/折线容器均 379px 高；表格 659×360；`::before` animationName = `hgj406_flow`；控制台无报错。
