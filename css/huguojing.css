@@ -4175,3 +4175,116 @@ body.hgj406_page--cal .hgj406_cal__today {
 /* hidden 属性优先于 flex 布局（避免「最近搜索」空行仍占位） */
 .hgj406_shero__row[hidden],
 .hgj406_sempty[hidden] { display: none; }
+
+/* ============================================================
+   第二十四部分：四时佳节 · CSS 3D 图片轮盘抬头（list.html）
+   八张实拍围成圆筒，匀速水平旋转，带镜面倒影与透视
+   ============================================================ */
+.hgj406_wheelband {
+  position: relative;
+  width: 100vw;
+  margin: 0 0 38px calc(50% - 50vw);
+  padding: 54px 0 58px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f3ece1;
+  background:
+    radial-gradient(58% 66% at 50% 8%, rgba(72, 128, 190, .2), transparent 62%),
+    radial-gradient(52% 62% at 50% 88%, rgba(158, 43, 35, .22), transparent 66%),
+    linear-gradient(180deg, #0b0b10 0%, #14111a 56%, #0a0908 100%);
+}
+.hgj406_wheelband::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(74% 78% at 50% 52%, transparent 46%, rgba(6, 5, 8, .78) 100%);
+}
+.hgj406_wheelband__intro {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+}
+.hgj406_wheelband__eyebrow {
+  font-size: .72rem;
+  letter-spacing: 8px;
+  color: rgba(220, 199, 155, .82);
+}
+.hgj406_wheelband__title {
+  margin-top: 10px;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 12px;
+  text-indent: 12px;
+  color: #fbf3e6;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, .6);
+}
+.hgj406_wheelband__lead {
+  margin-top: 12px;
+  font-size: .9rem;
+  letter-spacing: 2px;
+  color: rgba(243, 236, 225, .62);
+}
+
+/* 舞台：透视容器 */
+.hgj406_wheelband__stage {
+  position: relative;
+  z-index: 2;
+  height: 322px;
+  margin-top: 10px;
+  perspective: 1200px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+.hgj406_wheel {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: hgj406_wheelspin 26s linear infinite;
+}
+.hgj406_wheelband__stage:hover .hgj406_wheel { animation-play-state: paused; }
+@keyframes hgj406_wheelspin {
+  from { transform: rotateX(-16deg) rotateY(0deg); }
+  to { transform: rotateX(-16deg) rotateY(360deg); }
+}
+.hgj406_wheel__item {
+  position: absolute;
+  left: -95px;
+  top: -62px;
+  width: 190px;
+  height: 124px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #17141a;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .62), inset 0 0 22px rgba(0, 0, 0, .55);
+  -webkit-box-reflect: below 8px linear-gradient(to top, rgba(0, 0, 0, .5), transparent 72%);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+.hgj406_wheel__item:hover {
+  border-color: rgba(220, 199, 155, .8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .7), 0 0 22px rgba(220, 199, 155, .35);
+}
+.hgj406_wheel__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+}
+.hgj406_wheel__item:hover img { transform: scale(1.08); }
+.hgj406_wheel__item:nth-child(1) { transform: rotateY(0deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(2) { transform: rotateY(45deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(3) { transform: rotateY(90deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(4) { transform: rotateY(135deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(5) { transform: rotateY(180deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(6) { transform: rotateY(225deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(7) { transform: rotateY(270deg) translateZ(340px); }
+.hgj406_wheel__item:nth-child(8) { transform: rotateY(315deg) translateZ(340px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hgj406_wheel { animation: none; }
+}

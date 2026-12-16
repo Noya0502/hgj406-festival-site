@@ -763,3 +763,31 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 
 - `videos/fireworks.mp4` 替换为新素材（1280×720，9.9 秒，8.1MB），文件名与引用路径不变，`search.html` 无需改动。
 - 验证（无头 Chrome 1440×1000）：`readyState=4`、`videoWidth=1280`、`duration=9.9`、`paused=false`；拖动到结尾前 0.4 秒截图确认画面内无任何水印文字，页首标题与搜索框依旧清晰；控制台无报错。
+
+---
+
+## 2026-12-17 02:50 | DeepSeek-V4.1-Flash
+
+```
+节日一览-四时佳节上栏背景，CSS 3D旋转图片圆柱轮盘，8张图片围成圆筒无限水平旋转，带底部镜面倒影，深色背景，透视效果，柔和阴影，图片整齐排列，平滑匀速循环动画。
+```
+
+**产出与修改**
+
+- 新增 `images/wheel-01.jpg` ～ `wheel-08.jpg`（用户提供的八张节日实拍，统一压到 640px 宽、55–132KB）。
+- `list.html`：把原「四时佳节」页头换成 `hgj406_wheelband` 深色抬头——上方为眉标 / 标题 / 说明，下方 `hgj406_wheelband__stage` 内放 `.hgj406_wheel` 圆筒，8 个 `figure` 依次引入八张图（`aria-hidden`，装饰性）。
+- `css/huguojing.css` 第二十四部分：
+  - 抬头满宽铺满视口（`100vw` + `calc(50% - 50vw)` 负边距），深色底 `#0b0b10 → #14111a → #0a0908`，叠两层蓝、朱红柔光；
+  - `stage` 提供 `perspective: 1200px`，容器 `transform-style: preserve-3d`；
+  - `.hgj406_wheel__item` 尺寸 190×124，八张按 45° 均布、`translateZ(340px)` 组成圆筒，外边框 1px 半透明白、`box-shadow` 双层柔和阴影、内阴影压暗；
+  - `-webkit-box-reflect: below 8px linear-gradient(to top, rgba(0,0,0,.5), transparent 72%)` 生成底部镜面倒影；
+  - `@keyframes hgj406_wheelspin` 26s `linear` `infinite`，`rotateX(-16deg)` 保持俯角、`rotateY` 0→360° 匀速水平旋转；
+  - 舞台左右加 `mask-image` 渐隐，外层 `::after` 径向暗角压边；
+  - 悬停舞台暂停旋转、单张图片放大 1.08（0.6s `cubic-bezier(.22,.61,.36,1)`）；`prefers-reduced-motion` 时停止旋转。
+- README 第七章动画清单补第 7 条（3D 轮盘的触发条件、26s linear、缓动与几何参数）。
+
+**验证（无头 Chrome 1440×1100）**
+
+- 抬头满宽 1440、高 591，8 张图全部加载；`animationName=hgj406_wheelspin`、`duration=26s`、`timing=linear`、`count=infinite`；
+- 首张 `-webkit-box-reflect` 生效（`below 8px linear-gradient(...)`），第二张 `transform` 为 45° 矩阵；
+- 下方筛选条与 8 张节日卡片正常渲染，控制台无报错；截图确认倒影完整、底部图片未被裁切。

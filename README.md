@@ -228,6 +228,7 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 | 4 | transition | 节日卡片 / 知识条目 hover | 鼠标悬停在卡片上 | 0.3–0.35s `ease`，卡片上浮 8px 并加深投影 |
 | 5 | transition | 轮播切图 | 自动或手动切换时 | 透明度 0.9s `ease` + 缩放 1.2s `cubic-bezier(.22,.61,.36,1)` |
 | 6 | 视差 | 首页 10 层山景 `--scrollPos` | 页面滚动 | 由 `requestAnimationFrame` 写入 CSS 变量，随滚动实时位移，无过渡延迟 |
+| 7 | animation | 列表页四时佳节 3D 轮盘 `hgj406_wheelspin` | 页面加载后常驻旋转；鼠标移入舞台暂停 | 26s `linear` `infinite`，8 张实拍按 45° 均布于半径 340px 的圆筒，`perspective:1200px`，`rotateX(-16deg)` 俯角，配 `-webkit-box-reflect` 镜面倒影 |
 
 > 首页视差风景为课程要求的高保真复刻部分（对应 Alistair Shepherd 原作），保持原实现不改动。
 
