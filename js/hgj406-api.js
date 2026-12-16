@@ -41,11 +41,14 @@ async function hgj406_request(path) {
  */
 async function hgj406_getFestivals(opt) {
   const season = (opt && opt.season) || 'all';
+  const group = (opt && opt.group) || 'all';
   const page = (opt && opt.page) || 1;
   const size = (opt && opt.size) || 8;
 
   const api = await hgj406_request(
-    '/festivals?season=' + encodeURIComponent(season) + '&page=' + page + '&size=' + size
+    '/festivals?season=' + encodeURIComponent(season) +
+    '&group=' + encodeURIComponent(group) +
+    '&page=' + page + '&size=' + size
   );
   if (api) return api;
 
@@ -53,6 +56,7 @@ async function hgj406_getFestivals(opt) {
   const raw = await hgj406_loadLocalData();
   let list = raw.festivals;
   if (season !== 'all') list = list.filter((f) => f.season === season);
+  if (group !== 'all') list = list.filter((f) => (f.group || 'core') === group);
   const total = list.length;
   const start = (page - 1) * size;
   return {
@@ -62,6 +66,7 @@ async function hgj406_getFestivals(opt) {
     list: list.slice(start, start + size).map((f) => ({
       id: f.id,
       name: f.name,
+      group: f.group || 'core',
       season: f.season,
       seasonLabel: f.seasonLabel,
       lunar: f.lunar,

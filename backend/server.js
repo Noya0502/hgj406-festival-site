@@ -51,19 +51,25 @@ app.get('/api/hgj406/health', (req, res) => {
 /* ---------------- 1. 节日列表（分页 + 季节筛选） ---------------- */
 app.get('/api/hgj406/festivals', (req, res) => {
   const season = String(req.query.season || '').trim();
+  const group = String(req.query.group || '').trim();
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const size = Math.min(50, Math.max(1, parseInt(req.query.size, 10) || 8));
 
-  let where = '';
+  const conds = [];
   const params = [];
   if (season && season !== 'all') {
-    where = 'WHERE hgj406_season = ?';
+    conds.push('hgj406_season = ?');
     params.push(season);
   }
+  if (group && group !== 'all') {
+    conds.push('hgj406_group = ?');
+    params.push(group);
+  }
+  const where = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
 
   const total = db.prepare('SELECT COUNT(*) AS n FROM hgj406_festival ' + where).get(...params).n;
   const rows = db.prepare(
-    'SELECT hgj406_id, hgj406_name, hgj406_season, hgj406_season_label, hgj406_lunar, ' +
+    'SELECT hgj406_id, hgj406_name, hgj406_group, hgj406_season, hgj406_season_label, hgj406_lunar, ' +
     'hgj406_summary, hgj406_hero, hgj406_tags FROM hgj406_festival ' + where +
     ' ORDER BY hgj406_id ASC LIMIT ? OFFSET ?'
   ).all(...params, size, (page - 1) * size);
@@ -71,6 +77,7 @@ app.get('/api/hgj406/festivals', (req, res) => {
   const list = rows.map((r) => ({
     id: r.hgj406_id,
     name: r.hgj406_name,
+    group: r.hgj406_group,
     season: r.hgj406_season,
     seasonLabel: r.hgj406_season_label,
     lunar: r.hgj406_lunar,
@@ -103,6 +110,7 @@ app.get('/api/hgj406/festivals/:id(\\d+)', (req, res) => {
   hgj406_ok(res, {
     id: r.hgj406_id,
     name: r.hgj406_name,
+    group: r.hgj406_group,
     season: r.hgj406_season,
     seasonLabel: r.hgj406_season_label,
     lunar: r.hgj406_lunar,
@@ -301,6 +309,7 @@ app.get('/api/hgj406/admin/festivals', (req, res) => {
     list: rows.map((r) => ({
       id: r.hgj406_id,
       name: r.hgj406_name,
+      group: r.hgj406_group,
       season: r.hgj406_season,
       seasonLabel: r.hgj406_season_label,
       lunar: r.hgj406_lunar,

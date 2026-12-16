@@ -23,6 +23,7 @@ function hgj406_createTable() {
     CREATE TABLE IF NOT EXISTS hgj406_festival (
       hgj406_id           INTEGER PRIMARY KEY,
       hgj406_name         TEXT    NOT NULL,
+      hgj406_group        TEXT    NOT NULL DEFAULT 'core',
       hgj406_season       TEXT    NOT NULL,
       hgj406_season_label TEXT,
       hgj406_lunar        TEXT,
@@ -74,26 +75,22 @@ function hgj406_createCategoryTable() {
   }
 }
 
-/** 写入测试数据（仅在表为空时执行，避免重复插入） */
+/** 写入测试数据（逐条 INSERT OR IGNORE，便于扩充数据后增量入库） */
 function hgj406_seed() {
-  const row = db.prepare('SELECT COUNT(*) AS total FROM hgj406_festival').get();
-  if (row.total > 0) {
-    console.log('[seed] 已有数据，跳过写入，共 ' + row.total + ' 条');
-    return;
-  }
-
   const raw = JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
   const insert = db.prepare(`
-    INSERT INTO hgj406_festival
-      (hgj406_id, hgj406_name, hgj406_season, hgj406_season_label, hgj406_lunar,
+    INSERT OR IGNORE INTO hgj406_festival
+      (hgj406_id, hgj406_name, hgj406_group, hgj406_season, hgj406_season_label, hgj406_lunar,
        hgj406_duration, hgj406_summary, hgj406_hero, hgj406_tags, hgj406_content)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
+  let added = 0;
   for (const f of raw.festivals) {
-    insert.run(
+    const info = insert.run(
       f.id,
       f.name,
+      f.group || 'core',
       f.season,
       f.seasonLabel,
       f.lunar,
@@ -103,11 +100,22 @@ function hgj406_seed() {
       JSON.stringify(f.tags),
       JSON.stringify({ sections: f.sections, poem: f.poem, related: f.related })
     );
+    if (info.changes > 0) added++;
   }
-  console.log('[seed] 写入 ' + raw.festivals.length + ' 条节日数据');
+  console.log('[seed] 新增 ' + added + ' 条，数据源共 ' + raw.festivals.length + ' 条');
+}
+
+/** 旧库升级：为节日表补充分类字段 */
+function hgj406_migrateFestivalGroup() {
+  const cols = db.prepare('PRAGMA table_info(hgj406_festival)').all().map((c) => c.name);
+  if (cols.indexOf('hgj406_group') === -1) {
+    db.exec("ALTER TABLE hgj406_festival ADD COLUMN hgj406_group TEXT NOT NULL DEFAULT 'core'");
+    console.log('[migrate] 已为节日表补充 hgj406_group 字段');
+  }
 }
 
 hgj406_createTable();
+hgj406_migrateFestivalGroup();
 hgj406_createUserTable();
 hgj406_createCategoryTable();
 hgj406_seed();
@@ -118,4 +126,4 @@ if (require.main === module) {
   console.log('[db] 当前记录数：' + total);
 }
 
-module.exports = { db, hgj406_createTable, hgj406_createUserTable, hgj406_createCategoryTable, hgj406_seed, DB_PATH };
+module.exports = { db, hgj406_createTable, hgj406_migrateFestivalGroup, hgj406_createUserTable, hgj406_createCategoryTable, hgj406_seed, DB_PATH };

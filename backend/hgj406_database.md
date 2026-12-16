@@ -150,3 +150,48 @@ INSERT INTO `hgj406_category` (`hgj406_key`, `hgj406_name`, `hgj406_desc`, `hgj4
 ```
 
 > 说明：该表由 `backend/db.js` 首次启动时自动建表并写入 4 条初始数据。
+
+---
+
+## 执行顺序 05　节日分类字段与扩充数据（2026-12-16）
+
+为区分「核心传统 / 其他传统 / 少数民族」，节日表增加 `hgj406_group` 字段，并扩充 9 条节日数据。
+
+```sql
+-- 1. 增加分类字段（旧库升级用；新建库直接在 CREATE TABLE 中包含该字段）
+ALTER TABLE `hgj406_festival` ADD COLUMN `hgj406_group` TEXT NOT NULL DEFAULT 'core';
+
+-- 2. 现有 8 条标记为核心节日
+UPDATE `hgj406_festival` SET `hgj406_group` = 'core' WHERE `hgj406_id` BETWEEN 1 AND 8;
+
+-- 3. 扩充 9 条（其他传统 4 + 少数民族 5）
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (9, '除夕', 'other', 'spring', '冬', '农历腊月廿九或三十', '春节前夜', '岁末守岁、吃年夜饭、贴门神，春节的序幕。', 'images/fest-cny.jpg', '["守岁","年夜饭","贴门神"]', '{"sections":[{"title":"节日起源","paras":["除夕指农历一年的最后一晚，因常在腊月廿九或三十，又称大年三十。「除」意为交替，除夕即旧岁至此而除、新岁自明晨开始。"]},{"title":"主要习俗","paras":["全家团聚吃年夜饭，饭后守岁至子时，贴春联门神、燃放爆竹，长辈给晚辈压岁钱，取驱邪压祟之意。"]}],"poem":{"text":"儿童强不睡，相守夜欢哗。","from":"苏轼《守岁》"},"related":[1,2,10]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (10, '腊八', 'other', 'winter', '冬', '农历腊月初八', '年味渐浓之始', '熬腊八粥、腌腊八蒜，祭祀祈福，年味自此渐浓。', '', '["腊八粥","腊八蒜","祭祀"]', '{"sections":[{"title":"节日起源","paras":["腊八源于上古腊祭，先民在岁末祭祀祖先与百神，祈求丰收。后与佛教佛成道日相合，寺院施粥，遂成吃腊八粥之俗。"]},{"title":"主要习俗","paras":["以米豆果仁熬腊八粥，馈赠亲友；北方腌腊八蒜，待春节就饺子食用。"]}],"poem":{"text":"今朝佛粥更相馈，更觉江村节物新。","from":"陆游《十二月八日步至西村》"},"related":[1,9,8]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (11, '中元', 'other', 'autumn', '秋', '农历七月十五', '祭祖追远之节', '祭祖、放河灯，慎终追远，也称七月半。', '', '["祭祖","放河灯","盂兰盆"]', '{"sections":[{"title":"节日起源","paras":["中元节融合了道教中元地官赦罪之说与佛教盂兰盆会，民间则以祭祖为核心，是清明之外另一重要的追思节日。"]},{"title":"主要习俗","paras":["设供祭祖、焚化纸钱，水边放河灯以照幽冥，部分地区有放焰口、演目连戏的旧俗。"]}],"poem":{"text":"江南水寺中元夜，金粟栏边见月娥。","from":"李郢《中元夜》"},"related":[3,6,12]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (12, '龙抬头', 'other', 'spring', '春', '农历二月初二', '春耕将始', '理发祈福、吃龙食，象征蛰龙苏醒、生机勃发。', '', '["理发","龙食","春耕"]', '{"sections":[{"title":"节日起源","paras":["二月初二前后，东方苍龙七宿的角宿在黄昏升起，古人谓之「龙抬头」，视为阳气回升、春耕开始的信号。"]},{"title":"主要习俗","paras":["民间此日理发称「剃龙头」，吃春饼、面条、饺子等并冠以龙名，称「吃龙食」，祈一年顺遂。"]}],"poem":{"text":"二月二日新雨晴，草芽菜甲一时生。","from":"白居易《二月二日》"},"related":[1,3,10]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (13, '泼水节', 'minority', 'spring', '春', '傣历六月中旬（公历四月中旬）', '傣历新年，通常三至四天', '傣族新年，泼水祝福、赛龙舟、放高升。', '', '["傣族","泼水","傣历新年"]', '{"sections":[{"title":"节日起源","paras":["泼水节是傣族、布朗族等民族的新年，源自印度婆罗门教仪式，随南传佛教传入，后与傣历新年融合，成为辞旧迎新的节庆。"]},{"title":"主要习俗","paras":["人们以清水互相泼洒，寓意洗去晦气、送去祝福；另有赛龙舟、放高升、丢包等活动。"]}],"poem":null,"related":[14,15,17]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (14, '那达慕', 'minority', 'summer', '夏', '蒙古历七八月间', '通常三至七天', '蒙古族盛会，摔跤、赛马、射箭「男儿三艺」。', '', '["蒙古族","摔跤","赛马"]', '{"sections":[{"title":"节日起源","paras":["那达慕意为「娱乐、游戏」，源于蒙古族传统的祭敖包与部落集会，元明时期形成固定的竞技集会形式。"]},{"title":"主要习俗","paras":["以摔跤、赛马、射箭三项竞技为核心，辅以歌舞、马头琴演奏与商贸活动，是草原上最盛大的聚会。"]}],"poem":null,"related":[13,15,16]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (15, '火把节', 'minority', 'summer', '夏', '农历六月二十四前后', '通常三天', '彝族、白族等民族的传统节日，燃火把驱邪祈丰。', '', '["彝族","火把","驱邪"]', '{"sections":[{"title":"节日起源","paras":["火把节源于对火的崇拜，彝族传说中以火驱虫害、保庄稼，亦有纪念英雄之说，是西南多个民族共有的节日。"]},{"title":"主要习俗","paras":["夜晚点燃火把绕行田间村寨，举行斗牛、赛马、摔跤与篝火歌舞，青年男女对歌传情。"]}],"poem":null,"related":[13,14,17]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (16, '藏历新年', 'minority', 'winter', '冬', '藏历正月初一', '通常十五天', '藏族最隆重的节日，切玛祈福、跳锅庄、晒佛。', '', '["藏族","切玛","锅庄"]', '{"sections":[{"title":"节日起源","paras":["藏历新年称「洛萨」，源自藏族古老的农耕祭祀，后受佛教影响，形成今日的节庆体系，与农历春节时间常相近但不完全一致。"]},{"title":"主要习俗","paras":["家家供奉切玛盒，插青稞穗与酥油花；走亲访友互道「扎西德勒」，跳锅庄、逛林卡，寺院举行祈愿法会。"]}],"poem":null,"related":[17,10,8]}');
+INSERT INTO `hgj406_festival`
+  (`hgj406_id`, `hgj406_name`, `hgj406_group`, `hgj406_season`, `hgj406_season_label`, `hgj406_lunar`, `hgj406_duration`, `hgj406_summary`, `hgj406_hero`, `hgj406_tags`, `hgj406_content`)
+VALUES (17, '三月三', 'minority', 'spring', '春', '农历三月初三', '壮族歌圩', '壮族歌圩节，对歌传情、抛绣球、吃五色糯米饭。', '', '["壮族","歌圩","五色饭"]', '{"sections":[{"title":"节日起源","paras":["三月三又称歌圩节，是壮族最盛大的传统节日，源于上古上巳节的临水祓禊与对歌择偶之俗，也有纪念刘三姐的说法。"]},{"title":"主要习俗","paras":["男女老少汇聚歌圩对唱山歌，抛绣球、碰彩蛋，家家蒸五色糯米饭，染彩蛋赠亲友。"]}],"poem":null,"related":[13,15,3]}');
+```
+
+> 说明：`group` 取值 `core`（核心传统）、`other`（其他传统）、`minority`（少数民族）。

@@ -10,8 +10,9 @@
   const listEl = document.getElementById('festList');
   const pagerEl = document.getElementById('pager');
   const filterEl = document.getElementById('filterBar');
+  const groupEl = document.getElementById('groupBar');
 
-  const state = { season: 'all', page: 1, size: 8 };
+  const state = { season: 'all', group: 'all', page: 1, size: 8 };
 
   /** 由 URL 参数读取初始季节，如 list.html?season=autumn */
   function hgj406_initSeason() {
@@ -88,6 +89,21 @@
     state.page = 1;
     hgj406_load();
   });
+
+  // 事件：类别筛选（核心传统 / 其他传统 / 少数民族）
+  if (groupEl) {
+    groupEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('.hgj406_chip');
+      if (!btn) return;
+      groupEl.querySelectorAll('.hgj406_chip').forEach(function (b) {
+        b.classList.remove('hgj406_is-active');
+      });
+      btn.classList.add('hgj406_is-active');
+      state.group = btn.dataset.group;
+      state.page = 1;
+      hgj406_load();
+    });
+  }
 
   // 事件：分页点击
   pagerEl.addEventListener('click', function (e) {

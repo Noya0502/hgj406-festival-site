@@ -76,6 +76,7 @@ GET http://localhost:3000/api/hgj406/health
 | 参数 | 类型 | 必填 | 说明 |
 |------|------|------|------|
 | season | string | 否 | `all` / `spring` / `summer` / `autumn` / `winter`，缺省 `all` |
+| group | string | 否 | `all` / `core`（核心传统）/ `other`（其他传统）/ `minority`（少数民族），缺省 `all` |
 | page | int | 否 | 页码，从 1 开始，缺省 1 |
 | size | int | 否 | 每页条数，缺省 8，最大 50 |
 
@@ -97,6 +98,7 @@ GET http://localhost:3000/api/hgj406/festivals?season=autumn&page=1&size=8
       {
         "id": 6,
         "name": "中秋",
+        "group": "core",
         "season": "autumn",
         "seasonLabel": "秋",
         "lunar": "农历八月十五",
