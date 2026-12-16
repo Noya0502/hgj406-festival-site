@@ -246,12 +246,40 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
     'FROM hgj406_festival GROUP BY hgj406_season ORDER BY hgj406_season'
   ).all();
 
+  // 近 7 天新增（按创建日期分组）
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    days.push(y + '-' + m + '-' + day);
+  }
+  const festRows = db.prepare(
+    'SELECT date(hgj406_created_at) AS d, COUNT(*) AS n FROM hgj406_festival GROUP BY d'
+  ).all();
+  const userRows = db.prepare(
+    'SELECT date(hgj406_created_at) AS d, COUNT(*) AS n FROM hgj406_user GROUP BY d'
+  ).all();
+  const festMap = {};
+  const userMap = {};
+  festRows.forEach((r) => { festMap[r.d] = r.n; });
+  userRows.forEach((r) => { userMap[r.d] = r.n; });
+
+  const last7 = days.map((d) => ({
+    date: d.slice(5),
+    festivals: festMap[d] || 0,
+    users: userMap[d] || 0
+  }));
+
   hgj406_ok(res, {
     festivalTotal: festivalTotal,
     userTotal: userTotal,
     categoryTotal: categoryTotal,
     views: views,
-    bySeason: bySeason
+    bySeason: bySeason,
+    last7: last7
   });
 });
 

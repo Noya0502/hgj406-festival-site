@@ -139,6 +139,7 @@
 
   /* ---------------- 概览 ---------------- */
   let chart = null;
+  let chart2 = null;
 
   async function loadStats() {
     const json = await api('/admin/stat/overview');
@@ -180,6 +181,56 @@
       }]
     });
     chart.resize();
+    renderLast7(d.last7 || []);
+  }
+
+  /** 第二个图表：近 7 天新增（节日期 + 用户数） */
+  function renderLast7(rows) {
+    const el = document.getElementById('hgj406Chart2');
+    if (!window.echarts || !el) return;
+    if (!chart2) chart2 = echarts.init(el);
+
+    chart2.setOption({
+      title: { text: '近 7 天新增', left: 20, top: 12, textStyle: { fontSize: 14, fontWeight: 600, color: '#3b342e' } },
+      tooltip: { trigger: 'axis' },
+      legend: { right: 24, top: 14, textStyle: { color: '#6b5e52', fontSize: 12 } },
+      grid: { left: 50, right: 30, top: 66, bottom: 40 },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: rows.map(function (x) { return x.date; }),
+        axisLine: { lineStyle: { color: '#cfc5b6' } },
+        axisLabel: { color: '#6b5e52' }
+      },
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        splitLine: { lineStyle: { color: '#f0ebe2' } },
+        axisLabel: { color: '#6b5e52' }
+      },
+      series: [
+        {
+          name: '新增节日',
+          type: 'line',
+          smooth: true,
+          symbolSize: 7,
+          data: rows.map(function (x) { return x.festivals; }),
+          lineStyle: { color: '#9e2b23', width: 2 },
+          itemStyle: { color: '#9e2b23' },
+          areaStyle: { color: 'rgba(158,43,35,.12)' }
+        },
+        {
+          name: '新增用户',
+          type: 'line',
+          smooth: true,
+          symbolSize: 7,
+          data: rows.map(function (x) { return x.users; }),
+          lineStyle: { color: '#d4af37', width: 2 },
+          itemStyle: { color: '#d4af37' }
+        }
+      ]
+    });
+    chart2.resize();
   }
 
   /* ---------------- 列表 ---------------- */
@@ -377,7 +428,10 @@
     location.href = 'login.html';
   });
 
-  window.addEventListener('resize', function () { if (chart) chart.resize(); });
+  window.addEventListener('resize', function () {
+    if (chart) chart.resize();
+    if (chart2) chart2.resize();
+  });
 
   // 校验 token 有效性，顺带显示当前用户
   (async function init() {

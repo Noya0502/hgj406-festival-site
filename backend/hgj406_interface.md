@@ -363,6 +363,15 @@ Authorization: Bearer <token>
     "bySeason": [
       { "season": "spring", "label": "春", "count": 2 },
       { "season": "summer", "label": "夏", "count": 3 }
+    ],
+    "last7": [
+      { "date": "12-10", "festivals": 0, "users": 0 },
+      { "date": "12-11", "festivals": 0, "users": 0 },
+      { "date": "12-12", "festivals": 0, "users": 0 },
+      { "date": "12-13", "festivals": 0, "users": 0 },
+      { "date": "12-14", "festivals": 0, "users": 0 },
+      { "date": "12-15", "festivals": 0, "users": 0 },
+      { "date": "12-16", "festivals": 8, "users": 1 }
     ]
   }
 }
