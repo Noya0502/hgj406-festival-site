@@ -864,3 +864,28 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 - 页面徽标显示「大模型已接入 · Qwen/Qwen2.5-7B-Instruct」；
 - 点示例「中秋为什么要吃月饼？」：机器人回答为模型生成的自然语言（"中秋吃月饼源于古代对月神的祭祀活动……"），带 4 个节日引用胶囊与标签「大模型 · Qwen/Qwen2.5-7B-Instruct」；
 - 控制台零报错，接口直连测试 `mode:"llm"` 正常。
+
+---
+
+## 2026-12-17 | DeepSeek-V4.1-Flash
+
+```
+C:\Users\HuGuo\hu406_project 在这个项目文件里面有关于GitHub的配置指令，以及创建仓库，上传发布到page，你看看
+（选择：GitHub Pages；仓库由用户手动创建，名称按建议改为英文）
+```
+
+**产出与修改**
+
+- 参照参考项目的 GitHub 配置，为本项目新增 `.github/workflows/static.yml`：checkout → configure-pages → upload-pages-artifact → deploy-pages，推送 `main` 自动部署。
+- 本地分支由 `master` 重命名为 `main`，与仓库默认分支一致，工作流触发分支同步改为 `main`。
+- `README.md` 新增 4.4 节：公开仓库地址、线上预览地址、推送命令、Pages 开启步骤，以及「Pages 只提供静态文件、后端与问答需本地运行」的说明。
+- 仓库：https://github.com/Noya0502/hgj406-festival-site （Public，43 次提交，90 个文件）
+- 线上：https://noya0502.github.io/hgj406-festival-site/ （Settings → Pages → Source 选 GitHub Actions 后自动部署）
+
+**验证（线上实测）**
+
+- `index.html` 首页视差山景、导航（含「问答」）正常渲染；
+- `list.html` 8 张卡片 + 分页 1/2/3，接口被混合内容拦截后自动回退 `data/hgj406-festivals.json`（17 条），控制台零报错；
+- `detail.html?id=6` 标题为中秋、7 段正文 + 诗词区块正常；
+- `ai.html` 徽标降级为「未连接到后端服务」；`search.html` 输入「中秋」联想出「农历八月十五 · 秋」；
+- CSS / JS / 字体 / 视频资源全部 200，无 404。
