@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  后台管理页：3 个实体增删改查 + 搜索 + 分页 + 数据概览图表
+  未登录（无 token）自动跳转 login.html；token 失效返回 401 时同样跳转
+  接口前缀：/api/hgj406/admin
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>后台管理 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body class="hgj406_admin-body">
+
+<div class="hgj406_admin">
+
+  <!-- 侧栏 -->
+  <aside class="hgj406_admin__side">
+    <div class="hgj406_admin__logo">节日后台管理</div>
+    <button type="button" class="hgj406_admin__nav hgj406_is-active" data-panel="overview">
+      <i class="hgj406_icon hgj406_icon--book"></i>数据概览
+    </button>
+    <button type="button" class="hgj406_admin__nav" data-panel="festivals">
+      <i class="hgj406_icon hgj406_icon--tag"></i>节日管理
+    </button>
+    <button type="button" class="hgj406_admin__nav" data-panel="categories">
+      <i class="hgj406_icon hgj406_icon--calendar"></i>分类管理
+    </button>
+    <button type="button" class="hgj406_admin__nav" data-panel="users">
+      <i class="hgj406_icon hgj406_icon--user"></i>用户管理
+    </button>
+    <a href="index.html" class="hgj406_admin__nav">
+      <i class="hgj406_icon hgj406_icon--arrow"></i>返回前台
+    </a>
+    <button type="button" class="hgj406_admin__nav" id="logoutBtn">
+      <i class="hgj406_icon hgj406_icon--check"></i>退出登录
+    </button>
+    <div class="hgj406_admin__side-foot">胡国静 / 24003140406</div>
+  </aside>
+
+  <!-- 主区 -->
+  <main class="hgj406_admin__main">
+
+    <div class="hgj406_admin__bar">
+      <h1 id="panelTitle">数据概览</h1>
+      <div class="hgj406_admin__user">
+        <i class="hgj406_icon hgj406_icon--user"></i>
+        <span id="whoami">加载中…</span>
+      </div>
+    </div>
+
+    <!-- 概览 -->
+    <section class="hgj406_admin__panel hgj406_is-on" data-panel="overview">
+      <div class="hgj406_admin-stats">
+        <div class="hgj406_admin-stat"><b id="statFestival">0</b><em>节日总数</em></div>
+        <div class="hgj406_admin-stat"><b id="statCategory">0</b><em>分类总数</em></div>
+        <div class="hgj406_admin-stat"><b id="statUser">0</b><em>注册用户</em></div>
+        <div class="hgj406_admin-stat"><b id="statViews">0</b><em>详情浏览量</em></div>
+      </div>
+      <div id="hgj406Chart"></div>
+    </section>
+
+    <!-- 节日管理 -->
+    <section class="hgj406_admin__panel" data-panel="festivals">
+      <div class="hgj406_toolbar">
+        <input class="hgj406_input" type="search" id="festKw" placeholder="搜索节日名称或简介" />
+        <button type="button" class="hgj406_btn hgj406_btn--ghost" data-search="festivals">搜索</button>
+        <button type="button" class="hgj406_btn hgj406_btn--solid" data-add="festivals">新增节日</button>
+      </div>
+      <div class="hgj406_table-wrap">
+        <table class="hgj406_table">
+          <thead>
+            <tr><th>ID</th><th>名称</th><th>季节</th><th>农历</th><th>简介</th><th>浏览</th><th>操作</th></tr>
+          </thead>
+          <tbody id="festBody"></tbody>
+        </table>
+      </div>
+      <div class="hgj406_pager" id="festPager"></div>
+    </section>
+
+    <!-- 分类管理 -->
+    <section class="hgj406_admin__panel" data-panel="categories">
+      <div class="hgj406_toolbar">
+        <input class="hgj406_input" type="search" id="catKw" placeholder="搜索分类名称或说明" />
+        <button type="button" class="hgj406_btn hgj406_btn--ghost" data-search="categories">搜索</button>
+        <button type="button" class="hgj406_btn hgj406_btn--solid" data-add="categories">新增分类</button>
+      </div>
+      <div class="hgj406_table-wrap">
+        <table class="hgj406_table">
+          <thead>
+            <tr><th>ID</th><th>标识</th><th>名称</th><th>说明</th><th>排序</th><th>操作</th></tr>
+          </thead>
+          <tbody id="catBody"></tbody>
+        </table>
+      </div>
+      <div class="hgj406_pager" id="catPager"></div>
+    </section>
+
+    <!-- 用户管理 -->
+    <section class="hgj406_admin__panel" data-panel="users">
+      <div class="hgj406_toolbar">
+        <input class="hgj406_input" type="search" id="userKw" placeholder="搜索用户名或邮箱" />
+        <button type="button" class="hgj406_btn hgj406_btn--ghost" data-search="users">搜索</button>
+        <button type="button" class="hgj406_btn hgj406_btn--solid" data-add="users">新增用户</button>
+      </div>
+      <div class="hgj406_table-wrap">
+        <table class="hgj406_table">
+          <thead>
+            <tr><th>ID</th><th>用户名</th><th>邮箱</th><th>注册时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="userBody"></tbody>
+        </table>
+      </div>
+      <div class="hgj406_pager" id="userPager"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 新增/编辑弹窗 -->
+<div class="hgj406_modal" id="modal">
+  <div class="hgj406_modal__box">
+    <h3 id="modalTitle">编辑</h3>
+    <form id="modalForm">
+      <div id="modalFields"></div>
+      <div class="hgj406_modal__foot">
+        <button type="button" class="hgj406_btn hgj406_btn--ghost" id="modalCancel">取消</button>
+        <button type="submit" class="hgj406_btn hgj406_btn--solid">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/vendor/echarts.min.js"></script>
+<script src="js/hgj406-admin.js"></script>
+</body>
+</html>
