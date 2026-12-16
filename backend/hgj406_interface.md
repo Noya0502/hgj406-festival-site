@@ -409,3 +409,420 @@ Content-Type: application/json
 
 > 说明：用户表接口不返回密码字段；删除用户时禁止删除当前登录账号（返回 1001）。
 > 节日新增（10）与修改（11）接口均支持 `group` 字段，取值 `core` / `other` / `minority`，缺省为 `core`；后台列表响应同样返回该字段。
+
+---
+
+## 接口 08–19　逐条请求参数与响应示例（补充，2026-12-17）
+
+> 本节按评分要求补齐后台 12 个接口的请求参数、请求示例与响应示例；接口实现见 `backend/server.js`。
+> 分页参数统一：`page` 默认 1，`size` 默认 8（上限 50）；列表响应固定含 `total` / `page` / `size` / `list`。
+> 所有 `/admin` 接口必须携带 `Authorization: Bearer <token>`，缺失或过期返回 `code = 401`。
+
+### 接口 08　仪表盘统计
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/stat/overview` |
+| 方法 | GET |
+| 鉴权 | 必须（Bearer token） |
+| 请求参数 | 无 |
+
+```http
+GET http://localhost:3000/api/hgj406/admin/stat/overview
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "festivalTotal": 17,
+    "userTotal": 1,
+    "categoryTotal": 4,
+    "views": 26,
+    "bySeason": [{ "season": "spring", "label": "春", "count": 4 }],
+    "byGroup": [{ "group": "core", "label": "核心传统", "count": 8 }],
+    "last14": [{ "date": "12-16", "festivals": 17, "users": 1 }],
+    "recent": [{ "id": 17, "name": "三月三", "group": "少数民族", "lunar": "三月初三", "createdAt": "2026-12-16", "views": 0 }],
+    "topFestivals": [{ "id": 6, "name": "中秋", "group": "核心传统", "views": 8 }]
+  }
+}
+```
+
+### 接口 09　节日列表（后台，含搜索与分页）
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/festivals` |
+| 方法 | GET |
+| 请求参数（query） | `kw` 关键词，匹配名称或简介，可空；`page` 页码；`size` 每页条数 |
+
+```http
+GET http://localhost:3000/api/hgj406/admin/festivals?kw=月&page=1&size=5
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "total": 3,
+    "page": 1,
+    "size": 5,
+    "list": [
+      {
+        "id": 2, "name": "元宵", "group": "core", "season": "spring",
+        "seasonLabel": "春", "lunar": "正月十五", "duration": "正月十五",
+        "summary": "赏灯猜谜、吃元宵，一年中第一个月圆之夜。",
+        "hero": "images/fest-yuanxiao.jpg", "tags": ["赏灯", "元宵"], "views": 4
+      }
+    ]
+  }
+}
+```
+
+### 接口 10　新增节日
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/festivals` |
+| 方法 | POST |
+| Content-Type | application/json |
+| 必填 | `name`、`season` |
+| 选填 | `group`（core/other/minority，默认 core）、`seasonLabel`、`lunar`、`duration`、`summary`、`hero`、`tags`（数组）、`sections`、`poem`、`related` |
+
+```http
+POST http://localhost:3000/api/hgj406/admin/festivals
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{
+  "name": "寒衣节",
+  "group": "other",
+  "season": "autumn",
+  "seasonLabel": "秋",
+  "lunar": "十月初一",
+  "summary": "授衣祭祖，为逝去的亲人送去御寒衣物。",
+  "hero": "images/fest-hanyi.jpg",
+  "tags": ["祭祖", "送寒衣"]
+}
+```
+
+```json
+{ "code": 0, "msg": "新增成功", "data": { "id": 18 } }
+```
+
+缺必填参数时：
+
+```json
+{ "code": 1001, "msg": "节日名称与季节不能为空", "data": null }
+```
+
+### 接口 11　修改节日
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/festivals/:id` |
+| 方法 | PUT |
+| 路径参数 | `id` 节日编号（数字） |
+| 请求参数（body） | 与接口 10 一致；建议整条提交，未传字段会被置空 |
+
+```http
+PUT http://localhost:3000/api/hgj406/admin/festivals/18
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{ "name": "寒衣节", "group": "other", "season": "autumn", "seasonLabel": "秋", "lunar": "十月初一", "summary": "授衣祭祖。", "tags": ["祭祖"] }
+```
+
+```json
+{ "code": 0, "msg": "修改成功", "data": { "id": 18 } }
+```
+
+`id` 不存在时返回 `{ "code": 1004, "msg": "未找到该节日", "data": null }`。
+
+### 接口 12　删除节日
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/festivals/:id` |
+| 方法 | DELETE |
+| 路径参数 | `id` |
+
+```http
+DELETE http://localhost:3000/api/hgj406/admin/festivals/18
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{ "code": 0, "msg": "删除成功", "data": { "id": 18 } }
+```
+
+### 接口 13　分类列表（后台）
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/categories` |
+| 方法 | GET |
+| 请求参数 | `kw` 匹配名称或说明；`page`；`size`；按 `hgj406_sort` 升序 |
+
+```http
+GET http://localhost:3000/api/hgj406/admin/categories?page=1&size=8
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{
+  "code": 0, "msg": "ok",
+  "data": {
+    "total": 4, "page": 1, "size": 8,
+    "list": [{ "id": 1, "key": "core", "name": "核心传统", "desc": "春节、清明、端午等八大节日", "sort": 1 }]
+  }
+}
+```
+
+### 接口 14　新增分类
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/categories` |
+| 方法 | POST |
+| 必填 | `key`（英文标识）、`name` |
+| 选填 | `desc`、`sort`（数字，默认 0） |
+
+```http
+POST http://localhost:3000/api/hgj406/admin/categories
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{ "key": "solar", "name": "节气节日", "desc": "以节气为节的节日", "sort": 4 }
+```
+
+```json
+{ "code": 0, "msg": "新增成功", "data": { "id": 5 } }
+```
+
+`key` 重复时返回 `{ "code": 1003, "msg": "该分类标识已存在", "data": null }`。
+
+### 接口 15　修改分类
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/categories/:id` |
+| 方法 | PUT |
+| 路径参数 | `id` |
+| 请求参数（body） | `key`、`name`、`desc`、`sort` |
+
+```http
+PUT http://localhost:3000/api/hgj406/admin/categories/5
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{ "key": "solar", "name": "节气节日", "desc": "清明、冬至等", "sort": 5 }
+```
+
+```json
+{ "code": 0, "msg": "修改成功", "data": { "id": 5 } }
+```
+
+### 接口 16　删除分类
+
+```http
+DELETE http://localhost:3000/api/hgj406/admin/categories/5
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{ "code": 0, "msg": "删除成功", "data": { "id": 5 } }
+```
+
+### 接口 17　用户列表（后台）
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/users` |
+| 方法 | GET |
+| 请求参数 | `kw` 匹配用户名或邮箱；`page`；`size` |
+| 说明 | 响应不返回密码字段（数据库中为 `盐:哈希`） |
+
+```http
+GET http://localhost:3000/api/hgj406/admin/users?kw=huguojing&page=1&size=8
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{
+  "code": 0, "msg": "ok",
+  "data": {
+    "total": 1, "page": 1, "size": 8,
+    "list": [{ "id": 1, "username": "huguojing", "email": "24003140406@qq.com", "createdAt": "2026-12-15 10:22:31" }]
+  }
+}
+```
+
+### 接口 18　新增用户
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/users` |
+| 方法 | POST |
+| 必填 | `username`（4–16 位字母/数字/下划线）、`password`（≥6 位） |
+| 选填 | `email` |
+| 说明 | 密码使用 `scrypt` 加盐哈希后入库 |
+
+```http
+POST http://localhost:3000/api/hgj406/admin/users
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{ "username": "test_user", "password": "abc123456", "email": "test@example.com" }
+```
+
+```json
+{ "code": 0, "msg": "新增成功", "data": { "id": 2 } }
+```
+
+校验失败示例：`{ "code": 1001, "msg": "用户名需为 4–16 位字母、数字或下划线", "data": null }`
+
+### 接口 19　修改 / 删除用户
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/admin/users/:id` |
+| 方法 | PUT（改邮箱）/ DELETE（删除） |
+| 请求参数 | PUT：`email`；DELETE：仅路径参数 `id` |
+| 限制 | 不能删除当前登录账号，返回 `code = 1001` |
+
+```http
+PUT http://localhost:3000/api/hgj406/admin/users/2
+Authorization: Bearer 8f3c1d9e...
+Content-Type: application/json
+
+{ "email": "new@example.com" }
+```
+
+```json
+{ "code": 0, "msg": "修改成功", "data": { "id": 2 } }
+```
+
+```http
+DELETE http://localhost:3000/api/hgj406/admin/users/2
+Authorization: Bearer 8f3c1d9e...
+```
+
+```json
+{ "code": 0, "msg": "删除成功", "data": { "id": 2 } }
+```
+
+### 错误码汇总
+
+| code | 含义 |
+|------|------|
+| 0 | 成功 |
+| 401 | 未登录或登录已过期（HTTP 状态码同为 401） |
+| 1001 | 参数错误 / 业务限制（如删除当前登录账号） |
+| 1002 | 账号或密码错误 |
+| 1003 | 唯一性冲突（用户名或分类标识已存在） |
+| 1004 | 目标记录不存在 |
+| 1404 | 接口不存在 |
+| 500 | 服务端异常 |
+
+---
+
+## 接口 20　节日智能问答（LLM，2026-12-17 新增）
+
+> 说明：问答能力的密钥只放在后端 `backend/.env`，前端不接触密钥。未配置密钥或上游异常时，服务自动降级为「站内知识库」模式，接口仍返回 `code = 0`，由 `data.mode` 区分回答来源。
+
+### 20.1 问答能力状态
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/ai/status` |
+| 方法 | GET |
+| 鉴权 | 否 |
+| 请求参数 | 无 |
+
+```http
+GET http://localhost:3000/api/hgj406/ai/status
+```
+
+已配置密钥：
+
+```json
+{ "code": 0, "msg": "ok", "data": { "enabled": true, "model": "deepseek-chat" } }
+```
+
+未配置密钥：
+
+```json
+{ "code": 0, "msg": "ok", "data": { "enabled": false, "model": "local" } }
+```
+
+### 20.2 提问（核心接口）
+
+| 项 | 内容 |
+|----|------|
+| 路径 | `/api/hgj406/ai/ask` |
+| 方法 | POST |
+| 鉴权 | 否 |
+| 必填 | `question`：2–200 字符 |
+| 说明 | 先从 `hgj406_festival` 检索 4 条相关节日作为上下文，再请求大模型；超时 20s，失败自动降级 |
+
+```http
+POST http://localhost:3000/api/hgj406/ai/ask
+Content-Type: application/json
+
+{ "question": "中秋为什么要吃月饼？" }
+```
+
+大模型回答（`mode = "llm"`）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "answer": "月饼最初是中秋祭月的供品……",
+    "mode": "llm",
+    "model": "deepseek-chat",
+    "refs": [
+      { "id": 6, "name": "中秋", "lunar": "农历八月十五" }
+    ]
+  }
+}
+```
+
+未配置密钥时走本地知识库（`mode = "local"`，无 `downgrade` 字段）；上游异常时同样返回 `mode = "local"`，并附 `downgrade` 说明原因：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "answer": "【中秋】秋 · 农历八月十五：月圆人圆，食月饼、赏桂花……",
+    "mode": "local",
+    "model": "local",
+    "refs": [
+      { "id": 6, "name": "中秋", "lunar": "农历八月十五" },
+      { "id": 2, "name": "元宵", "lunar": "农历正月十五" }
+    ],
+    "downgrade": "fetch failed"
+  }
+}
+```
+
+参数校验失败（少于 2 字或超过 200 字）：
+
+```json
+{ "code": 1001, "msg": "问题至少 2 个字", "data": null }
+```
+
+### 20.3 后端环境变量（`backend/.env`，不进版本库）
+
+| 变量 | 说明 | 默认值 |
+|------|------|--------|
+| `HGJ406_LLM_BASE` | OpenAI 兼容接口地址 | `https://api.deepseek.com/v1` |
+| `HGJ406_LLM_KEY` | 接口密钥 | 空（为空即走本地知识库） |
+| `HGJ406_LLM_MODEL` | 模型名 | `deepseek-chat` |
