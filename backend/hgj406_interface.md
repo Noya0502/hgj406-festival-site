@@ -836,3 +836,88 @@ Content-Type: application/json
 | 模型 | `Qwen/Qwen2.5-7B-Instruct` |
 | 实测 | `GET /ai/status` → `{"enabled":true,"model":"Qwen/Qwen2.5-7B-Instruct"}`；`POST /ai/ask` 问「中秋为什么要吃月饼？」返回 `mode:"llm"` 的自然语言答案与 4 条节日引用 |
 | 安全 | 密钥仅写入 `backend/.env`，该文件已在 `.gitignore` 中排除，仓库内只保留 `.env.example` |
+
+---
+
+## 接口 21　图形验证码（2026-12-17 新增）
+
+登录、注册接口新增图形验证码校验；验证码由后端生成 SVG（不依赖第三方库、不引 CDN），前台用 `<img>` 显示，点击图片即可换一张。
+
+### 21.1 获取验证码
+
+- **路径**：`/api/hgj406/captcha`
+- **方法**：GET
+- **请求参数**：无
+- **响应**：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "id": "3db638ab1f0c4d6e8a",
+    "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0i...",
+    "expire": 300
+  }
+}
+```
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| id | string | 本次验证码的标识，提交登录/注册时随表单回传 |
+| image | string | SVG 图片的 base64 data URI，直接赋给 `img.src` |
+| expire | int | 有效期（秒），当前为 300 秒 |
+
+### 21.2 登录 / 注册接口的参数变更
+
+`POST /api/hgj406/user/login`、`POST /api/hgj406/user/register` 在原有参数基础上新增两个必填字段：
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| captchaId | string | 是 | `GET /captcha` 返回的 `data.id` |
+| captchaCode | string | 是 | 用户输入的 4 位字符，大小写不敏感 |
+
+登录请求示例：
+
+```json
+{
+  "username": "huguojing",
+  "password": "abc123",
+  "captchaId": "3db638ab1f0c4d6e8a",
+  "captchaCode": "E8JX"
+}
+```
+
+验证码错误、为空、已过期或同一张图被重复使用时统一返回：
+
+```json
+{ "code": 1005, "msg": "验证码错误或已过期，请刷新后重试", "data": null }
+```
+
+### 21.3 新增错误码
+
+| code | 说明 |
+|------|------|
+| 1005 | 图形验证码错误 / 过期 / 已使用 |
+
+### 21.4 实现与安全说明
+
+| 项 | 说明 |
+|----|------|
+| 生成 | 服务端随机取 4 位字符（剔除 0/O/1/I/L 等易混淆字符），用 SVG 绘制：字符随机旋转与错位、颜色随机、叠加 4 条干扰线 + 26 个噪点 |
+| 存储 | 只存在服务端内存 `hgj406_captchas`（id → code / expire），不下发明文，前台只拿到图片 |
+| 有效期 | 5 分钟，过期即失效；每次访问 `/captcha` 会顺带清理过期项 |
+| 一次性 | 校验时无论成功或失败都会删除该 id，同一张图不能用第二次 |
+| 前端 | `js/hgj406-auth.js` 中 `hgj406_loadCaptcha()` 负责取图，点击图片重新获取；校验不通过时清空输入并自动换图 |
+
+### 21.5 实测记录（2026-12-17）
+
+| 用例 | 结果 |
+|------|------|
+| GET /captcha | `code=0`，返回 id 与 120×44 的 SVG 图，expire=300 |
+| 登录不传验证码 | `code=1005` |
+| 登录传错验证码 | `code=1005` |
+| 同一 captchaId 第二次使用 | `code=1005`（已作废） |
+| 正确验证码（小写输入） | `code=0`，登录成功并返回 token |
+| 注册传错验证码 | `code=1005`，未写入数据库 |
+| 浏览器端到端 | 输入验证码后自动跳转 `profile.html`，`localStorage.hgj406_token` 已写入 |

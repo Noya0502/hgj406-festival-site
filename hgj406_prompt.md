@@ -907,3 +907,27 @@ C:\Users\HuGuo\hu406_project 在这个项目文件里面有关于GitHub的配置
 **说明**
 
 - 后台为路径 A 真实后端（Express + SQLite），GitHub Pages 只托管静态文件，因此线上后台只能验证「未登录拦截」，完整增删改查与仪表盘需本地 `node server.js` 演示。
+
+---
+
+## 2026-12-17 | DeepSeek-V4.1-Flash
+
+```
+登录、注册两个页面及对应接口；表单含基本控件与校验；登录状态可保持（session或token均可）；密码加密存储、图形验证码等高阶功能至少实现1项。添加一个图形验证码
+```
+
+**产出与修改**
+
+- 后端 `backend/server.js` 新增接口 4 `GET /api/hgj406/captcha`：随机生成 4 位字符（剔除 0/O/1/I/L 等易混淆字符），服务端用字符串拼出 120×44 的 SVG（字符随机旋转错位、颜色随机、4 条干扰线 + 26 个噪点），以 base64 data URI 返回，同时返回 `id` 与 `expire`。
+- 验证码存在内存 `hgj406_captchas`（id → code / expire），有效期 5 分钟；校验函数 `hgj406_verifyCaptcha()` 无论成功失败都删除该 id，保证一图一用；每次取图顺带清理过期项。
+- `POST /user/login`、`POST /user/register` 新增 `captchaId`、`captchaCode` 两个必填参数，校验不通过统一返回新错误码 `1005`；原有 scrypt 加盐与 token 登录态逻辑不变。
+- `login.html` / `register.html` 增加「图形验证码」字段：输入框 + 120×44 的图片，图片可点击换一张；`js/hgj406-auth.js` 新增 `hgj406_get()`、`hgj406_loadCaptcha()`、`hgj406_checkCaptcha()`、`hgj406_resetCaptcha()` 四个函数，提交失败且 `code=1005` 时自动清空输入并换图。
+- `css/huguojing.css` 新增 `.hgj406_captcha` / `.hgj406_captcha__img` 两个类（沿用 hgj406_ 前缀与 `:root` 变量，未引入 CDN）。
+- 文档：`backend/hgj406_interface.md` 追加「接口 21 图形验证码」（含参数变更、错误码 1005、实现与安全说明、实测记录）；README 接口一览补充该接口。
+
+**验证（本地 3000 端口实测）**
+
+- `GET /captcha` 返回 `code=0`、id 与 SVG 图片，expire=300；
+- 不传验证码 / 传错 / 同一 id 二次使用均返回 `code=1005`；正确验证码（小写输入）返回 `code=0` 并签发 token；
+- 注册传错验证码返回 `1005`，数据库未写入；
+- 浏览器端到端：登录页填账号密码 + 验证码后自动跳转 `profile.html`，`localStorage.hgj406_token` 已写入，刷新后仍保持登录。

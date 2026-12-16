@@ -57,6 +57,7 @@
 | 数据库 | SQLite（单文件，免安装） |
 | 鉴权 | 登录返回 token，后台接口校验，未登录返回 401 |
 | 密码 | 使用 scrypt 加盐哈希存储（`salt:hash`） |
+| 验证码 | 登录 / 注册必填图形验证码，服务端生成 SVG、内存存储、5 分钟有效、一图一用 |
 | 接口风格 | 接近 RESTful，统一响应 `{ code, msg, data }` |
 | 扩展能力 | 节日问答接口对接 OpenAI 兼容大模型，密钥只存后端 `backend/.env` |
 
@@ -203,6 +204,7 @@ git push -u origin main
 | 节日列表 | GET | `/api/hgj406/festivals?page=1&size=8&season=spring` |
 | 节日详情 | GET | `/api/hgj406/festivals/:id` |
 | 关键词搜索 | GET | `/api/hgj406/festivals/search?kw=春节` |
+| 图形验证码 | GET | `/api/hgj406/captcha`（登录、注册必带 `captchaId` + `captchaCode`） |
 | 登录 | POST | `/api/hgj406/user/login` |
 | 注册 | POST | `/api/hgj406/user/register` |
 | 收藏列表 | GET | `/api/hgj406/user/favorites` |
