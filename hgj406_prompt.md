@@ -315,3 +315,20 @@ https://codepen.io/accudio/pen/ExNxXrP我想要你帮我完全模仿这个，完
 - 修复表头与表体错位：表头补上「类别」列，现为 ID / 名称 / 类别 / 季节 / 农历 / 简介 / 浏览 / 操作 共 8 列。
 - 追加记录：接口文档补充 group 字段说明。
 - 验证：新增一条 minority 节日后后台列表返回 `group=minority`，删除清理成功；页面表头 8 列与首行 8 个单元格逐列对齐（春节 / 核心传统 / 春 / 农历正月初一）；编辑弹窗「节日类别」当前值正确；控制台无报错。
+
+---
+
+## 2026-12-16 15:50 | DeepSeek-V4.1-Flash
+
+```
+你直接帮我放进去
+```
+
+**产出与修改**
+
+- 外网图库（Wikimedia、Pexels、Pixabay）当前不可达（TLS 连接失败），改用境内可访问的 Bing 图片搜索抓取候选图，按「跳过含水印图库站点、体积 >40KB、文件头校验 JPEG/PNG」的规则筛选。
+- 新增 8 张配图：`fest-laba.jpg`、`fest-zhongyuan.jpg`、`fest-longtaitou.jpg`、`fest-pushui.jpg`、`fest-naadam.jpg`、`fest-huoba.jpg`、`fest-losar.jpg`、`fest-sanyuesan.jpg`；另替换除夕配图为年夜饭场景 `fest-chuxi.jpg`。
+- 用 System.Drawing 统一缩放至最大宽度 900px、JPEG 质量 82，最大一张由 1741KB 压到 72KB。
+- 配图路径同步写入 `data/hgj406-festivals.json` 与数据库 `hgj406_hero` 字段。
+- 增加图片降级：`hgj406_imgFallback()` 在图片加载失败时替换为朱红底大字块，避免破图。
+- 验证：其他传统 4 张（除夕年夜饭、腊八粥、中元河灯、龙抬头舞龙）与少数民族 5 张（泼水节、那达慕、火把节、藏历新年、三月三）全部正常加载，`naturalWidth` 均大于 0，无破图、无水印、无占位大字；控制台无报错。
