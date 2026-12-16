@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>岁时日历 · 中国传统节日主题网站</title>
+<!--
+  ============================================================
+  岁时日历页
+  月视图按常见日历 App 的版式实现：星期表头 / 六行日期格 /
+  公历日号 + 农历与节气小字 / 节日红字标注 / 今日与选中态。
+  农历换算使用浏览器原生 Intl 中国历，节气按 1900 年基准公式推算。
+  作者：胡国静  学号：24003140406
+  ============================================================
+-->
+<link rel="stylesheet" href="css/huguojing.css" />
+</head>
+<body>
+
+<!-- ============ 吸顶导航 ============ -->
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link hgj406_is-active">探索</a></li>
+      <li><a href="calendar.html" class="hgj406_nav__link">日历</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ 面包屑 ============ -->
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a>
+    <span class="hgj406_sep">»</span>
+    <a href="explore.html">探索</a>
+    <span class="hgj406_sep">»</span>
+    <span>岁时日历</span>
+  </div>
+</div>
+
+<!-- ============ 页头 ============ -->
+<header class="hgj406_cal__head">
+  <div class="hgj406_wrap">
+    <div class="hgj406_sec__eyebrow">CALENDAR</div>
+    <h1 class="hgj406_cal__title">岁时日历</h1>
+    <p class="hgj406_cal__lead">公历、农历与二十四节气叠在同一张月历上，红色标注的日子就是传统节日，点开即可查看详情。</p>
+  </div>
+</header>
+
+<!-- ============ 日历主体 ============ -->
+<section class="hgj406_cal">
+  <div class="hgj406_wrap hgj406_cal__layout">
+
+    <!-- 左：月视图 -->
+    <div class="hgj406_cal__panel">
+      <div class="hgj406_cal__bar">
+        <div class="hgj406_cal__ym">
+          <b id="calYear">2026</b><i>/</i><b id="calMonth">12</b>
+        </div>
+        <div class="hgj406_cal__ops">
+          <button type="button" class="hgj406_cal__btn" id="calPrev" aria-label="上个月">‹</button>
+          <button type="button" class="hgj406_cal__today" id="calToday">今天</button>
+          <button type="button" class="hgj406_cal__btn" id="calNext" aria-label="下个月">›</button>
+        </div>
+      </div>
+
+      <div class="hgj406_cal__week">
+        <span class="hgj406_cal__wd hgj406_cal__wd--sun">日</span>
+        <span class="hgj406_cal__wd">一</span>
+        <span class="hgj406_cal__wd">二</span>
+        <span class="hgj406_cal__wd">三</span>
+        <span class="hgj406_cal__wd">四</span>
+        <span class="hgj406_cal__wd">五</span>
+        <span class="hgj406_cal__wd hgj406_cal__wd--sat">六</span>
+      </div>
+
+      <!-- 日期格由 js/hgj406-calendar.js 生成 -->
+      <div class="hgj406_cal__grid" id="calGrid" role="grid" aria-label="月历"></div>
+
+      <div class="hgj406_cal__legend">
+        <span><i class="hgj406_cal__dot hgj406_cal__dot--fest"></i>传统节日</span>
+        <span><i class="hgj406_cal__dot hgj406_cal__dot--term"></i>二十四节气</span>
+        <span><i class="hgj406_cal__dot hgj406_cal__dot--today"></i>今天</span>
+      </div>
+    </div>
+
+    <!-- 右：选中日期 + 本月节日 -->
+    <aside class="hgj406_cal__side">
+      <div class="hgj406_cal__info" id="calInfo">
+        <div class="hgj406_cal__info-day"><b id="calSelDay">16</b><span id="calSelWeek">周三</span></div>
+        <div class="hgj406_cal__info-lunar" id="calSelLunar">农历十一月初八</div>
+        <div class="hgj406_cal__info-fest" id="calSelFest"></div>
+        <a class="hgj406_cal__info-link" id="calSelLink" href="list.html">在节日一览中查看 →</a>
+      </div>
+
+      <div class="hgj406_cal__month">
+        <div class="hgj406_cal__month-title">本月节日 <span id="calMonthCount">0</span></div>
+        <ul class="hgj406_cal__list" id="calList"></ul>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="calendar.html">日历</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+<script src="js/hgj406-calendar.js"></script>
+</body>
+</html>
