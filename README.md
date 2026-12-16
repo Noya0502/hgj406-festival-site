@@ -1,0 +1,204 @@
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+-->
+
+# 中国传统节日主题网站
+
+《高级网页设计 I》三级项目 · PC 端 · 一人一题
+
+| 项目 | 内容 |
+|------|------|
+| 作者 | 胡国静 |
+| 学号 | 24003140406 |
+| 端 | PC 端 |
+| 后端路径 | 路径 A：Node.js + Express + SQLite |
+| 选题 | 中国传统节日主题网站（传统节日科普与检索） |
+
+---
+
+## 一、项目概况
+
+以「中国传统节日」为主题的科普类网站，面向希望在碎片时间里了解节日来历、习俗与食俗的用户。
+
+站点把春节、元宵、清明、端午、七夕、中秋、重阳、冬至等节日按**春、夏、秋、冬**四季归类，提供节日列表浏览、详情阅读、关键词检索、收藏与个人中心，并配套一个年画拼图小游戏用于互动科普。
+
+内容结构：
+
+- **首页**：多层景深视差山景（10 层 SVG），四时佳节卡片，岁时知识
+- **探索页**：按故宫博物院「探索」页的章节式版式组织节日知识（模仿对象页）
+- **小游戏页**：九宫格年画拼图，步数与计时统计
+- **列表 / 详情 / 搜索**：数据来自接口，详情页通过 URL 传参按 id 加载
+- **登录 / 注册 / 个人中心**：表单校验、登录态保持、收藏管理
+- **后台管理**：3 个实体的增删改查、搜索、分页与仪表盘
+
+---
+
+## 二、技术架构
+
+### 2.1 前端
+
+| 项 | 说明 |
+|----|------|
+| 结构 | 原生 HTML5，语义化标签，每页含页头/主体/页脚 |
+| 样式 | 原生 CSS3，Flex + Grid 布局，CSS 变量统一配色，全站单一外部样式表 `css/huguojing.css` |
+| 交互 | 原生 JavaScript（ES6+），无框架、无 jQuery、无 UI 组件库 |
+| 数据 | `fetch` 请求接口，统一封装 `hgj406_request()`，处理 `code` 与 401 跳转 |
+| 动效 | transition（卡片悬停、下拉菜单）、animation（呼吸、滑入）、Canvas（待接入）、IntersectionObserver（入场） |
+| 资源 | 图片、图标、字体全部本地，**不使用任何 CDN** |
+
+### 2.2 后端（路径 A）
+
+| 项 | 说明 |
+|----|------|
+| 运行环境 | Node.js + Express |
+| 数据库 | SQLite（单文件，免安装） |
+| 鉴权 | 登录返回 token，后台接口校验，未登录返回 401 |
+| 密码 | 使用 bcrypt 加密存储 |
+| 接口风格 | 接近 RESTful，统一响应 `{ code, msg, data }` |
+
+### 2.3 数据与页面结构
+
+```
+浏览器 ── fetch ──▶ Express ──▶ SQLite
+   │                   │
+   └── 渲染 DOM ◀── JSON { code, msg, data }
+```
+
+页面层级：
+
+```
+index.html（一级）
+ ├─ list.html（二级） ──▶ detail.html?id=xx（三级）
+ ├─ search.html ──▶ detail.html?id=xx
+ ├─ explore.html / game.html（自选）
+ ├─ login.html / register.html ──▶ profile.html
+ └─ about.html
+```
+
+---
+
+## 三、目录结构
+
+```
+project/
+├── index.html                首页（Firewatch 风格多层视差）
+├── explore.html              探索页（模仿故宫「探索」页）
+├── game.html                 小游戏页（年画拼图）
+├── list.html                 栏目/列表页
+├── detail.html               详情页（URL 传参取 id）
+├── login.html                登录页
+├── register.html             注册页
+├── profile.html              个人中心
+├── search.html               搜索结果页
+├── about.html                关于页
+├── agents.md                 开发规则（命名/目录/风格）
+├── README.md                 本文件
+├── hgj406_prompt.md          提示词记录（追加写入）
+├── css/
+│   └── huguojing.css         全站唯一样式表
+├── js/                       公共脚本与各页面脚本
+├── images/                   图片素材（屋脊、节日实拍等）
+├── fonts/                    iconfont 图标字体
+├── data/                     初始 JSON 数据
+└── backend/
+    ├── hgj406_interface.md   接口文档（追加写入）
+    ├── hgj406_database.md    数据库文档（追加写入，可据此重建库）
+    └── ...                   Express 服务与 SQLite 数据库
+```
+
+---
+
+## 四、本地运行步骤
+
+### 4.1 前端（当前即可运行）
+
+前端为纯静态页面，需要 HTTP 服务（详情页 `?id=` 取参在 `file://` 下不可靠）。
+
+```bash
+# 进入项目根目录
+cd 项目根目录
+
+# 启动静态服务器（任选其一）
+py -3 -m http.server 8000
+# 或
+npx serve .
+```
+
+浏览器访问：
+
+```
+http://localhost:8000/index.html      首页
+http://localhost:8000/explore.html    探索页
+http://localhost:8000/game.html       小游戏
+```
+
+> 推荐用 VS Code + Live Server 插件直接右键「Open with Live Server」。
+
+### 4.2 后端（路径 A）
+
+```bash
+cd backend
+npm install          # 安装 express
+node db.js           # 建表并写入 8 条测试数据（生成 hgj406.db）
+node server.js       # 启动服务，默认 http://localhost:3000
+```
+
+后端同时托管前端静态资源，启动后可直接访问：
+
+```
+http://localhost:3000/index.html    首页
+http://localhost:3000/list.html     列表页（接口驱动）
+http://localhost:3000/detail.html?id=4   详情页
+http://localhost:3000/admin.html    后台管理（需先登录）
+```
+
+> 测试账号：`huguojing` / `abc123`（后台管理需登录后再访问）。
+
+> 接口根路径为 `http://localhost:3000/api/hgj406`，统一响应 `{ code, msg, data }`。
+> 若只启动静态服务器而未启动后端，列表页与详情页会自动回退读取 `data/hgj406-festivals.json`，保证演示不中断。
+
+---
+
+## 五、接口一览（规划）
+
+| 功能 | 方法 | 路径 |
+|------|------|------|
+| 节日列表 | GET | `/api/hgj406/festivals?page=1&size=8&season=spring` |
+| 节日详情 | GET | `/api/hgj406/festivals/:id` |
+| 关键词搜索 | GET | `/api/hgj406/festivals/search?kw=春节` |
+| 登录 | POST | `/api/hgj406/user/login` |
+| 注册 | POST | `/api/hgj406/user/register` |
+| 收藏列表 | GET | `/api/hgj406/user/favorites` |
+| 后台新增 | POST | `/api/hgj406/admin/festivals` |
+| 后台修改 | PUT | `/api/hgj406/admin/festivals/:id` |
+| 后台删除 | DELETE | `/api/hgj406/admin/festivals/:id` |
+| 统计概览 | GET | `/api/hgj406/admin/stat/overview` |
+
+统一响应格式：
+
+```json
+{ "code": 0, "msg": "ok", "data": {} }
+```
+
+详细请求参数与响应示例见 `backend/hgj406_interface.md`。
+
+---
+
+## 六、开发规范与记录
+
+- 命名、目录、代码风格约定见 [agents.md](agents.md)
+- 提示词记录见 [hgj406_prompt.md](hgj406_prompt.md)
+- 接口文档见 [backend/hgj406_interface.md](backend/hgj406_interface.md)
+- 数据库文档见 [backend/hgj406_database.md](backend/hgj406_database.md)
+
+三个记录文件均为**追加写入**，不覆盖历史内容。
+
+---
+
+## 七、素材来源说明
+
+- 首页多层视差素材与实现思路参考 Alistair Shepherd 的 *Parallax SVG Landscape*（图层由其姐姐 Becci Shepherd 绘制），本项目在其基础上做了中文化改造。
+- 探索页版式参照故宫博物院官网「探索」页，屋檐照片等素材取自该站，**仅用于课程学习，不作商业用途**。
+- 节日实拍照片来自 Wikimedia Commons（自由许可）。
