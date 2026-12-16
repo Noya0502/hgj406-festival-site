@@ -195,3 +195,15 @@ VALUES (17, '三月三', 'minority', 'spring', '春', '农历三月初三', '壮
 ```
 
 > 说明：`group` 取值 `core`（核心传统）、`other`（其他传统）、`minority`（少数民族）。
+
+---
+
+## 执行顺序 06：为「冬至」补齐配图（2026-12-16）
+
+```sql
+UPDATE hgj406_festival
+SET hgj406_hero = 'images/fest-dongzhi.jpg'
+WHERE hgj406_id = 8;
+```
+
+说明：冬至此前 hgj406_hero 为空，列表页与详情页会退化成朱红大字块占位；本次补入 images/fest-dongzhi.jpg（饺子与汤圆同席的冬至家宴图）。

@@ -25,6 +25,7 @@
   if (!boardEl) return;
 
   const artUrl = window.hgj406_ART_URL || '';
+  let currentArt = artUrl;   // 当前拼图图案：默认年画，可切换为节日实拍
   const BEST_KEY = 'hgj406_puzzle_best_v1';
   let size = 3;              // 3 或 4
   let state = [];            // 每个格位放的拼块编号，最后一个编号为空位
@@ -34,7 +35,12 @@
   let started = false;
   let solved = false;
 
-  previewEl.style.backgroundImage = 'url("' + artUrl + '")';
+  previewEl.style.backgroundImage = 'url("' + currentArt + '")';
+
+  /** 同步预览层为当前图案 */
+  function syncPreview() {
+    previewEl.style.backgroundImage = 'url("' + currentArt + '")';
+  }
 
   /** 读最佳纪录 */
   function readBest() {
@@ -81,7 +87,7 @@
       if (piece === blankId) {
         tile.setAttribute('aria-label', '空位');
       } else {
-        tile.style.backgroundImage = 'url("' + artUrl + '")';
+        tile.style.backgroundImage = 'url("' + currentArt + '")';
         tile.style.backgroundPosition = bgPos(piece);
         tile.setAttribute('aria-label', '拼块 ' + (piece + 1));
       }
@@ -224,6 +230,21 @@
 
   document.getElementById('shuffle').addEventListener('click', shuffle);
   document.addEventListener('keydown', onKeyDown);
+
+  /* 切换拼图图案：年画 / 节日实拍 */
+  const picsEl = document.getElementById('pics');
+  if (picsEl) {
+    picsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('.hgj406_pic');
+      if (!btn) return;
+      picsEl.querySelectorAll('.hgj406_pic').forEach(function (b) {
+        b.classList.toggle('hgj406_is-active', b === btn);
+      });
+      currentArt = btn.dataset.img === 'art' ? artUrl : btn.dataset.img;
+      syncPreview();
+      shuffle();
+    });
+  }
 
   shuffle();
 

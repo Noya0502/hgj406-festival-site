@@ -3509,3 +3509,94 @@ body.hgj406_page--cal .hgj406_cal__today {
 @media (max-width: 720px) {
   .hgj406_quiz__opts { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   第二十部分：补齐图片（探索页节日实拍 / 小游戏配图）
+   ============================================================ */
+
+/* 探索页：八个节日入口 hover 时浮现实拍照片 */
+.hgj406_list a {
+  background-size: cover;
+  background-position: center;
+  transition: color .28s ease, background-image .28s ease, transform .28s ease;
+}
+.hgj406_list a:hover { transform: translateY(-2px); }
+.hgj406_list a:nth-child(1):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-cny.jpg");
+}
+.hgj406_list a:nth-child(2):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-zhongqiu.jpg");
+}
+.hgj406_list a:nth-child(3):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-qingming.jpg");
+}
+.hgj406_list a:nth-child(4):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-duanwu.jpg");
+}
+.hgj406_list a:nth-child(5):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-qixi.jpg");
+}
+.hgj406_list a:nth-child(6):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-zhongqiu.jpg");
+}
+.hgj406_list a:nth-child(7):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-chongyang.jpg");
+}
+.hgj406_list a:nth-child(8):hover {
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-dongzhi.jpg");
+}
+
+/* 小游戏页头：实拍年夜饭作底图 */
+.hgj406_game-hero {
+  background-image:
+    linear-gradient(180deg, rgba(246, 242, 233, .88) 0%, rgba(246, 242, 233, .58) 46%, rgba(227, 205, 178, .82) 100%),
+    url("images/fest-chuxi.jpg");
+  background-size: cover;
+  background-position: center 40%;
+}
+
+/* 拼图图案选择 */
+.hgj406_pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.hgj406_pic {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .6);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: .8rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .28s ease;
+}
+.hgj406_pic:hover { border-color: var(--gold); color: var(--wall-red); }
+.hgj406_pic.hgj406_is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+/* 游戏卡片：hover 时透出节日实拍底图 */
+.hgj406_games > * {
+  background-size: cover;
+  background-position: center;
+  transition: transform .3s ease, box-shadow .3s ease, background-image .3s ease;
+}
+.hgj406_games > *:nth-child(1):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-cny.jpg");
+}
+.hgj406_games > *:nth-child(2):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-zhongqiu.jpg");
+}
+.hgj406_games > *:nth-child(3):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-duanwu.jpg");
+}
+.hgj406_games > *:nth-child(4):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-laba.jpg");
+}
+.hgj406_games > *:nth-child(5):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-qingming.jpg");
+}
+.hgj406_games > *:nth-child(6):hover {
+  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-qixi.jpg");
+}

@@ -43,7 +43,7 @@
 </nav>
 
 <!-- ============ 通栏大图 ============ -->
-<header class="hgj406_hero" style="height:42vh;min-height:300px">
+<header class="hgj406_hero hgj406_game-hero" style="height:42vh;min-height:300px">
   <div class="hgj406_hero__inner">
     <div class="hgj406_hero__eyebrow">GAMES</div>
     <h1 class="hgj406_hero__title">玩 游 戏</h1>
@@ -107,7 +107,7 @@
     <div class="hgj406_sec__head">
       <div class="hgj406_sec__eyebrow">PLAY NOW</div>
       <h2 class="hgj406_sec__title">年画拼图</h2>
-      <p class="hgj406_sec__lead">点击与空位相邻的方块即可移动，把九块年画还原成完整的画面。</p>
+      <p class="hgj406_sec__lead">点击与空位相邻的方块即可移动，把打散的拼块还原成完整的画面。可在右侧切换年画或节日实拍。</p>
     </div>
 
     <div class="hgj406_puzzle-wrap">
@@ -121,12 +121,18 @@
         <ul class="hgj406_rules">
           <li>点击与空位上下左右相邻的方块，方块会滑入空位。</li>
           <li>也可用键盘 ↑ ↓ ← → 移动空位旁的方块。</li>
-          <li>把全部年画按原来的位置还原，即为通关。</li>
+          <li>把全部拼块按原图位置还原，即为通关。</li>
           <li>按住「查看原图」可对照完整画面。</li>
         </ul>
         <div class="hgj406_levels" id="levels" role="group" aria-label="选择难度">
           <button type="button" class="hgj406_level hgj406_is-active" data-size="3">3 × 3</button>
           <button type="button" class="hgj406_level" data-size="4">4 × 4</button>
+        </div>
+        <div class="hgj406_pics" id="pics" role="group" aria-label="选择拼图图案">
+          <button type="button" class="hgj406_pic hgj406_is-active" data-img="art">年画</button>
+          <button type="button" class="hgj406_pic" data-img="images/fest-cny.jpg">春节</button>
+          <button type="button" class="hgj406_pic" data-img="images/fest-zhongqiu.jpg">中秋</button>
+          <button type="button" class="hgj406_pic" data-img="images/fest-dongzhi.jpg">冬至</button>
         </div>
         <div class="hgj406_stats">
           <div><span>步数</span><strong id="moves">0</strong></div>
