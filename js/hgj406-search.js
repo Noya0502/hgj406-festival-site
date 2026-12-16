@@ -18,7 +18,7 @@
   /** 单条结果卡片 */
   function hgj406_cardHtml(item) {
     const pic = item.hero
-      ? '<img class="hgj406_card__pic" src="' + hgj406_escape(item.hero) + '" alt="' + hgj406_escape(item.name) + '" />'
+      ? '<img class="hgj406_card__pic" src="' + hgj406_escape(item.hero) + '" alt="' + hgj406_escape(item.name) + '" data-name="' + hgj406_escape(item.name) + '" onerror="hgj406_imgFallback(this)" />'
       : '<div class="hgj406_card__pic--alt">' + hgj406_escape(item.name.charAt(0)) + '</div>';
     return (
       '<a href="detail.html?id=' + item.id + '" class="hgj406_card hgj406_reveal">' +

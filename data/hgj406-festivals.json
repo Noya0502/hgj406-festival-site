@@ -409,7 +409,7 @@
       "lunar": "农历腊月初八",
       "duration": "年味渐浓之始",
       "summary": "熬腊八粥、腌腊八蒜，祭祀祈福，年味自此渐浓。",
-      "hero": "",
+      "hero": "images/fest-laba.jpg",
       "tags": [
         "腊八粥",
         "腊八蒜",
@@ -448,7 +448,7 @@
       "lunar": "农历七月十五",
       "duration": "祭祖追远之节",
       "summary": "祭祖、放河灯，慎终追远，也称七月半。",
-      "hero": "",
+      "hero": "images/fest-zhongyuan.jpg",
       "tags": [
         "祭祖",
         "放河灯",
@@ -487,7 +487,7 @@
       "lunar": "农历二月初二",
       "duration": "春耕将始",
       "summary": "理发祈福、吃龙食，象征蛰龙苏醒、生机勃发。",
-      "hero": "",
+      "hero": "images/fest-longtaitou.jpg",
       "tags": [
         "理发",
         "龙食",
@@ -526,7 +526,7 @@
       "lunar": "傣历六月中旬（公历四月中旬）",
       "duration": "傣历新年，通常三至四天",
       "summary": "傣族新年，泼水祝福、赛龙舟、放高升。",
-      "hero": "",
+      "hero": "images/fest-pushui.jpg",
       "tags": [
         "傣族",
         "泼水",
@@ -562,7 +562,7 @@
       "lunar": "蒙古历七八月间",
       "duration": "通常三至七天",
       "summary": "蒙古族盛会，摔跤、赛马、射箭「男儿三艺」。",
-      "hero": "",
+      "hero": "images/fest-naadam.jpg",
       "tags": [
         "蒙古族",
         "摔跤",
@@ -598,7 +598,7 @@
       "lunar": "农历六月二十四前后",
       "duration": "通常三天",
       "summary": "彝族、白族等民族的传统节日，燃火把驱邪祈丰。",
-      "hero": "",
+      "hero": "images/fest-huoba.jpg",
       "tags": [
         "彝族",
         "火把",
@@ -634,7 +634,7 @@
       "lunar": "藏历正月初一",
       "duration": "通常十五天",
       "summary": "藏族最隆重的节日，切玛祈福、跳锅庄、晒佛。",
-      "hero": "",
+      "hero": "images/fest-losar.jpg",
       "tags": [
         "藏族",
         "切玛",
@@ -670,7 +670,7 @@
       "lunar": "农历三月初三",
       "duration": "壮族歌圩",
       "summary": "壮族歌圩节，对歌传情、抛绣球、吃五色糯米饭。",
-      "hero": "",
+      "hero": "images/fest-sanyuesan.jpg",
       "tags": [
         "壮族",
         "歌圩",

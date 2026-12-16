@@ -139,6 +139,18 @@ async function hgj406_searchFestivals(kw) {
 }
 
 /**
+ * 图片加载失败时的降级：替换为朱红底大字块，避免出现破图
+ * @param {HTMLImageElement} img 带 data-name 属性的图片元素
+ */
+function hgj406_imgFallback(img) {
+  const name = img.getAttribute('data-name') || img.getAttribute('alt') || '';
+  const box = document.createElement('div');
+  box.className = 'hgj406_card__pic--alt';
+  box.textContent = name.charAt(0);
+  img.replaceWith(box);
+}
+
+/**
  * 转义 HTML，避免接口数据中的特殊字符破坏结构
  * @param {string} str
  */

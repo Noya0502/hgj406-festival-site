@@ -27,7 +27,7 @@
       '</div>';
 
     const hero = f.hero
-      ? '<img class="hgj406_article__hero" src="' + hgj406_escape(f.hero) + '" alt="' + hgj406_escape(f.name) + '" />'
+      ? '<img class="hgj406_article__hero" src="' + hgj406_escape(f.hero) + '" alt="' + hgj406_escape(f.name) + '" data-name="' + hgj406_escape(f.name) + '" onerror="this.style.display=\'none\'" />'
       : '';
 
     let body = '';
