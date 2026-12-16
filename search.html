@@ -43,76 +43,105 @@
 </div>
 
 <main class="hgj406_main">
-  <div class="hgj406_wrap">
 
-    <div class="hgj406_page-head">
-      <h1>检索节日</h1>
-      <p class="hgj406_lead">输入节日名称、习俗或关键词，例如「月饼」「龙舟」</p>
-      <div class="hgj406_rule"></div>
-    </div>
+  <!-- 检索页页首：大搜索框 + 实时联想 + 热门 / 最近 -->
+  <section class="hgj406_shero">
+    <div class="hgj406_wrap hgj406_shero__inner">
+      <p class="hgj406_shero__eyebrow">SEARCH · 岁时检索</p>
+      <h1 class="hgj406_shero__title">检索节日</h1>
+      <p class="hgj406_shero__lead">输入节日名称、习俗或节令食品，例如「月饼」「龙舟」「登高」</p>
 
-    <form class="hgj406_searchbar" id="searchForm" action="search.html" method="get">
-      <div class="hgj406_searchbar__wrap">
-        <i class="hgj406_icon hgj406_icon--search"></i>
-        <input class="hgj406_input" type="search" id="kw" name="kw" placeholder="搜索节日、习俗、食俗…" autocomplete="off" />
+      <form class="hgj406_searchbar hgj406_searchbar--big" id="searchForm" action="search.html" method="get" role="search">
+        <div class="hgj406_searchbar__wrap">
+          <i class="hgj406_icon hgj406_icon--search"></i>
+          <input class="hgj406_input" type="search" id="kw" name="kw" placeholder="搜索节日、习俗、食俗…" autocomplete="off" aria-label="搜索关键词" />
+          <button type="button" class="hgj406_searchbar__clear" id="kwClear" aria-label="清空关键词" hidden>&times;</button>
+        </div>
+        <button type="submit" class="hgj406_btn hgj406_btn--solid">搜索</button>
+        <ul class="hgj406_suggest" id="suggest" role="listbox" aria-label="搜索建议"></ul>
+      </form>
+
+      <div class="hgj406_shero__row">
+        <span class="hgj406_shero__label">热门</span>
+        <button type="button" class="hgj406_tag" data-kw="春节">春节</button>
+        <button type="button" class="hgj406_tag" data-kw="月饼">月饼</button>
+        <button type="button" class="hgj406_tag" data-kw="龙舟">龙舟</button>
+        <button type="button" class="hgj406_tag" data-kw="登高">登高</button>
+        <button type="button" class="hgj406_tag" data-kw="汤圆">汤圆</button>
+        <button type="button" class="hgj406_tag" data-kw="踏青">踏青</button>
       </div>
-      <button type="submit" class="hgj406_btn hgj406_btn--solid">搜索</button>
-    </form>
 
-    <div class="hgj406_hotwords">
-      热门：
-      <a href="search.html?kw=春节">春节</a>
-      <a href="search.html?kw=月饼">月饼</a>
-      <a href="search.html?kw=龙舟">龙舟</a>
-      <a href="search.html?kw=登高">登高</a>
+      <div class="hgj406_shero__row hgj406_shero__row--recent" id="recentBox" hidden>
+        <span class="hgj406_shero__label">最近</span>
+        <span class="hgj406_shero__recent" id="recentList"></span>
+        <button type="button" class="hgj406_tag hgj406_tag--clear" id="recentClear">清空记录</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="hgj406_wrap hgj406_sbody">
+
+    <!-- 筛选与排序 -->
+    <div class="hgj406_stools">
+      <div class="hgj406_stools__group" id="groupFilter" role="group" aria-label="按类别筛选">
+        <span class="hgj406_stools__label">类别</span>
+        <button type="button" class="hgj406_filter hgj406_is-active" data-group="all">全部</button>
+        <button type="button" class="hgj406_filter" data-group="core">核心传统</button>
+        <button type="button" class="hgj406_filter" data-group="other">其他传统</button>
+        <button type="button" class="hgj406_filter" data-group="minority">少数民族</button>
+      </div>
+      <div class="hgj406_stools__group" id="seasonFilter" role="group" aria-label="按季节筛选">
+        <span class="hgj406_stools__label">四时</span>
+        <button type="button" class="hgj406_filter hgj406_is-active" data-season="all">全部</button>
+        <button type="button" class="hgj406_filter" data-season="spring">春</button>
+        <button type="button" class="hgj406_filter" data-season="summer">夏</button>
+        <button type="button" class="hgj406_filter" data-season="autumn">秋</button>
+        <button type="button" class="hgj406_filter" data-season="winter">冬</button>
+      </div>
+      <label class="hgj406_sortbox">
+        <span>排序</span>
+        <select id="sortSel">
+          <option value="relevance">相关度</option>
+          <option value="name">名称</option>
+          <option value="season">四季</option>
+        </select>
+      </label>
     </div>
 
-    <!-- 结果区：后续由 JS 根据 kw 参数请求接口并渲染 -->
-    <div class="hgj406_result-num" id="resultNum">共找到 <b>3</b> 条与「春节」相关的内容</div>
+    <!-- 结果统计 -->
+    <div class="hgj406_sstat" id="resultNum">正在载入节日数据…</div>
 
-    <div class="hgj406_grid hgj406_grid--3" id="resultList">
+    <div class="hgj406_grid hgj406_grid--3" id="resultList"></div>
 
-      <a href="detail.html?id=1" class="hgj406_card">
-        <img class="hgj406_card__pic" src="images/fest-cny.jpg" alt="春节" />
-        <div class="hgj406_card__body">
-          <h3>春节</h3>
-          <p>贴春联、守岁、拜年、放爆竹，一年中最隆重的节日。</p>
-          <div class="hgj406_card__meta">
-            <span><i class="hgj406_icon hgj406_icon--calendar"></i>正月初一</span>
-            <span><i class="hgj406_icon hgj406_icon--tag"></i>春</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="detail.html?id=2" class="hgj406_card">
-        <div class="hgj406_card__pic--alt">元</div>
-        <div class="hgj406_card__body">
-          <h3>元宵</h3>
-          <p>春节之后的第一个月圆夜，赏灯、猜谜、吃元宵。</p>
-          <div class="hgj406_card__meta">
-            <span><i class="hgj406_icon hgj406_icon--calendar"></i>正月十五</span>
-            <span><i class="hgj406_icon hgj406_icon--tag"></i>春</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="detail.html?id=1" class="hgj406_card">
-        <img class="hgj406_card__pic" src="images/fest-qingming.jpg" alt="清明踏青" />
-        <div class="hgj406_card__body">
-          <h3>春节习俗：贴春联</h3>
-          <p>从桃符到红纸，门上的文字如何变成一年一度的仪式。</p>
-          <div class="hgj406_card__meta">
-            <span><i class="hgj406_icon hgj406_icon--book"></i>岁时知识</span>
-          </div>
-        </div>
-      </a>
-
+    <!-- 空状态 -->
+    <div class="hgj406_sempty" id="emptyBox" hidden>
+      <i class="hgj406_icon hgj406_icon--search"></i>
+      <strong id="emptyTitle">没有找到相关节日</strong>
+      <p id="emptyTip">换一个说法试试，比如用「粽子」代替「端午吃什么」</p>
+      <div class="hgj406_sempty__tags" id="emptyTags"></div>
     </div>
 
-    <div class="hgj406_pager">
-      <span class="hgj406_is-active">1</span>
-      <a href="search.html?kw=春节&page=2">2</a>
-      <a href="search.html?kw=春节&page=2">下一页</a>
+    <!-- 四时推荐：无论检索结果多少都给出延展入口 -->
+    <div class="hgj406_sreco">
+      <h2 class="hgj406_sreco__title">四时推荐</h2>
+      <div class="hgj406_sreco__list">
+        <a href="detail.html?id=1" class="hgj406_sreco__item">
+          <img src="images/fest-cny.jpg" alt="春节" />
+          <span>春节<em>正月初一 · 春</em></span>
+        </a>
+        <a href="detail.html?id=4" class="hgj406_sreco__item">
+          <img src="images/fest-duanwu.jpg" alt="端午" />
+          <span>端午<em>五月初五 · 夏</em></span>
+        </a>
+        <a href="detail.html?id=6" class="hgj406_sreco__item">
+          <img src="images/fest-zhongqiu.jpg" alt="中秋" />
+          <span>中秋<em>八月十五 · 秋</em></span>
+        </a>
+        <a href="detail.html?id=8" class="hgj406_sreco__item">
+          <img src="images/fest-dongzhi.jpg" alt="冬至" />
+          <span>冬至<em>十一月 · 冬</em></span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -133,6 +162,7 @@
 
 <script src="js/hgj406-common.js"></script>
 <script src="js/hgj406-api.js"></script>
+<script src="js/hgj406-culture.js"></script>
 <script src="js/hgj406-search.js"></script>
 </body>
 </html>
