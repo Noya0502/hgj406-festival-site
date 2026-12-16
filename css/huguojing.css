@@ -3579,29 +3579,28 @@ body.hgj406_page--cal .hgj406_cal__today {
   color: #fff;
 }
 
-/* 游戏卡片：hover 时透出节日实拍底图 */
-.hgj406_games > * {
+/* 游戏卡片：图标由大字改为实拍照片 */
+.hgj406_games { grid-template-columns: repeat(3, 1fr); }
+.hgj406_game-card__glyph--photo {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(184, 147, 90, .5);
+  border-radius: 10px;
   background-size: cover;
   background-position: center;
-  transition: transform .3s ease, box-shadow .3s ease, background-image .3s ease;
+  background-repeat: no-repeat;
+  font-size: 0;
+  color: transparent;
+  box-shadow: 0 6px 14px rgba(90, 50, 30, .16);
+  transition: transform .42s cubic-bezier(.22, .61, .36, 1), box-shadow .42s ease, border-color .42s ease;
 }
-.hgj406_games > *:nth-child(1):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-cny.jpg");
+.hgj406_game-card:hover .hgj406_game-card__glyph--photo {
+  transform: scale(1.08) rotate(-2deg);
+  border-color: var(--wall-red);
+  box-shadow: 0 10px 22px rgba(90, 50, 30, .22);
 }
-.hgj406_games > *:nth-child(2):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-zhongqiu.jpg");
-}
-.hgj406_games > *:nth-child(3):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-duanwu.jpg");
-}
-.hgj406_games > *:nth-child(4):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-laba.jpg");
-}
-.hgj406_games > *:nth-child(5):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-qingming.jpg");
-}
-.hgj406_games > *:nth-child(6):hover {
-  background-image: linear-gradient(150deg, rgba(255, 253, 248, .8), rgba(255, 253, 248, .58)), url("images/fest-qixi.jpg");
+@media (max-width: 900px) {
+  .hgj406_games { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* 探索页：把原先的大字占位块换成实拍照片 */

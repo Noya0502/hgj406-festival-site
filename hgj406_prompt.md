@@ -647,3 +647,24 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 - `explore.html`：五个入口的 `<span class="hgj406_entry__icon">节</span>` 换成 `hgj406_entry__icon--photo` + 行内 `background-image`，并补 `role="img"` 与 `aria-label`。
 - `css/huguojing.css` 追加对应样式：图标由 52px 大字圆环改为 78px 圆形照片，鎏金描边、投影，hover 时放大 1.07、倾斜 -2°、描边转宫墙红，过渡 `cubic-bezier(.22,.61,.36,1) .42s`。
 - 验证（无头 Chrome 1440×2600）：五张图全部加载，卡片排版未错位，控制台无报错。
+
+---
+
+## 2026-12-17 00:05 | DeepSeek-V4.1-Flash
+
+```
+节日小游戏的图标也换成图片。
+```
+
+**产出与修改**
+
+- `game.html`：六张游戏卡的 `<span class="hgj406_game-card__glyph">拼/谜/九/食/找/诗</span>` 全部换成 `hgj406_game-card__glyph--photo` + 行内 `background-image`，补 `role="img"` 与 `aria-label`。
+  - 年画拼图 → `images/explore-heritage.jpg`（木版年画印制）
+  - 灯谜猜猜乐 → `images/explore-deng.jpg`（元宵花灯）
+  - 岁时九宫格 → `images/entry-jieling.jpg`（时令田野）
+  - 食俗对对碰 → `images/entry-shisu.jpg`（节令食品）
+  - 节日找不同 → `images/explore-fu.jpg`（门上福字）
+  - 诗句接龙 → `images/entry-shici.jpg`（宣纸诗句）
+  以上图片均复用站内已有实拍素材，未额外新增文件体积。
+- `css/huguojing.css`：图标由 46px 圆形大字改为 56px 圆角方形照片（鎏金细边 + 投影），hover 放大 1.08、倾斜 -2°、描边转宫墙红，缓动 `cubic-bezier(.22,.61,.36,1) .42s`；同时把卡片栅格从 `auto-fit` 的四列改为固定三列（900px 以下两列），六张卡呈 3×2 齐整排布；并清掉上一轮「hover 透出底图」的六条冗余规则。
+- 验证（无头 Chrome 1440×1700 + 2 倍裁切截图）：六张图全部加载、3×2 对齐、图标清晰，控制台无报错。
