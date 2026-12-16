@@ -1,0 +1,18 @@
+{
+  "name": "hgj406-festival-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中国传统节日主题网站后端（路径 A：Node.js + Express + SQLite）",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "init-db": "node db.js"
+  },
+  "author": "胡国静 24003140406",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
