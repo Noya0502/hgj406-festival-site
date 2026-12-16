@@ -33,6 +33,7 @@
       cols: [
         { k: 'id', t: 'ID' },
         { k: 'name', t: '名称' },
+        { k: 'group', t: '类别', map: { core: '核心传统', other: '其他传统', minority: '少数民族' } },
         { k: 'seasonLabel', t: '季节' },
         { k: 'lunar', t: '农历' },
         { k: 'summary', t: '简介', short: true },
@@ -40,6 +41,7 @@
       ],
       fields: [
         { k: 'name', l: '节日名称', type: 'text', req: true },
+        { k: 'group', l: '节日类别', type: 'select', opts: [['core', '核心传统'], ['other', '其他传统'], ['minority', '少数民族']], req: true },
         { k: 'season', l: '季节标识', type: 'select', opts: [['spring', 'spring'], ['summer', 'summer'], ['autumn', 'autumn'], ['winter', 'winter']], req: true },
         { k: 'seasonLabel', l: '季节显示名', type: 'text' },
         { k: 'lunar', l: '农历日期', type: 'text' },
@@ -259,6 +261,7 @@
         const tds = conf.cols.map(function (c) {
           let v = row[c.k];
           if (Array.isArray(v)) v = v.join('、');
+          if (c.map) v = c.map[v] || v;
           if (c.short) v = String(v || '').slice(0, 28);
           return '<td>' + esc(v) + '</td>';
         }).join('');

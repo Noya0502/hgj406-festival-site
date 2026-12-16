@@ -326,10 +326,10 @@ app.post('/api/hgj406/admin/festivals', (req, res) => {
   const b = req.body || {};
   if (!b.name || !b.season) return hgj406_fail(res, 1001, '节日名称与季节不能为空');
   const info = db.prepare(
-    'INSERT INTO hgj406_festival (hgj406_name, hgj406_season, hgj406_season_label, hgj406_lunar, ' +
-    'hgj406_duration, hgj406_summary, hgj406_hero, hgj406_tags, hgj406_content) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO hgj406_festival (hgj406_name, hgj406_group, hgj406_season, hgj406_season_label, hgj406_lunar, ' +
+    'hgj406_duration, hgj406_summary, hgj406_hero, hgj406_tags, hgj406_content) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
   ).run(
-    b.name, b.season, b.seasonLabel || '', b.lunar || '', b.duration || '',
+    b.name, b.group || 'core', b.season, b.seasonLabel || '', b.lunar || '', b.duration || '',
     b.summary || '', b.hero || '', JSON.stringify(b.tags || []),
     JSON.stringify({ sections: b.sections || [], poem: b.poem || null, related: b.related || [] })
   );
@@ -343,11 +343,11 @@ app.put('/api/hgj406/admin/festivals/:id(\\d+)', (req, res) => {
   if (!exist) return hgj406_fail(res, 1004, '未找到该节日');
 
   db.prepare(
-    'UPDATE hgj406_festival SET hgj406_name = ?, hgj406_season = ?, hgj406_season_label = ?, ' +
+    'UPDATE hgj406_festival SET hgj406_name = ?, hgj406_group = ?, hgj406_season = ?, hgj406_season_label = ?, ' +
     'hgj406_lunar = ?, hgj406_duration = ?, hgj406_summary = ?, hgj406_hero = ?, hgj406_tags = ? ' +
     'WHERE hgj406_id = ?'
   ).run(
-    b.name, b.season, b.seasonLabel || '', b.lunar || '', b.duration || '',
+    b.name, b.group || 'core', b.season, b.seasonLabel || '', b.lunar || '', b.duration || '',
     b.summary || '', b.hero || '', JSON.stringify(b.tags || []), id
   );
   hgj406_ok(res, { id: id }, '修改成功');
