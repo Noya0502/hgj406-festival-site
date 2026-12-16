@@ -177,6 +177,21 @@ HGJ406_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 
 改完重启 `node server.js`，问答接口即切换为 `mode: "llm"`；上游超时（20 秒）或报错时自动降级为本地知识库，不影响页面使用。`.env` 已加入 `.gitignore`，不会进入版本库。
 
+### 4.4 GitHub Pages 发布（静态演示）
+
+仓库内已配置 `.github/workflows/static.yml`，推送 `master` 分支即自动部署：
+
+```bash
+git remote add origin git@github.com:用户名/仓库名.git
+git push -u origin master
+```
+
+首次部署需在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，之后每次 push 自动更新。
+
+- 线上地址：`https://用户名.github.io/仓库名/`
+- Pages 只提供静态文件，**不含** Express + SQLite 后端与 LLM 问答；列表页、详情页、检索页会回退读取 `data/hgj406-festivals.json`，登录、后台管理与问答页需本地 `node server.js` 运行
+- 本地完整演示：`cd backend && npm install && node db.js && node server.js`，访问 `http://localhost:3000/index.html`
+
 ---
 
 ## 五、接口一览（规划）

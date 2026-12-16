@@ -1,0 +1,42 @@
+# ============================================================
+# 姓名：胡国静 | 学号：24003140406 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+# ============================================================
+# 用途：把静态前端发布到 GitHub Pages，推送 master 即自动部署
+# 说明：本工作流只部署前端静态文件（含 data/ 下的备用 JSON），
+#       Express + SQLite 后端与 LLM 问答需在本地启动，Pages 上不运行
+# ============================================================
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # 整个仓库作为静态站点（backend/ 只作源码展示，Pages 不执行 Node 服务）
+          path: "."
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
