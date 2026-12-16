@@ -179,16 +179,18 @@ HGJ406_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 
 ### 4.4 GitHub Pages 发布（静态演示）
 
-仓库内已配置 `.github/workflows/static.yml`，推送 `master` 分支即自动部署：
+- 公开仓库：`https://github.com/Noya0502/hgj406-festival-site`
+- 线上预览：`https://noya0502.github.io/hgj406-festival-site/`
+
+仓库内已配置 `.github/workflows/static.yml`，推送 `main` 分支即自动部署：
 
 ```bash
-git remote add origin git@github.com:用户名/仓库名.git
-git push -u origin master
+git remote add origin git@github.com:Noya0502/hgj406-festival-site.git
+git push -u origin main
 ```
 
 首次部署需在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**，之后每次 push 自动更新。
 
-- 线上地址：`https://用户名.github.io/仓库名/`
 - Pages 只提供静态文件，**不含** Express + SQLite 后端与 LLM 问答；列表页、详情页、检索页会回退读取 `data/hgj406-festivals.json`，登录、后台管理与问答页需本地 `node server.js` 运行
 - 本地完整演示：`cd backend && npm install && node db.js && node server.js`，访问 `http://localhost:3000/index.html`
 

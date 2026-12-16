@@ -1,7 +1,7 @@
 # ============================================================
 # 姓名：胡国静 | 学号：24003140406 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
 # ============================================================
-# 用途：把静态前端发布到 GitHub Pages，推送 master 即自动部署
+# 用途：把静态前端发布到 GitHub Pages，推送 main 即自动部署
 # 说明：本工作流只部署前端静态文件（含 data/ 下的备用 JSON），
 #       Express + SQLite 后端与 LLM 问答需在本地启动，Pages 上不运行
 # ============================================================
@@ -9,7 +9,7 @@ name: Deploy static content to Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
