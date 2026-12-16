@@ -2221,3 +2221,95 @@ body.hgj406_admin-body { background: var(--paper); }
   }
   .hgj406_kpi--strip { grid-template-columns: 1fr 1fr; }
 }
+
+/* ============================================================
+   第九部分：概览页全屏铺满
+   ============================================================ */
+
+.hgj406_admin__main:has(.hgj406_admin__panel.hgj406_is-on[data-panel="overview"]) {
+  padding: 14px 16px 16px;
+}
+.hgj406_admin__main:has(.hgj406_admin__panel.hgj406_is-on[data-panel="overview"]) .hgj406_admin__bar {
+  margin-bottom: 12px;
+}
+
+.hgj406_admin__panel[data-panel="overview"] { margin: 0; }
+
+.hgj406_dash {
+  height: calc(100vh - 104px);
+  min-height: 600px;
+  padding: 12px 14px 14px;
+  border-radius: 12px;
+}
+.hgj406_dash__head { height: 42px; margin-bottom: 12px; }
+
+.hgj406_dash__grid {
+  grid-template-columns: 1fr 1.5fr 1.08fr;
+  grid-template-rows: 84px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "kpi kpi kpi"
+    "a   c   b"
+    "d   e   f";
+  height: calc(100% - 54px);
+}
+.hgj406_pane--a { grid-area: a; }
+.hgj406_pane--b { grid-area: b; }
+.hgj406_pane--c { grid-area: c; }
+.hgj406_pane--d { grid-area: d; display: flex; }
+.hgj406_pane--e { grid-area: e; }
+.hgj406_pane--f { grid-area: f; display: flex; }
+
+#hgj406Chart4,
+#hgj406Chart5 { width: 100%; height: 100%; background: transparent; }
+
+/* 表格更紧凑，避免底部留白 */
+.hgj406_pane--e .hgj406_dash__table td { padding: 5px 8px; }
+.hgj406_pane--e .hgj406_dash__table th { padding: 3px 8px; }
+
+@media (max-width: 1200px) {
+  .hgj406_dash { height: auto; }
+  .hgj406_dash__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 300px 320px 300px 280px 260px 260px;
+    grid-template-areas: "kpi" "a" "c" "b" "d" "e" "f";
+    height: auto;
+  }
+}
+
+/* ============================================================
+   第十部分：概览页严格撑满一屏（flex 链路，避免溢出滚动）
+   ============================================================ */
+
+.hgj406_admin { height: 100vh; overflow: hidden; }
+
+.hgj406_admin__main:has(.hgj406_admin__panel.hgj406_is-on[data-panel="overview"]) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hgj406_admin__panel.hgj406_is-on[data-panel="overview"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.hgj406_dash {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hgj406_dash__grid {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.hgj406_pane { overflow: hidden; }
+.hgj406_pane--e { overflow: hidden; }
+.hgj406_pane--e .hgj406_dash__table { overflow: hidden; }

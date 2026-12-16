@@ -142,7 +142,8 @@
   /* ---------------- 概览：数据大屏 ---------------- */
   let chartDonut = null;
   let chartTrend = null;
-  let chartSeason = null;
+  let chartSeasonBar = null;
+  let chartRank = null;
   let statCache = null;
   let trendRange = 7;
 
@@ -212,12 +213,13 @@
       ],
       series: [{
         type: 'pie',
-        radius: ['52%', '72%'],
+        radius: ['54%', '76%'],
         center: ['50%', '44%'],
-        itemStyle: { borderColor: '#0a1526', borderWidth: 3 },
+        padAngle: 2,
+        itemStyle: { borderRadius: 10, borderWidth: 0, shadowBlur: 18, shadowColor: 'rgba(79,209,255,.28)' },
         label: { show: false },
         labelLine: { show: false },
-        emphasis: { scaleSize: 8, itemStyle: { shadowBlur: 18, shadowColor: 'rgba(79,209,255,.65)' } },
+        emphasis: { scaleSize: 8, itemStyle: { shadowBlur: 26, shadowColor: 'rgba(79,209,255,.8)' } },
         data: rows.map(function (r) { return { name: r.label, value: r.count }; })
       }]
     });
@@ -268,6 +270,85 @@
     });
   }
 
+  /** 柱状图：四季节日数量 */
+  function renderSeasonBar(rows) {
+    const el = document.getElementById('hgj406Chart4');
+    if (!window.echarts || !el) return;
+    if (!chartSeasonBar) chartSeasonBar = echarts.init(el);
+
+    chartSeasonBar.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 30, right: 12, top: 26, bottom: 24 },
+      xAxis: {
+        type: 'category',
+        data: rows.map(function (r) { return SEASON_NAMES[r.season] || r.season; }),
+        axisLine: { lineStyle: { color: 'rgba(90,170,255,.3)' } },
+        axisLabel: { color: '#9dbcd8', fontSize: 11 },
+        axisTick: { show: false }
+      },
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.12)' } },
+        axisLabel: { color: '#7fa6c9', fontSize: 10 }
+      },
+      series: [{
+        type: 'bar',
+        barWidth: 22,
+        data: rows.map(function (r) { return r.count; }),
+        itemStyle: {
+          borderRadius: [6, 6, 0, 0],
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: '#7fe0ff' },
+            { offset: 1, color: 'rgba(31,127,214,.35)' }
+          ])
+        },
+        label: { show: true, position: 'top', color: '#9ceaff', fontSize: 11 }
+      }]
+    });
+    chartSeasonBar.resize();
+  }
+
+  /** 横向条形图：节日浏览排行 */
+  function renderRank(rows) {
+    const el = document.getElementById('hgj406Chart5');
+    if (!window.echarts || !el) return;
+    if (!chartRank) chartRank = echarts.init(el);
+
+    const data = rows.slice().reverse();
+    chartRank.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      grid: { left: 56, right: 24, top: 10, bottom: 10 },
+      xAxis: {
+        type: 'value',
+        minInterval: 1,
+        splitLine: { lineStyle: { color: 'rgba(90,170,255,.12)' } },
+        axisLabel: { color: '#7fa6c9', fontSize: 10 }
+      },
+      yAxis: {
+        type: 'category',
+        data: data.map(function (r) { return r.name; }),
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#9dbcd8', fontSize: 11 }
+      },
+      series: [{
+        type: 'bar',
+        barWidth: 13,
+        data: data.map(function (r) { return r.views; }),
+        itemStyle: {
+          borderRadius: [0, 7, 7, 0],
+          color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+            { offset: 0, color: 'rgba(255,209,102,.35)' },
+            { offset: 1, color: '#ffd166' }
+          ])
+        },
+        label: { show: true, position: 'right', color: '#ffd166', fontSize: 11 }
+      }]
+    });
+    chartRank.resize();
+  }
+
   async function loadStats() {
     const json = await api('/admin/stat/overview');
     if (!json || json.code !== 0) return;
@@ -278,6 +359,8 @@
     renderStage(statCache.festivalTotal);
     renderTrend(statCache.last14 || [], trendRange);
     renderRecent(statCache.recent || []);
+    renderSeasonBar(statCache.bySeason || []);
+    renderRank(statCache.topFestivals || []);
   }
 
   /** 最近新增节日表格 */
@@ -555,6 +638,8 @@
   window.addEventListener('resize', function () {
     if (chartDonut) chartDonut.resize();
     if (chartTrend) chartTrend.resize();
+    if (chartSeasonBar) chartSeasonBar.resize();
+    if (chartRank) chartRank.resize();
   });
 
   // 时间范围切换（7 天 / 14 天）

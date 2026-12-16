@@ -377,6 +377,9 @@ Authorization: Bearer <token>
     ],
     "recent": [
       { "id": 17, "name": "三月三", "group": "少数民族", "createdAt": "2026-12-16", "views": 0 }
+    ],
+    "topFestivals": [
+      { "id": 6, "name": "中秋", "group": "核心传统", "views": 3 }
     ]
   }
 }

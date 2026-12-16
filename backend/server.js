@@ -313,7 +313,16 @@ app.get('/api/hgj406/admin/stat/overview', (req, res) => {
     bySeason: bySeason,
     byGroup: byGroup,
     last14: last14,
-    recent: recent
+    recent: recent,
+    topFestivals: db.prepare(
+      'SELECT hgj406_id, hgj406_name, hgj406_group, hgj406_views FROM hgj406_festival ' +
+      'ORDER BY hgj406_views DESC, hgj406_id ASC LIMIT 6'
+    ).all().map((r) => ({
+      id: r.hgj406_id,
+      name: r.hgj406_name,
+      group: groupLabel[r.hgj406_group] || r.hgj406_group,
+      views: r.hgj406_views
+    }))
   });
 });
 
