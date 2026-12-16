@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  节日问答：调用后端 /api/hgj406/ai/ask，由大模型结合站内节日资料作答
+  密钥只存在后端 .env，前端不接触任何 key
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>节日问答 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="calendar.html" class="hgj406_nav__link">日历</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="ai.html" class="hgj406_nav__link hgj406_is-active">问答</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a><span class="hgj406_sep">»</span><span>节日问答</span>
+  </div>
+</div>
+
+<main class="hgj406_main">
+  <section class="hgj406_aihero">
+    <div class="hgj406_wrap hgj406_aihero__inner">
+      <p class="hgj406_aihero__eyebrow">AI · 节日问答</p>
+      <h1 class="hgj406_aihero__title">问问岁时</h1>
+      <p class="hgj406_aihero__lead">由大模型结合站内 17 个节日资料作答，回答标注引用了哪些节日</p>
+      <p class="hgj406_aihero__badge" id="aiStatus">正在检查模型状态…</p>
+    </div>
+  </section>
+
+  <div class="hgj406_wrap">
+    <div class="hgj406_ai">
+      <section class="hgj406_ai__chat">
+        <div class="hgj406_ai__log" id="aiLog" aria-live="polite"></div>
+
+        <div class="hgj406_ai__ask">
+          <label class="hgj406_ai__label" for="aiInput">想问点什么</label>
+          <div class="hgj406_ai__row">
+            <input id="aiInput" class="hgj406_ai__input" type="text" maxlength="200"
+                   placeholder="例如：中秋为什么要吃月饼？" autocomplete="off" />
+            <button type="button" class="hgj406_btn hgj406_btn--solid" id="aiSend">提问</button>
+          </div>
+          <p class="hgj406_ai__tip" id="aiTip">最多 200 字；回答仅供学习参考，具体习俗以地方志为准。</p>
+        </div>
+      </section>
+
+      <aside class="hgj406_ai__side">
+        <h2 class="hgj406_ai__side-title">可以这样问</h2>
+        <ul class="hgj406_ai__examples" id="aiExamples">
+          <li><button type="button">中秋为什么要吃月饼？</button></li>
+          <li><button type="button">端午的艾草和菖蒲有什么讲究？</button></li>
+          <li><button type="button">清明和寒食是什么关系？</button></li>
+          <li><button type="button">为什么说「冬至大如年」？</button></li>
+          <li><button type="button">重阳节为什么要登高插茱萸？</button></li>
+          <li><button type="button">腊八粥里一般放哪些食材？</button></li>
+        </ul>
+        <div class="hgj406_tip">
+          本功能用于演示大模型调用：问题先在后端检索站内节日资料，再连同资料一起发给大模型；
+          未配置密钥或上游异常时自动降级为站内知识库回答，页面不会空白。
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="ai.html">问答</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+<script src="js/hgj406-ai.js"></script>
+</body>
+</html>

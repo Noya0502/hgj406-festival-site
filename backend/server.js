@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ============================================================
  * 姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
  * ============================================================
@@ -10,9 +10,25 @@
  */
 
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const { db } = require('./db');
+
+/* ---------------- 读取 backend/.env（不额外引入 dotenv 依赖） ---------------- */
+(function hgj406_loadEnv() {
+  const envPath = path.join(__dirname, '.env');
+  if (!fs.existsSync(envPath)) return;
+  fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach((line) => {
+    const text = line.trim();
+    if (!text || text.startsWith('#')) return;
+    const i = text.indexOf('=');
+    if (i < 0) return;
+    const key = text.slice(0, i).trim();
+    const val = text.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+    if (key && !process.env[key]) process.env[key] = val;
+  });
+})();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -497,6 +513,98 @@ app.delete('/api/hgj406/admin/users/:id(\\d+)', (req, res) => {
   const info = db.prepare('DELETE FROM hgj406_user WHERE hgj406_id = ?').run(id);
   if (info.changes === 0) return hgj406_fail(res, 1004, '未找到该用户');
   hgj406_ok(res, { id: id }, '删除成功');
+});
+
+/* ---------------- 20. AI 问答（大模型调用，密钥只放后端） ---------------- */
+const HGJ406_LLM = {
+  base: (process.env.HGJ406_LLM_BASE || 'https://api.deepseek.com/v1').replace(/\/+$/, ''),
+  key: process.env.HGJ406_LLM_KEY || '',
+  model: process.env.HGJ406_LLM_MODEL || 'deepseek-chat'
+};
+
+/** 按问题检索最相关的节日，作为大模型的参考资料 */
+function hgj406_ai_refs(question) {
+  const rows = db.prepare(
+    'SELECT hgj406_id, hgj406_name, hgj406_season_label, hgj406_lunar, hgj406_summary, hgj406_tags FROM hgj406_festival'
+  ).all();
+  const chars = String(question).replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '');
+  const scored = rows.map((r) => {
+    const text = r.hgj406_name + (r.hgj406_summary || '') + (r.hgj406_tags || '');
+    let score = 0;
+    for (const c of new Set(chars)) {
+      if (text.indexOf(c) >= 0) score += r.hgj406_name.indexOf(c) >= 0 ? 3 : 1;
+    }
+    return { row: r, score: score };
+  }).sort((a, b) => b.score - a.score);
+  const hit = scored.filter((s) => s.score > 0).slice(0, 4);
+  return (hit.length ? hit : scored.slice(0, 3)).map((s) => s.row);
+}
+
+/** 未配置密钥时的本地兜底回答：直接用检索到的节日资料拼接 */
+function hgj406_ai_local(question, refs) {
+  if (!refs.length) return '暂时没有检索到相关节日资料，可以换一种问法，例如「中秋为什么要吃月饼」。';
+  return refs.map((r) => '【' + r.hgj406_name + '】' + r.hgj406_season_label + ' · ' + r.hgj406_lunar + '：' + (r.hgj406_summary || '')).join('\n');
+}
+
+app.get('/api/hgj406/ai/status', (req, res) => {
+  hgj406_ok(res, { enabled: !!HGJ406_LLM.key, model: HGJ406_LLM.key ? HGJ406_LLM.model : 'local' });
+});
+
+app.post('/api/hgj406/ai/ask', async (req, res) => {
+  const question = String((req.body && req.body.question) || '').trim();
+  if (question.length < 2) return hgj406_fail(res, 1001, '问题至少 2 个字');
+  if (question.length > 200) return hgj406_fail(res, 1001, '问题最多 200 个字');
+
+  const refs = hgj406_ai_refs(question);
+  const refBrief = refs.map((r) => '- ' + r.hgj406_name + '（' + r.hgj406_season_label + '，' + r.hgj406_lunar + '）：' + (r.hgj406_summary || '')).join('\n');
+  const payloadRefs = refs.map((r) => ({ id: r.hgj406_id, name: r.hgj406_name, lunar: r.hgj406_lunar }));
+
+  // 未配置密钥：走本地知识库兜底，保证功能可用
+  if (!HGJ406_LLM.key) {
+    return hgj406_ok(res, { answer: hgj406_ai_local(question, refs), mode: 'local', model: 'local', refs: payloadRefs });
+  }
+
+  const system = [
+    '你是「中国传统节日主题网站」的科普问答助手，回答要准确、简洁、有依据。',
+    '只回答与中国传统节日、节气、民俗、节令饮食、相关诗词有关的问题；与主题无关时礼貌说明并给出可问的方向。',
+    '回答控制在 180 字以内，可分 2–3 句；涉及具体节日时优先使用下面给出的站内资料，不要编造不存在的习俗。',
+    '',
+    '站内资料：',
+    refBrief
+  ].join('\n');
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const resp = await fetch(HGJ406_LLM.base + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + HGJ406_LLM.key },
+      body: JSON.stringify({
+        model: HGJ406_LLM.model,
+        temperature: 0.6,
+        max_tokens: 500,
+        messages: [{ role: 'system', content: system }, { role: 'user', content: question }]
+      }),
+      signal: controller.signal
+    });
+    if (!resp.ok) throw new Error('上游返回 ' + resp.status);
+    const json = await resp.json();
+    const answer = json && json.choices && json.choices[0] && json.choices[0].message
+      ? String(json.choices[0].message.content || '').trim() : '';
+    if (!answer) throw new Error('上游返回空内容');
+    hgj406_ok(res, { answer: answer, mode: 'llm', model: HGJ406_LLM.model, refs: payloadRefs });
+  } catch (err) {
+    // 上游异常不影响使用：降级为本地知识库回答，并说明原因
+    hgj406_ok(res, {
+      answer: hgj406_ai_local(question, refs),
+      mode: 'local',
+      model: 'local',
+      downgrade: String(err && err.message ? err.message : err),
+      refs: payloadRefs
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 });
 
 /* ---------------- 统一 404 ---------------- */

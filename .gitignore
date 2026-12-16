@@ -19,3 +19,7 @@ npm-debug.log*
 # 工具缓存目录
 .trae-html-share-packages/
 .screenshots/
+
+# 环境变量（含大模型密钥，禁止提交）
+.env
+backend/.env
