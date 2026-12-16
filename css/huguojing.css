@@ -4113,3 +4113,65 @@ body.hgj406_page--cal .hgj406_cal__today {
 @media (max-width: 900px) {
   .hgj406_sreco__list { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 检索页页首：烟火视频背景（与关于页同款处理） */
+.hgj406_shero {
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+  padding: 74px 0 58px;
+  background: #150e0c url("../images/fest-cny.jpg") center/cover no-repeat;
+}
+.hgj406_shero::after { display: none; }
+.hgj406_shero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hgj406_shero__mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 62% at 50% 44%, rgba(16, 9, 7, .18), rgba(16, 9, 7, .52)),
+    linear-gradient(180deg, rgba(16, 9, 7, .42) 0%, rgba(16, 9, 7, .3) 48%, rgba(16, 9, 7, .62) 100%);
+}
+.hgj406_shero__inner { z-index: 2; }
+.hgj406_shero__eyebrow { color: rgba(220, 199, 155, .9); }
+.hgj406_shero__title {
+  color: #fbf3e6;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, .5);
+}
+.hgj406_shero__lead {
+  color: rgba(251, 243, 230, .82);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+.hgj406_shero__label { color: rgba(220, 199, 155, .9); }
+.hgj406_shero .hgj406_tag {
+  border-color: rgba(255, 255, 255, .38);
+  background: rgba(16, 9, 7, .38);
+  color: rgba(251, 246, 236, .92);
+  backdrop-filter: blur(6px);
+}
+.hgj406_shero .hgj406_tag:hover {
+  border-color: var(--wall-red);
+  background: var(--wall-red);
+  color: #fff;
+}
+.hgj406_shero .hgj406_tag--recent { border-style: dashed; }
+.hgj406_shero .hgj406_tag--clear {
+  border-color: transparent;
+  background: none;
+  color: rgba(251, 246, 236, .6);
+}
+.hgj406_shero .hgj406_tag--clear:hover { background: none; color: #ffd166; }
+.hgj406_shero .hgj406_searchbar__clear { background: rgba(36, 31, 28, .12); }
+.hgj406_shero .hgj406_suggest { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .hgj406_shero__video { display: none; }
+}
+
+/* hidden 属性优先于 flex 布局（避免「最近搜索」空行仍占位） */
+.hgj406_shero__row[hidden],
+.hgj406_sempty[hidden] { display: none; }

@@ -726,3 +726,27 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 - 点「少数民族」：结果 5 条（三月三 / 泼水节 / 那达慕 / 火把节 / 藏历新年）。
 - 搜「介子推」：命中清明，并显示「典故 · 寒食与介子推」。
 - 控制台无报错；README 第七章补入第 10–13 条 JS 效果。
+
+---
+
+## 2026-12-17 02:05 | DeepSeek-V4.1-Flash
+
+```
+这个视频作为检索节日的上顶栏背景视频，就像关于那个一样
+```
+
+**产出与修改**
+
+- 视频落地为 `videos/fireworks.mp4`（1280×720，13.2 秒，5.1MB）。
+- `search.html`：`hgj406_shero` 内新增 `<video autoplay muted loop playsinline poster="images/fest-cny.jpg">` 与 `.hgj406_shero__mask` 两层蒙层；静态斜纹装饰关闭。
+- `css/huguojing.css`（第二十三部分补充）：
+  - 页首改为 `grid + place-items:center`，`min-height: 430px`，视频 `object-fit: cover` 铺满；
+  - 蒙层为径向 + 线性两层（.18→.52 / .42→.62），标题、说明、眉标、热门标签改为米白字并加投影；
+  - 热门/最近标签改用暗色半透明底 + 白字，hover 仍为朱红实心；
+  - `prefers-reduced-motion` 时隐藏视频，只留海报底图。
+- 顺带修掉一个隐藏行 bug：`.hgj406_shero__row` 的 `display:flex` 覆盖了 `[hidden]`，导致「最近搜索」为空时仍占一行并只显示「清空记录」。已补 `.hgj406_shero__row[hidden] { display: none; }`。
+
+**验证（无头 Chrome 1440×1000）**
+
+- `readyState=4`、`videoWidth=1280`、`duration=13.2`、`paused=false`、`muted/loop=true`，页首 1440×430 满幅。
+- 检索结果 17 张卡片正常，控制台无报错；截图确认烟火画面可见、标题与搜索框清晰、空「最近」行已消失。
