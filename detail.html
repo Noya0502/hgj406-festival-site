@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  详情页（三级）：解析 URL 中的 ?id= 参数，按 id 加载数据渲染
+  数据来源：GET /api/hgj406/festivals/:id
+  后端未启动时自动回退到 data/hgj406-festivals.json
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>节日详情 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link hgj406_is-active">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a><span class="hgj406_sep">»</span>
+    <a href="list.html">节日一览</a><span class="hgj406_sep">»</span>
+    <span id="crumbName">详情</span>
+  </div>
+</div>
+
+<main class="hgj406_main">
+  <div class="hgj406_wrap">
+    <div class="hgj406_detail">
+
+      <!-- 正文由 js/hgj406-detail.js 按 id 渲染 -->
+      <article class="hgj406_article" id="article"></article>
+
+      <!-- 侧栏 -->
+      <aside>
+        <div class="hgj406_panel">
+          <h3>相关节日</h3>
+          <div id="related"></div>
+        </div>
+
+        <div class="hgj406_panel">
+          <h3>收藏与分享</h3>
+          <p style="font-size:.84rem;color:#8a7f75;line-height:1.8;margin-bottom:14px;">登录后可收藏本页，收藏内容会显示在个人中心。</p>
+          <button type="button" class="hgj406_btn hgj406_btn--solid hgj406_btn--block hgj406_fav" id="favBtn">
+            <i class="hgj406_icon hgj406_icon--heart" style="margin-right:6px;"></i><span id="favText">收藏此节日</span>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+<script src="js/hgj406-api.js"></script>
+<script src="js/hgj406-detail.js"></script>
+</body>
+</html>

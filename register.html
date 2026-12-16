@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  注册页：用户名/邮箱/密码/确认密码 四项校验
+  接口：POST /api/hgj406/user/register
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>注册 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+    </div>
+  </div>
+</nav>
+
+<main class="hgj406_main">
+  <div class="hgj406_wrap">
+    <form class="hgj406_auth" id="registerForm" novalidate>
+      <h1>创建账号</h1>
+      <p class="hgj406_auth__sub">注册后即可收藏节日、参与节日问答</p>
+
+      <div class="hgj406_field">
+        <label for="regUser">用户名</label>
+        <input class="hgj406_input" type="text" id="regUser" name="username" placeholder="4–16 位字母、数字或下划线" autocomplete="username" />
+        <span class="hgj406_err" id="errRegUser"></span>
+      </div>
+
+      <div class="hgj406_field">
+        <label for="regMail">邮箱</label>
+        <input class="hgj406_input" type="email" id="regMail" name="email" placeholder="name@example.com" autocomplete="email" />
+        <span class="hgj406_err" id="errRegMail"></span>
+      </div>
+
+      <div class="hgj406_field">
+        <label for="regPwd">密码</label>
+        <input class="hgj406_input" type="password" id="regPwd" name="password" placeholder="至少 6 位，含字母与数字" autocomplete="new-password" />
+        <span class="hgj406_err" id="errRegPwd"></span>
+      </div>
+
+      <div class="hgj406_field">
+        <label for="regPwd2">确认密码</label>
+        <input class="hgj406_input" type="password" id="regPwd2" name="password2" placeholder="请再次输入密码" autocomplete="new-password" />
+        <span class="hgj406_err" id="errRegPwd2"></span>
+      </div>
+
+      <div class="hgj406_row-between">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="agree" name="agree" /> 我已阅读并同意服务条款
+        </label>
+      </div>
+
+      <button type="submit" class="hgj406_btn hgj406_btn--solid hgj406_btn--block">注 册</button>
+
+      <p class="hgj406_auth__foot">已有账号？<a href="login.html">直接登录</a></p>
+    </form>
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  搜索结果页：关键词检索 + 结果过滤
+  接口：GET /api/hgj406/festivals/search?kw=xxx&page=1
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>检索 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link hgj406_is-active">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a><span class="hgj406_sep">»</span><span>检索</span>
+  </div>
+</div>
+
+<main class="hgj406_main">
+  <div class="hgj406_wrap">
+
+    <div class="hgj406_page-head">
+      <h1>检索节日</h1>
+      <p class="hgj406_lead">输入节日名称、习俗或关键词，例如「月饼」「龙舟」</p>
+      <div class="hgj406_rule"></div>
+    </div>
+
+    <form class="hgj406_searchbar" id="searchForm" action="search.html" method="get">
+      <div class="hgj406_searchbar__wrap">
+        <i class="hgj406_icon hgj406_icon--search"></i>
+        <input class="hgj406_input" type="search" id="kw" name="kw" placeholder="搜索节日、习俗、食俗…" autocomplete="off" />
+      </div>
+      <button type="submit" class="hgj406_btn hgj406_btn--solid">搜索</button>
+    </form>
+
+    <div class="hgj406_hotwords">
+      热门：
+      <a href="search.html?kw=春节">春节</a>
+      <a href="search.html?kw=月饼">月饼</a>
+      <a href="search.html?kw=龙舟">龙舟</a>
+      <a href="search.html?kw=登高">登高</a>
+    </div>
+
+    <!-- 结果区：后续由 JS 根据 kw 参数请求接口并渲染 -->
+    <div class="hgj406_result-num" id="resultNum">共找到 <b>3</b> 条与「春节」相关的内容</div>
+
+    <div class="hgj406_grid hgj406_grid--3" id="resultList">
+
+      <a href="detail.html?id=1" class="hgj406_card">
+        <img class="hgj406_card__pic" src="images/fest-cny.jpg" alt="春节" />
+        <div class="hgj406_card__body">
+          <h3>春节</h3>
+          <p>贴春联、守岁、拜年、放爆竹，一年中最隆重的节日。</p>
+          <div class="hgj406_card__meta">
+            <span><i class="hgj406_icon hgj406_icon--calendar"></i>正月初一</span>
+            <span><i class="hgj406_icon hgj406_icon--tag"></i>春</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=2" class="hgj406_card">
+        <div class="hgj406_card__pic--alt">元</div>
+        <div class="hgj406_card__body">
+          <h3>元宵</h3>
+          <p>春节之后的第一个月圆夜，赏灯、猜谜、吃元宵。</p>
+          <div class="hgj406_card__meta">
+            <span><i class="hgj406_icon hgj406_icon--calendar"></i>正月十五</span>
+            <span><i class="hgj406_icon hgj406_icon--tag"></i>春</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=1" class="hgj406_card">
+        <img class="hgj406_card__pic" src="images/fest-qingming.jpg" alt="清明踏青" />
+        <div class="hgj406_card__body">
+          <h3>春节习俗：贴春联</h3>
+          <p>从桃符到红纸，门上的文字如何变成一年一度的仪式。</p>
+          <div class="hgj406_card__meta">
+            <span><i class="hgj406_icon hgj406_icon--book"></i>岁时知识</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="hgj406_pager">
+      <span class="hgj406_is-active">1</span>
+      <a href="search.html?kw=春节&page=2">2</a>
+      <a href="search.html?kw=春节&page=2">下一页</a>
+    </div>
+
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+<script src="js/hgj406-api.js"></script>
+<script src="js/hgj406-search.js"></script>
+</body>
+</html>

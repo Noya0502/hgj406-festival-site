@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  关于页：项目简介、技术架构、素材来源、使用帮助
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>关于 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link hgj406_is-active">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a><span class="hgj406_sep">»</span><span>关于</span>
+  </div>
+</div>
+
+<main class="hgj406_main">
+  <div class="hgj406_wrap">
+    <div class="hgj406_page-head">
+      <h1>关于本站</h1>
+      <p class="hgj406_lead">一个用来认识中国传统节日的科普站点</p>
+      <div class="hgj406_rule"></div>
+    </div>
+
+    <div class="hgj406_about">
+
+      <section class="hgj406_about-sec">
+        <h2><i class="hgj406_icon hgj406_icon--book"></i>项目简介</h2>
+        <p>本站以中国传统节日为主题，把春节、元宵、清明、端午、七夕、中秋、重阳、冬至八个主要节日按春夏秋冬四季归类，提供节日列表、详情阅读、关键词检索与收藏功能，并附带一个年画拼图小游戏，让节日常识的获取不只在文字里。</p>
+        <p>项目为大连东软信息学院《高级网页设计 I》三级项目作业，作者胡国静，学号 24003140406。</p>
+      </section>
+
+      <section class="hgj406_about-sec">
+        <h2><i class="hgj406_icon hgj406_icon--tag"></i>技术架构</h2>
+        <ul class="hgj406_about-list">
+          <li><i class="hgj406_icon hgj406_icon--check"></i>结构：原生 HTML5，语义化标签，每页含页头、主体、页脚</li>
+          <li><i class="hgj406_icon hgj406_icon--check"></i>样式：原生 CSS3，Flex + Grid 布局，全站统一外部样式表</li>
+          <li><i class="hgj406_icon hgj406_icon--check"></i>交互：原生 JavaScript（ES6+），无框架、无 jQuery</li>
+          <li><i class="hgj406_icon hgj406_icon--check"></i>数据：Node.js + Express + SQLite，前端 fetch 调用，统一响应格式</li>
+          <li><i class="hgj406_icon hgj406_icon--check"></i>动效：transition、animation、Canvas、IntersectionObserver</li>
+        </ul>
+      </section>
+
+      <section class="hgj406_about-sec">
+        <h2><i class="hgj406_icon hgj406_icon--clock"></i>使用帮助</h2>
+        <ul class="hgj406_about-list">
+          <li><i class="hgj406_icon hgj406_icon--arrow"></i>在「节日一览」按四季筛选，点击卡片进入详情</li>
+          <li><i class="hgj406_icon hgj406_icon--arrow"></i>详情页地址形如 detail.html?id=1，可复制分享</li>
+          <li><i class="hgj406_icon hgj406_icon--arrow"></i>登录后可收藏节日，收藏内容在「个人中心」查看</li>
+          <li><i class="hgj406_icon hgj406_icon--arrow"></i>小游戏页的拼图可按住「查看原图」对照</li>
+        </ul>
+      </section>
+
+      <section class="hgj406_about-sec">
+        <h2><i class="hgj406_icon hgj406_icon--heart"></i>素材来源</h2>
+        <p>首页多层景深视差素材与实现思路参考 Alistair Shepherd 的 Parallax SVG Landscape；探索页版式参照故宫博物院官网「探索」页，屋檐照片取自该站；节日实拍照片来自 Wikimedia Commons。</p>
+        <div class="hgj406_tip">以上素材仅用于课程学习与教学演示，不作任何商业用途。页面文字全部由 HTML 与 CSS 实现，未使用带文字的截图代替。</div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+</body>
+</html>

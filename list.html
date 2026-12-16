@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
+  ============================================================
+  列表页（二级）：季节筛选 + 卡片列表 + 分页
+  数据来源：GET /api/hgj406/festivals?season=&page=&size=
+  后端未启动时自动回退到 data/hgj406-festivals.json
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>节日一览 · 中国传统节日主题网站</title>
+<link rel="stylesheet" href="css/huguojing.css" />
+<link rel="stylesheet" href="fonts/hgj406-icons.css" />
+</head>
+<body>
+
+<nav class="hgj406_nav" id="nav">
+  <div class="hgj406_nav__inner">
+    <a href="index.html" class="hgj406_nav__logo"><span class="hgj406_nav__seal">节</span>中国传统节日主题网站</a>
+    <ul class="hgj406_nav__menu">
+      <li><a href="index.html" class="hgj406_nav__link">首页</a></li>
+      <li><a href="explore.html" class="hgj406_nav__link">探索</a></li>
+      <li><a href="game.html" class="hgj406_nav__link">小游戏</a></li>
+      <li><a href="list.html" class="hgj406_nav__link hgj406_is-active">节日一览</a></li>
+      <li><a href="search.html" class="hgj406_nav__link">检索</a></li>
+      <li><a href="about.html" class="hgj406_nav__link">关于</a></li>
+    </ul>
+    <div class="hgj406_nav__actions">
+      <a href="login.html" class="hgj406_btn hgj406_btn--ghost">登录</a>
+      <a href="register.html" class="hgj406_btn hgj406_btn--solid">注册</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hgj406_wrap">
+  <div class="hgj406_bread">
+    <a href="index.html">首页</a><span class="hgj406_sep">»</span><span>节日一览</span>
+  </div>
+</div>
+
+<main class="hgj406_main">
+  <div class="hgj406_wrap">
+
+    <div class="hgj406_page-head">
+      <h1>四时佳节</h1>
+      <p class="hgj406_lead">春生、夏长、秋收、冬藏，一年八个主要传统节日</p>
+      <div class="hgj406_rule"></div>
+    </div>
+
+    <!-- 分类筛选：点击后按 season 请求接口 -->
+    <div class="hgj406_filter" id="filterBar">
+      <button type="button" class="hgj406_chip hgj406_is-active" data-season="all"><i class="hgj406_icon hgj406_icon--tag"></i>全部</button>
+      <button type="button" class="hgj406_chip" data-season="spring">春 · 春节 元宵</button>
+      <button type="button" class="hgj406_chip" data-season="summer">夏 · 清明 端午 七夕</button>
+      <button type="button" class="hgj406_chip" data-season="autumn">秋 · 中秋 重阳</button>
+      <button type="button" class="hgj406_chip" data-season="winter">冬 · 冬至</button>
+    </div>
+
+    <!-- 卡片由 js/hgj406-list.js 渲染 -->
+    <div class="hgj406_grid" id="festList"></div>
+
+    <div class="hgj406_pager" id="pager"></div>
+
+  </div>
+</main>
+
+<footer class="hgj406_foot">
+  <div class="hgj406_foot__logo">中国传统节日主题网站</div>
+  <div class="hgj406_foot__links">
+    <a href="index.html">首页</a>
+    <a href="explore.html">探索</a>
+    <a href="game.html">小游戏</a>
+    <a href="list.html">节日一览</a>
+    <a href="search.html">检索</a>
+    <a href="about.html">关于</a>
+  </div>
+  <div class="hgj406_foot__copy">© 2026 中国传统节日主题网站 · 课程项目演示页面 · 作者：胡国静 学号：24003140406</div>
+</footer>
+
+<script src="js/hgj406-common.js"></script>
+<script src="js/hgj406-api.js"></script>
+<script src="js/hgj406-list.js"></script>
+</body>
+</html>
