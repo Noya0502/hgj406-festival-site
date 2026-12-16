@@ -36,11 +36,38 @@
       (sec.paras || []).forEach(function (p) {
         body += '<p>' + hgj406_escape(p) + '</p>';
       });
-      // 诗词插在「主要习俗」之后
-      if (sec.title === '主要习俗' && f.poem) {
-        body += '<blockquote>' + hgj406_escape(f.poem.text) + '<br />—— ' + hgj406_escape(f.poem.from) + '</blockquote>';
-      }
     });
+
+    // 典故与诗词：来自 js/hgj406-culture.js，按节日的 id 取内容
+    const culture = (window.HGJ406_CULTURE || {})[f.id];
+    if (culture) {
+      if (culture.allusions && culture.allusions.length) {
+        body += '<h2>典故与传说</h2><div class="hgj406_lore">';
+        culture.allusions.forEach(function (item) {
+          body += '<article class="hgj406_lore__item">' +
+            '<h3>' + hgj406_escape(item.title) + '</h3>' +
+            '<p>' + hgj406_escape(item.text) + '</p>' +
+          '</article>';
+        });
+        body += '</div>';
+      }
+      if (culture.poems && culture.poems.length) {
+        body += '<h2>诗词里的' + hgj406_escape(culture.name) + '</h2><div class="hgj406_poems">';
+        culture.poems.forEach(function (poem) {
+          body += '<figure class="hgj406_poem">' +
+            '<div class="hgj406_poem__lines">' +
+              poem.lines.map(function (line) { return '<span>' + hgj406_escape(line) + '</span>'; }).join('') +
+            '</div>' +
+            '<figcaption><b>' + hgj406_escape(poem.title) + '</b>' +
+              '<em>〔' + hgj406_escape(poem.era) + '〕' + hgj406_escape(poem.author) + '</em></figcaption>' +
+          '</figure>';
+        });
+        body += '</div>';
+      }
+    } else if (f.poem) {
+      // 内容库未收录时回退到接口自带的诗句
+      body += '<blockquote>' + hgj406_escape(f.poem.text) + '<br />—— ' + hgj406_escape(f.poem.from) + '</blockquote>';
+    }
 
     articleEl.innerHTML = '<h1>' + hgj406_escape(f.name) + '</h1>' + meta + hero + body;
   }
