@@ -1728,6 +1728,19 @@ body.hgj406_admin-body { background: var(--paper); }
   letter-spacing: 2px;
 }
 .hgj406_admin__user { font-size: .84rem; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.hgj406_admin__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 34px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font-size: .78rem;
+  color: var(--ink-2);
+  letter-spacing: .5px;
+}
 
 .hgj406_admin__panel { display: none; }
 .hgj406_admin__panel.hgj406_is-on { display: block; }
