@@ -66,6 +66,15 @@
         <span class="hgj406_err" id="errRegPwd2"></span>
       </div>
 
+      <div class="hgj406_field">
+        <label for="captcha">图形验证码</label>
+        <div class="hgj406_captcha">
+          <input class="hgj406_input" type="text" id="captcha" name="captcha" placeholder="请输入图中 4 位字符" maxlength="4" autocomplete="off" />
+          <img class="hgj406_captcha__img" id="captchaImg" alt="图形验证码，点击可刷新" title="点击刷新验证码" width="120" height="44" />
+        </div>
+        <span class="hgj406_err" id="errCaptcha"></span>
+      </div>
+
       <div class="hgj406_row-between">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="checkbox" id="agree" name="agree" /> 我已阅读并同意服务条款

@@ -19,6 +19,55 @@
     return res.json();
   }
 
+  /** GET 请求接口（用于取图形验证码） */
+  async function hgj406_get(path) {
+    const res = await fetch(HGJ406_API + path);
+    return res.json();
+  }
+
+  /* ---------------- 图形验证码 ---------------- */
+  const hgj406_captchaImg = document.getElementById('captchaImg');
+  const hgj406_captchaInput = document.getElementById('captcha');
+  let hgj406_captchaId = '';
+
+  /**
+   * 拉取一张新验证码并显示到 img 上
+   * 后端返回 { id, image }，image 为 svg 的 base64 data URI
+   */
+  async function hgj406_loadCaptcha() {
+    if (!hgj406_captchaImg) return;
+    try {
+      const json = await hgj406_get('/captcha');
+      if (json.code !== 0) return;
+      hgj406_captchaId = json.data.id;
+      hgj406_captchaImg.src = json.data.image;
+    } catch (err) {
+      hgj406_setErr('errCaptcha', '验证码加载失败，请确认后端已启动');
+    }
+  }
+
+  /** 校验前端填写的验证码是否为空，返回 true 表示通过 */
+  function hgj406_checkCaptcha() {
+    const code = hgj406_captchaInput ? hgj406_captchaInput.value.trim() : '';
+    if (!hgj406_captchaId || !/^[A-Za-z0-9]{4}$/.test(code)) {
+      hgj406_setErr('errCaptcha', '请输入图中 4 位字符');
+      return false;
+    }
+    hgj406_setErr('errCaptcha', '');
+    return true;
+  }
+
+  /** 验证码用错后清空输入并换一张 */
+  function hgj406_resetCaptcha() {
+    if (hgj406_captchaInput) hgj406_captchaInput.value = '';
+    hgj406_loadCaptcha();
+  }
+
+  if (hgj406_captchaImg) {
+    hgj406_captchaImg.addEventListener('click', hgj406_loadCaptcha);
+    hgj406_loadCaptcha();
+  }
+
   /** 写入/清除错误提示 */
   function hgj406_setErr(id, msg) {
     const el = document.getElementById(id);
@@ -51,6 +100,8 @@
         hgj406_setErr('errPassword', '');
       }
 
+      if (!hgj406_checkCaptcha()) pass = false;
+
       if (!pass) return;
 
       const btn = loginForm.querySelector('button[type="submit"]');
@@ -58,12 +109,22 @@
       btn.textContent = '登录中…';
 
       try {
-        const json = await hgj406_post('/user/login', { username: username, password: password });
+        const json = await hgj406_post('/user/login', {
+          username: username,
+          password: password,
+          captchaId: hgj406_captchaId,
+          captchaCode: hgj406_captchaInput.value.trim()
+        });
         btn.disabled = false;
         btn.textContent = '登 录';
 
         if (json.code !== 0) {
-          hgj406_setErr('errPassword', json.msg || '登录失败');
+          if (json.code === 1005) {
+            hgj406_setErr('errCaptcha', json.msg || '验证码错误');
+            hgj406_resetCaptcha();
+          } else {
+            hgj406_setErr('errPassword', json.msg || '登录失败');
+          }
           return;
         }
 
@@ -129,6 +190,8 @@
         pass = false;
       }
 
+      if (!hgj406_checkCaptcha()) pass = false;
+
       if (!pass) return;
 
       const btn = regForm.querySelector('button[type="submit"]');
@@ -136,12 +199,23 @@
       btn.textContent = '注册中…';
 
       try {
-        const json = await hgj406_post('/user/register', { username: username, email: email, password: pwd });
+        const json = await hgj406_post('/user/register', {
+          username: username,
+          email: email,
+          password: pwd,
+          captchaId: hgj406_captchaId,
+          captchaCode: hgj406_captchaInput.value.trim()
+        });
         btn.disabled = false;
         btn.textContent = '注 册';
 
         if (json.code !== 0) {
-          hgj406_setErr('errRegUser', json.msg || '注册失败');
+          if (json.code === 1005) {
+            hgj406_setErr('errCaptcha', json.msg || '验证码错误');
+            hgj406_resetCaptcha();
+          } else {
+            hgj406_setErr('errRegUser', json.msg || '注册失败');
+          }
           return;
         }
 

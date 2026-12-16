@@ -1480,6 +1480,24 @@ footer .hgj406_copy { font-size: 0.78rem; color: #8a7e6e; }
   font-size: .76rem;
   color: #c0392b;
 }
+/* 图形验证码 */
+.hgj406_captcha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hgj406_captcha .hgj406_input { flex: 1; min-width: 0; }
+.hgj406_captcha__img {
+  flex: none;
+  width: 120px;
+  height: 44px;
+  display: block;
+  border-radius: 8px;
+  background: #fdfcf9;
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+.hgj406_captcha__img:hover { opacity: .82; }
 .hgj406_row-between {
   display: flex;
   align-items: center;
