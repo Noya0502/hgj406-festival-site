@@ -44,6 +44,7 @@
 
   const elGrid = document.getElementById('calGrid');
   if (!elGrid) return;
+  const elSlider = document.getElementById('calSlider');
 
   const elYear = document.getElementById('calYear');
   const elMonth = document.getElementById('calMonth');
@@ -212,9 +213,31 @@
         '</button>';
     }
     elGrid.innerHTML = html;
+    elGrid.appendChild(elSlider); // innerHTML 会清空，玻璃滑块要重新挂回
 
     hgj406_renderSide();
     hgj406_renderMonthList();
+    // 布局完成后再定位滑块，避免读到 0 尺寸
+    window.requestAnimationFrame(function () { hgj406_moveSlider(true); });
+  }
+
+  /** 把玻璃滑块移动到当前选中的日期格（instant 为 true 时不播放过渡） */
+  function hgj406_moveSlider(instant) {
+    if (!elSlider) return;
+    const sel = elGrid.querySelector('.hgj406_cal__cell.hgj406_is-sel');
+    if (!sel) {
+      elSlider.style.opacity = '0';
+      return;
+    }
+    if (instant) elSlider.style.transition = 'none';
+    elSlider.style.opacity = '1';
+    elSlider.style.width = sel.offsetWidth + 'px';
+    elSlider.style.height = sel.offsetHeight + 'px';
+    elSlider.style.transform = 'translate(' + sel.offsetLeft + 'px, ' + sel.offsetTop + 'px)';
+    if (instant) {
+      void elSlider.offsetWidth;  // 强制回流，恢复过渡
+      elSlider.style.transition = '';
+    }
   }
 
   /** 右侧选中日期信息 */
@@ -264,12 +287,22 @@
   /** 选中某天并同步视图月份 */
   function hgj406_select(dateText) {
     const arr = dateText.split('-').map(Number);
-    hgj406_selected = new Date(arr[0], arr[1] - 1, arr[2]);
-    if (hgj406_selected.getMonth() !== hgj406_view.getMonth() ||
-        hgj406_selected.getFullYear() !== hgj406_view.getFullYear()) {
+    const next = new Date(arr[0], arr[1] - 1, arr[2]);
+    const sameMonth = next.getFullYear() === hgj406_view.getFullYear() &&
+      next.getMonth() === hgj406_view.getMonth();
+    hgj406_selected = next;
+
+    if (!sameMonth) {
       hgj406_view = new Date(arr[0], arr[1] - 1, 1);
+      hgj406_render();
+      return;
     }
-    hgj406_render();
+    // 同月内切换：不重建网格，只换样式，让玻璃滑块真正「滑」过去
+    elGrid.querySelectorAll('.hgj406_cal__cell').forEach(function (cell) {
+      cell.classList.toggle('hgj406_is-sel', cell.dataset.date === dateText);
+    });
+    hgj406_moveSlider(false);
+    hgj406_renderSide();
   }
 
   /* ---------- 事件 ---------- */

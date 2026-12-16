@@ -3046,3 +3046,204 @@ body.hgj406_admin-body { background: var(--paper); }
   color: var(--wall-red);
 }
 .hgj406_poem figcaption em { font-style: normal; }
+
+/* ============================================================
+   第十七部分：日历页液态玻璃皮肤（仅 calendar.html）
+   彩色流光底 + 磨砂玻璃面板 + 会滑动的玻璃选中块
+   ============================================================ */
+
+body.hgj406_page--cal {
+  background: #ecefff;
+  color: #2b2740;
+}
+
+/* 流光底：四团彩色光晕缓慢漂移 */
+body.hgj406_page--cal::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  background:
+    radial-gradient(36% 40% at 16% 20%, rgba(139, 92, 246, .55), transparent 62%),
+    radial-gradient(32% 36% at 84% 16%, rgba(34, 211, 238, .48), transparent 64%),
+    radial-gradient(40% 42% at 72% 84%, rgba(244, 114, 182, .45), transparent 66%),
+    radial-gradient(30% 34% at 24% 80%, rgba(96, 165, 250, .45), transparent 64%),
+    linear-gradient(160deg, #eef2ff 0%, #f6ecff 46%, #e8fbff 100%);
+  animation: hgj406_aurora 28s ease-in-out infinite alternate;
+}
+@keyframes hgj406_aurora {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50%  { transform: translate3d(2%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.04); }
+}
+
+/* 导航也换成玻璃条 */
+body.hgj406_page--cal .hgj406_nav {
+  background: rgba(255, 255, 255, .46);
+  border-bottom: 1px solid rgba(255, 255, 255, .7);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 10px 30px rgba(90, 80, 160, .1);
+}
+body.hgj406_page--cal .hgj406_nav__link { color: #4a4566; }
+
+/* 页头文字 */
+body.hgj406_page--cal .hgj406_cal__title { color: #221c3a; }
+body.hgj406_page--cal .hgj406_cal__lead { color: #555077; }
+
+/* 玻璃面板通用 */
+body.hgj406_page--cal .hgj406_cal__panel,
+body.hgj406_page--cal .hgj406_cal__month {
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .26));
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 20px 50px rgba(90, 80, 160, .16), inset 0 1px 0 rgba(255, 255, 255, .9);
+  overflow: hidden;
+}
+
+/* 月份与操作区 */
+body.hgj406_page--cal .hgj406_cal__ym b { color: #221c3a; }
+body.hgj406_page--cal .hgj406_cal__ym i { color: #7c6bd8; }
+body.hgj406_page--cal .hgj406_cal__btn {
+  border: 1px solid rgba(255, 255, 255, .8);
+  background: rgba(255, 255, 255, .55);
+  color: #4a3f8a;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(90, 80, 160, .12);
+}
+body.hgj406_page--cal .hgj406_cal__btn:hover {
+  background: rgba(255, 255, 255, .9);
+  color: #221c3a;
+  border-color: #fff;
+}
+body.hgj406_page--cal .hgj406_cal__today {
+  border: 1px solid rgba(255, 255, 255, .8);
+  background: rgba(255, 255, 255, .5);
+  color: #4a3f8a;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(90, 80, 160, .12);
+}
+body.hgj406_page--cal .hgj406_cal__today:hover {
+  background: rgba(255, 255, 255, .92);
+  color: #221c3a;
+}
+
+/* 星期表头 */
+body.hgj406_page--cal .hgj406_cal__week { border-bottom: 1px solid rgba(120, 110, 180, .16); }
+body.hgj406_page--cal .hgj406_cal__wd { color: #5b5578; }
+body.hgj406_page--cal .hgj406_cal__wd--sun,
+body.hgj406_page--cal .hgj406_cal__wd--sat { color: #d6553f; }
+
+/* 日期格与玻璃滑块 */
+body.hgj406_page--cal .hgj406_cal__grid { position: relative; }
+body.hgj406_page--cal .hgj406_cal__cell {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+}
+body.hgj406_page--cal .hgj406_cal__cell:hover {
+  background: rgba(255, 255, 255, .55);
+  border-color: rgba(255, 255, 255, .9);
+  box-shadow: 0 8px 20px rgba(90, 80, 160, .12);
+}
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-sel {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-sel .hgj406_cal__day { color: #1f1938; }
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-sel .hgj406_cal__sub { color: #4a3f8a; }
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-today { border-color: rgba(214, 85, 63, .65); }
+body.hgj406_page--cal .hgj406_cal__day { color: #2b2740; }
+body.hgj406_page--cal .hgj406_cal__sub { color: #7a7396; }
+body.hgj406_page--cal .hgj406_cal__sub--term { color: #1f7fa8; }
+body.hgj406_page--cal .hgj406_cal__sub--fest { color: #cf4a33; }
+body.hgj406_page--cal .hgj406_cal__mark { background: #d6553f; }
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-sel .hgj406_cal__mark { background: #7c6bd8; }
+body.hgj406_page--cal .hgj406_cal__cell.hgj406_is-out { opacity: .34; }
+
+/* 选中块：真正的玻璃滑块，切换日期时平滑滑过去 */
+.hgj406_cal__slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .38) 55%, rgba(190, 200, 255, .5));
+  box-shadow: 0 14px 30px rgba(110, 90, 200, .28), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -8px 18px rgba(150, 140, 240, .14);
+  backdrop-filter: blur(8px) saturate(190%);
+  -webkit-backdrop-filter: blur(8px) saturate(190%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform .48s cubic-bezier(.34, 1.28, .42, 1),
+    width .48s cubic-bezier(.34, 1.28, .42, 1),
+    height .3s ease,
+    opacity .3s ease;
+}
+
+/* 图例 */
+body.hgj406_page--cal .hgj406_cal__legend { color: #6a6488; }
+
+/* 右侧信息卡：玻璃替代深红块 */
+body.hgj406_page--cal .hgj406_cal__info {
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .26));
+  color: #2b2740;
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 20px 50px rgba(90, 80, 160, .18), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+body.hgj406_page--cal .hgj406_cal__info-day b { color: #221c3a; }
+body.hgj406_page--cal .hgj406_cal__info-day span { color: #6a6488; }
+body.hgj406_page--cal .hgj406_cal__info-lunar { color: #555077; }
+body.hgj406_page--cal .hgj406_cal__info-fest { border-top: 1px solid rgba(120, 110, 180, .18); }
+body.hgj406_page--cal .hgj406_cal__info-fest b { color: #cf4a33; }
+body.hgj406_page--cal .hgj406_cal__info-fest b.hgj406_cal__none { color: #6a6488; }
+body.hgj406_page--cal .hgj406_cal__info-fest span { color: #555077; }
+body.hgj406_page--cal .hgj406_cal__info-link { border-bottom-color: rgba(74, 63, 138, .35); color: #4a3f8a; }
+body.hgj406_page--cal .hgj406_cal__info-link:hover { color: #cf4a33; }
+
+/* 本月节日清单 */
+body.hgj406_page--cal .hgj406_cal__month-title {
+  border-bottom: 1px solid rgba(120, 110, 180, .18);
+  color: #4a3f8a;
+}
+body.hgj406_page--cal .hgj406_cal__list button:hover { background: rgba(255, 255, 255, .62); }
+body.hgj406_page--cal .hgj406_cal__list-day { color: #cf4a33; }
+body.hgj406_page--cal .hgj406_cal__list-name { color: #2b2740; }
+body.hgj406_page--cal .hgj406_cal__list-week { color: #7a7396; }
+body.hgj406_page--cal .hgj406_cal__empty { color: #7a7396; }
+
+/* 面包屑 */
+body.hgj406_page--cal .hgj406_bread { color: #6a6488; }
+body.hgj406_page--cal .hgj406_bread a { color: #4a3f8a; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.hgj406_page--cal::before { animation: none; }
+  .hgj406_cal__slider { transition: none; }
+}
+
+/* 页脚同样改为玻璃条，避免与流光底割裂 */
+body.hgj406_page--cal .hgj406_foot {
+  margin: 30px 0 34px;
+  padding: 34px 20px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18));
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 18px 44px rgba(90, 80, 160, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
+  color: #4a4566;
+}
+body.hgj406_page--cal .hgj406_foot__logo { color: #221c3a; }
+body.hgj406_page--cal .hgj406_foot__links a { color: #4a3f8a; }
+body.hgj406_page--cal .hgj406_foot__links a:hover { color: #cf4a33; }
+body.hgj406_page--cal .hgj406_foot__copy { color: #7a7396; }
