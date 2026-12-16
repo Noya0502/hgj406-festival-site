@@ -175,11 +175,92 @@ app.get('/api/hgj406/festivals/search', (req, res) => {
   });
 });
 
+/* ---------------- 4. 图形验证码（服务端生成 SVG，内存存储，一次性使用） ---------------- */
+/** 验证码缓存：id -> { code, expire }，有效期 5 分钟 */
+const hgj406_captchas = new Map();
+const HGJ406_CAPTCHA_TTL = 5 * 60 * 1000;
+/** 去掉 0/O/1/I/L 等易混淆字符 */
+const HGJ406_CAPTCHA_CHARS = 'ABCDEFGHJKMNPQRSTUVWXY23456789';
+
+/** 取 [min, max) 之间的随机数，用于生成验证码的坐标与角度 */
+function hgj406_rand(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+/** 生成 4 位验证码文本 */
+function hgj406_captchaText() {
+  let text = '';
+  for (let i = 0; i < 4; i++) {
+    text += HGJ406_CAPTCHA_CHARS[crypto.randomInt(HGJ406_CAPTCHA_CHARS.length)];
+  }
+  return text;
+}
+
+/** 把验证码文本渲染成 SVG：字符随机旋转错位 + 干扰线 + 噪点 */
+function hgj406_captchaSvg(text) {
+  const colors = ['#9e2b23', '#2f4b3f', '#8a6a1f', '#3a4f7a', '#6b3b5c'];
+  let glyphs = '';
+  text.split('').forEach((ch, i) => {
+    const x = 20 + i * 25;
+    const y = 31 + hgj406_rand(-3, 3);
+    const rot = hgj406_rand(-20, 20).toFixed(1);
+    const size = Math.round(hgj406_rand(24, 30));
+    const color = colors[crypto.randomInt(colors.length)];
+    glyphs += '<text x="' + x + '" y="' + y.toFixed(0) + '" fill="' + color +
+      '" font-family="Arial,Helvetica,sans-serif" font-size="' + size + '" font-weight="700"' +
+      ' transform="rotate(' + rot + ' ' + x + ' ' + y.toFixed(0) + ')">' + ch + '</text>';
+  });
+  let lines = '';
+  for (let i = 0; i < 4; i++) {
+    lines += '<line x1="' + hgj406_rand(0, 120).toFixed(0) + '" y1="' + hgj406_rand(2, 44).toFixed(0) +
+      '" x2="' + hgj406_rand(0, 120).toFixed(0) + '" y2="' + hgj406_rand(2, 44).toFixed(0) +
+      '" stroke="rgba(120,100,70,.32)" stroke-width="1"/>';
+  }
+  let dots = '';
+  for (let i = 0; i < 26; i++) {
+    dots += '<circle cx="' + hgj406_rand(2, 118).toFixed(0) + '" cy="' + hgj406_rand(2, 42).toFixed(0) +
+      '" r="' + hgj406_rand(0.4, 1.6).toFixed(1) + '" fill="rgba(158,43,35,.26)"/>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44">' +
+    '<rect width="120" height="44" rx="8" fill="#fdfcf9"/>' +
+    '<rect x="0.5" y="0.5" width="119" height="43" rx="8" fill="none" stroke="#e6ded0"/>' +
+    lines + dots + glyphs + '</svg>';
+}
+
+/** 校验验证码：无论成败都作废，避免同一张图重复使用 */
+function hgj406_verifyCaptcha(id, code) {
+  const key = String(id || '');
+  const item = hgj406_captchas.get(key);
+  if (!item) return false;
+  hgj406_captchas.delete(key);
+  if (item.expire < Date.now()) return false;
+  return String(item.code).toUpperCase() === String(code || '').trim().toUpperCase();
+}
+
+app.get('/api/hgj406/captcha', (req, res) => {
+  const now = Date.now();
+  for (const [k, v] of hgj406_captchas) {
+    if (v.expire < now) hgj406_captchas.delete(k);
+  }
+  const text = hgj406_captchaText();
+  const id = crypto.randomBytes(9).toString('hex');
+  hgj406_captchas.set(id, { code: text, expire: now + HGJ406_CAPTCHA_TTL });
+  hgj406_ok(res, {
+    id: id,
+    image: 'data:image/svg+xml;base64,' + Buffer.from(hgj406_captchaSvg(text), 'utf8').toString('base64'),
+    expire: Math.round(HGJ406_CAPTCHA_TTL / 1000)
+  });
+});
+
 /* ---------------- 5. 用户注册 ---------------- */
 app.post('/api/hgj406/user/register', (req, res) => {
   const username = String(req.body.username || '').trim();
   const email = String(req.body.email || '').trim();
   const password = String(req.body.password || '');
+
+  if (!hgj406_verifyCaptcha(req.body.captchaId, req.body.captchaCode)) {
+    return hgj406_fail(res, 1005, '验证码错误或已过期，请刷新后重试');
+  }
 
   if (!/^[A-Za-z0-9_]{4,16}$/.test(username)) {
     return hgj406_fail(res, 1001, '用户名需为 4–16 位字母、数字或下划线');
@@ -208,6 +289,9 @@ app.post('/api/hgj406/user/login', (req, res) => {
   const username = String(req.body.username || '').trim();
   const password = String(req.body.password || '');
 
+  if (!hgj406_verifyCaptcha(req.body.captchaId, req.body.captchaCode)) {
+    return hgj406_fail(res, 1005, '验证码错误或已过期，请刷新后重试');
+  }
   if (!username || !password) return hgj406_fail(res, 1001, '用户名和密码不能为空');
 
   const user = db.prepare('SELECT * FROM hgj406_user WHERE hgj406_username = ?').get(username);
