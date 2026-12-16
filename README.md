@@ -168,10 +168,12 @@ http://localhost:3000/admin.html    后台管理（需先登录）
 问答页默认使用站内知识库回答；要启用大模型，先复制 `backend/.env.example` 为 `backend/.env`，填入 OpenAI 兼容接口的密钥：
 
 ```ini
-HGJ406_LLM_BASE=https://api.deepseek.com/v1
+HGJ406_LLM_BASE=https://api.siliconflow.cn/v1
 HGJ406_LLM_KEY=你的密钥
-HGJ406_LLM_MODEL=deepseek-chat
+HGJ406_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
 ```
+
+`HGJ406_LLM_BASE` 是任意 OpenAI 兼容接口地址（硅基流动、DeepSeek 等均可），换服务商只需改这三行。
 
 改完重启 `node server.js`，问答接口即切换为 `mode: "llm"`；上游超时（20 秒）或报错时自动降级为本地知识库，不影响页面使用。`.env` 已加入 `.gitignore`，不会进入版本库。
 

@@ -826,3 +826,13 @@ Content-Type: application/json
 | `HGJ406_LLM_BASE` | OpenAI 兼容接口地址 | `https://api.deepseek.com/v1` |
 | `HGJ406_LLM_KEY` | 接口密钥 | 空（为空即走本地知识库） |
 | `HGJ406_LLM_MODEL` | 模型名 | `deepseek-chat` |
+
+### 20.4 联调记录（2026-12-17）
+
+| 项 | 内容 |
+|----|------|
+| 服务商 | 硅基流动 SiliconFlow（OpenAI 兼容） |
+| 接口地址 | `https://api.siliconflow.cn/v1` |
+| 模型 | `Qwen/Qwen2.5-7B-Instruct` |
+| 实测 | `GET /ai/status` → `{"enabled":true,"model":"Qwen/Qwen2.5-7B-Instruct"}`；`POST /ai/ask` 问「中秋为什么要吃月饼？」返回 `mode:"llm"` 的自然语言答案与 4 条节日引用 |
+| 安全 | 密钥仅写入 `backend/.env`，该文件已在 `.gitignore` 中排除，仓库内只保留 `.env.example` |

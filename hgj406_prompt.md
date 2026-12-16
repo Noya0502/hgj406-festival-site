@@ -844,3 +844,23 @@ t探索页图片下载加上去，以及其他页面缺少的图片补齐，小�
 - `/api/hgj406/ai/status` 返回 `{ "enabled": false, "model": "local" }`，页面徽标显示「未配置密钥 · 当前使用站内知识库回答」；
 - 点示例问题「中秋为什么要吃月饼？」：返回三条节日摘要与 4 个引用胶囊，来源标签为「站内知识库」，控制台零报错；
 - 页面截图确认对话区与示例区布局正常，无空白块与裁切。
+
+---
+
+## 2026-12-17 | DeepSeek-V4.1-Flash
+
+```
+这个是硅基流动的api:pk-****（密钥已写入 backend/.env，不记录明文）
+```
+
+**产出与修改**
+
+- 新建 `backend/.env`：`HGJ406_LLM_BASE=https://api.siliconflow.cn/v1`、`HGJ406_LLM_MODEL=Qwen/Qwen2.5-7B-Instruct`，密钥只存本地（`.gitignore` 已排除）。
+- 重启后端后 `/api/hgj406/ai/status` 由 `enabled:false` 变为 `{"enabled":true,"model":"Qwen/Qwen2.5-7B-Instruct"}`。
+- `backend/.env.example`、`README.md` 4.3 的示例配置改为硅基流动地址与模型名；`backend/hgj406_interface.md` 追加「20.4 联调记录」。
+
+**验证（无头 Chrome 1440×1100）**
+
+- 页面徽标显示「大模型已接入 · Qwen/Qwen2.5-7B-Instruct」；
+- 点示例「中秋为什么要吃月饼？」：机器人回答为模型生成的自然语言（"中秋吃月饼源于古代对月神的祭祀活动……"），带 4 个节日引用胶囊与标签「大模型 · Qwen/Qwen2.5-7B-Instruct」；
+- 控制台零报错，接口直连测试 `mode:"llm"` 正常。
