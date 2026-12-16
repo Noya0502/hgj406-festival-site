@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    姓名：胡国静 | 学号：24003140406 | 时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash
    ============================================================
    中国传统节日主题网站 · 全站统一样式表（huguojing.css）
@@ -3525,35 +3525,35 @@ body.hgj406_page--cal .hgj406_cal__today {
   background-repeat: no-repeat;
 }
 .hgj406_list a:nth-child(1):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-cny.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-cny.jpg");
 }
 .hgj406_list a:nth-child(2):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-zhongqiu.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-zhongqiu.jpg");
 }
 .hgj406_list a:nth-child(3):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-qingming.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-qingming.jpg");
 }
 .hgj406_list a:nth-child(4):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-duanwu.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-duanwu.jpg");
 }
 .hgj406_list a:nth-child(5):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-qixi.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-qixi.jpg");
 }
 .hgj406_list a:nth-child(6):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-zhongqiu.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-zhongqiu.jpg");
 }
 .hgj406_list a:nth-child(7):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-chongyang.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-chongyang.jpg");
 }
 .hgj406_list a:nth-child(8):hover {
-  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("images/fest-dongzhi.jpg");
+  background-image: linear-gradient(180deg, rgba(126, 28, 22, .66), rgba(90, 18, 14, .86)), url("../images/fest-dongzhi.jpg");
 }
 
 /* 小游戏页头：实拍年夜饭作底图 */
 .hgj406_game-hero {
   background-image:
     linear-gradient(180deg, rgba(246, 242, 233, .88) 0%, rgba(246, 242, 233, .58) 46%, rgba(227, 205, 178, .82) 100%),
-    url("images/fest-chuxi.jpg");
+    url("../images/fest-chuxi.jpg");
   background-size: cover;
   background-position: center 40%;
 }
@@ -3676,4 +3676,90 @@ body.hgj406_page--cal .hgj406_cal__today {
   transform: scale(1.07) rotate(-2deg);
   border-color: var(--wall-red);
   box-shadow: 0 12px 26px rgba(90, 50, 30, .22);
+}
+
+/* ============================================================
+   第二十二部分：小游戏四季底图 / 关于页视频背景
+   ============================================================ */
+
+/* 小游戏列表区：四季同框实拍作底图，上覆宣纸渐变保证文字与卡片可读 */
+.hgj406_sec--poster {
+  position: relative;
+  isolation: isolate;
+  background-image: url("../images/game-season.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+}
+.hgj406_sec--poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 242, 233, .92) 0%,
+    rgba(246, 242, 233, .6) 30%,
+    rgba(246, 242, 233, .52) 64%,
+    rgba(246, 242, 233, .93) 100%
+  );
+}
+.hgj406_sec--poster .hgj406_games > * {
+  background-color: rgba(255, 253, 248, .96);
+  box-shadow: 0 10px 26px rgba(60, 40, 20, .12);
+}
+.hgj406_sec--poster .hgj406_game-card--soon { opacity: .84; }
+
+/* 关于页：视频作页首背景 */
+.hgj406_main > .hgj406_vhero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -44px;
+}
+.hgj406_vhero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  overflow: hidden;
+  background: #1c1410 url("../images/game-season.jpg") center/cover no-repeat;
+}
+.hgj406_vhero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hgj406_vhero__mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 60% at 50% 46%, rgba(24, 14, 10, .1), rgba(24, 14, 10, .42)),
+    linear-gradient(180deg, rgba(24, 14, 10, .22), rgba(24, 14, 10, .5));
+}
+.hgj406_vhero__inner {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  text-align: center;
+  color: #fbf6ec;
+}
+.hgj406_vhero__inner h1 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 10px;
+  text-indent: 10px;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, .5);
+}
+.hgj406_vhero__inner p {
+  margin-top: 14px;
+  font-size: .98rem;
+  letter-spacing: 4px;
+  color: rgba(251, 246, 236, .88);
+}
+
+/* 尊重系统「减少动态效果」：不播放视频，只留首帧海报 */
+@media (prefers-reduced-motion: reduce) {
+  .hgj406_vhero__video { display: none; }
 }

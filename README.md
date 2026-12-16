@@ -100,6 +100,7 @@ project/
 │   └── huguojing.css         全站唯一样式表
 ├── js/                       公共脚本与各页面脚本
 ├── images/                   图片素材（屋脊、节日实拍等）
+├── videos/                   视频素材（关于页页首动态背景）
 ├── fonts/                    iconfont 图标字体
 ├── data/                     初始 JSON 数据
 └── backend/
