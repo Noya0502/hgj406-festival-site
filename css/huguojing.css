@@ -1201,6 +1201,26 @@ footer .hgj406_copy { font-size: 0.78rem; color: #8a7e6e; }
 
 .hgj406_main { padding: 44px 0 84px; }
 
+/* 登录 / 注册页：宫墙银杏底图 + 压暗遮罩，保证白色表单卡可读 */
+.hgj406_main--auth {
+  position: relative;
+  padding: 66px 0 86px;
+  background: url("../images/auth-ginkgo.jpg") center center / cover no-repeat;
+  overflow: hidden;
+}
+.hgj406_main--auth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 18, 14, .55) 0%, rgba(28, 18, 14, .3) 46%, rgba(28, 18, 14, .52) 100%);
+  pointer-events: none;
+}
+.hgj406_main--auth > .hgj406_wrap { position: relative; z-index: 1; }
+.hgj406_main--auth .hgj406_auth {
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 26px 64px rgba(24, 12, 8, .42);
+}
+
 /* 页面标题区 */
 .hgj406_page-head { text-align: center; margin-bottom: 36px; }
 .hgj406_page-head h1 {
