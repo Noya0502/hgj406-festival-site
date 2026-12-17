@@ -931,3 +931,22 @@ C:\Users\HuGuo\hu406_project 在这个项目文件里面有关于GitHub的配置
 - 不传验证码 / 传错 / 同一 id 二次使用均返回 `code=1005`；正确验证码（小写输入）返回 `code=0` 并签发 token；
 - 注册传错验证码返回 `1005`，数据库未写入；
 - 浏览器端到端：登录页填账号密码 + 验证码后自动跳转 `profile.html`，`localStorage.hgj406_token` 已写入，刷新后仍保持登录。
+
+---
+
+## 2026-12-17 | DeepSeek-V4.1-Flash
+
+```
+登录注册页添加这个背景作为底图。（附宫墙银杏实拍图）
+```
+
+**产出与修改**
+
+- 新增素材 `images/auth-ginkgo.jpg`（1259×839，由作者提供），放入项目 `images/` 目录并随源码包本地化，未使用任何 CDN。
+- `css/huguojing.css` 新增页面级类 `.hgj406_main--auth`：`background: url("../images/auth-ginkgo.jpg") center / cover`；用 `::before` 叠一层上浅下深的深红遮罩（rgba(28,18,14,.55→.30→.52)）压暗底图，保证白色表单卡与浅灰文字可读；表单卡加半透明白描边与更深的投影，与底图拉开层次。
+- `login.html`、`register.html` 的 `<main>` 追加 `hgj406_main--auth` 类（只影响这两个页面，其他页面保持原样）。
+- 实测：1440×900 下登录页主区高 839px、注册页 1090px，底图 `center/cover` 无拉伸变形，表单与验证码控件均清晰；未新增 `<style>`，仍只引用单一外部样式表。
+
+**说明**
+
+- 顶栏与页脚保持不变，底图只铺在 `<main>` 区域，避免与吸顶导航的毛玻璃底色冲突。

@@ -281,3 +281,4 @@ git push -u origin main
 - 首页多层视差素材与实现思路参考 Alistair Shepherd 的 *Parallax SVG Landscape*（图层由其姐姐 Becci Shepherd 绘制），本项目在其基础上做了中文化改造。
 - 探索页版式参照故宫博物院官网「探索」页，屋檐照片等素材取自该站，**仅用于课程学习，不作商业用途**。
 - 节日实拍照片来自 Wikimedia Commons（自由许可）。
+- 登录 / 注册页底图为宫墙银杏实拍照片，由作者本人提供，已压缩后放入 `images/auth-ginkgo.jpg`。
